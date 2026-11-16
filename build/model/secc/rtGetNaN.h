@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'QC2015P_SECC'.
 //
-// Model version                  : 1.622
+// Model version                  : 1.627
 // Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
-// C/C++ source code generated on : Fri Nov 13 22:58:18 2026
+// C/C++ source code generated on : Mon Nov 16 21:04:15 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Custom Processor->Custom Processor

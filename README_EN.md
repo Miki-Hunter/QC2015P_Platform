@@ -274,6 +274,28 @@ One model ships both protocol stacks, and **which flow actually runs is decided 
 - **Raw injection**: inject an extra message of your own to simulate a faulty device
 - **How parameters are named**: pairs of `_SW` (switch, default off) + `_Va` (the value used once the switch is on) — leave everything untouched and the model drives it; full names in [docs/API.md](docs/API.md)
 
+### The "switches" behind every transmitted message: Va & SW
+
+**What it buys you**: when writing automation or conformance tests you often need to **customize what actually goes out** — change the transmit cycle, force a message on/off, trigger one frame by hand, or replace the payload. The model exposes each message's transmit logic as **externally operable switches**: change them in the UI or from a script and they take effect immediately — **no model edits, no recompilation**.
+
+<p align="center">
+  <img src="docs/screenshots/12-Va&SW.png" width="95%" alt="Va &amp; SW structure" />
+  <br/><em>▲ Inside the model (Simulink · MsgSend block) — every message's transmit logic is split into a row of operable switches: cycle Cycle_Va, enable Enable_SW/Enable_Va, one-frame SendOnce (rising-edge triggered), payload override Data_SW/Data_Va</em>
+</p>
+
+**Every message in both 2024 and 2015 carries these switches** (using `SM_RM_SECC` from the image):
+
+| Switch | What it controls | In the image |
+|:-------|:-----------------|:-------------|
+| `<MSG>_Cycle_Va` | **Transmit cycle**: how often a frame goes out | `SM_RM_SECC_Cycle_Va` = 50 (one frame every 50ms) |
+| `<MSG>_Enable_SW` + `<MSG>_Enable_Va` | **Enable flag**: with the switch on, `_Va` decides; with it off (default) the state machine decides | `SM_RM_SECC_Enable_SW` |
+| `<MSG>_SendOnce` | **One-frame debug send**: a **0 → 1 rising edge** sends exactly one frame — click once, one frame; for debugging and test timing | present on every message (e.g. `CHM_SendOnce`) |
+| `<MSG>_Data_SW` + `<MSG>_Data_Va[8]` | **Payload override**: send custom 8 bytes when open; state-machine payload when off (default) | the green badge `[0,0,0,0,0,0,0,0]` |
+
+> These follow exactly the `_SW` / `_Va` rule above: **touch nothing = fully automatic**; to take over one point, turn on that point's `_SW`.
+
+**Custom injected messages** are named **`DefineMsg`**: `SECC_DefineMsg_ID / Length / Enable / Extended / Cycle` (same on the EVCC side) — inject a message out of thin air to simulate a faulty device or build a special scenario.
+
 **2015 messages are decoded in the UI too**: the built-in dictionary has 25 messages (10 from 2024 + 25 from 2015); multi-packet `BRM`/`BCP`/`BCS` are reassembled via J1939 before decoding, so the trace shows names and signal values directly.
 
 📊 A real sample recording ships in the repository root: [`向下兼容2015协议_V1.0.blf`](向下兼容2015协议_V1.0.blf) — open it in CANoe / CANalyzer, no hardware required.
@@ -529,7 +551,7 @@ QC2015P_Platform/
 │   ├── API.md                       ← HTTP API reference
 │   ├── qc2015p_client.py            ← Python client library (zero deps)
 │   ├── demo.py                      ← Demo script
-│   └── screenshots/                 ← UI screenshots (11 images)
+│   └── screenshots/                 ← UI screenshots (12 images)
 │
 ├── 📂 通信协议一致性_GBT34658-2025/   ← Conformance test recordings (78 files, grouped by standard chapter)
 │

@@ -167,7 +167,7 @@ HTTP API接口文档，供前端和Python脚本使用。
 
 **响应**:
 ```json
-{"devices": "chuangxin,ebel,esd,etas,intrepid,kvaser,ni,pcan,slcan,toomoss,tosun,vector,virtual,zlg,zlgcanfd"}
+{"devices": "chuangxin,ebel,esd,etas,gcan,gcanfd,intrepid,kvaser,ni,pcan,slcan,toomoss,tosun,vector,virtual,zlg,zlgcanfd"}
 ```
 
 | 驱动名 | 对应硬件 | 运行时 DLL |
@@ -187,9 +187,11 @@ HTTP API接口文档，供前端和Python脚本使用。
 | `etas` | ETAS BOA V2 | BOA 驱动（注册表定位） |
 | `intrepid` | Intrepid neoVI | `icsneo40.dll`（系统安装） |
 | `ebel` | Eberspächer FlexCard（**仅经典 CAN**） | `fcbase.dll`（系统安装） |
+| `gcan` | 广成科技 USBCAN 经典 CAN 分析仪（USBCAN-Ⅰ/Ⅱ 全系、mini/OBD/Me、modul 8/16） | `ECanVci64.dll` + `CHUSBDLL64.dll`（随包分发） |
+| `gcanfd` | 广成科技 USBCAN Ⅱ FD（通道按 CANFD 初始化，本工程收发经典帧） | `ECANFDVCI64.dll` + `GCANUSB_x64.dll`（随包分发） |
 
-> 后 6 款（`chuangxin`/`esd`/`ni`/`etas`/`intrepid`/`ebel`）经统一硬件适配层 `src/can_canhw.cpp` → `vendor/canhw` 接入；原有 9 款驱动代码与行为不变。
-> 这 6 款**无软件终端电阻**（`term` 忽略）；`devIdx` 对 `ni` 不适用（接口名固定 `CAN1`/`CAN2`）。
+> 后 8 款（`chuangxin`/`esd`/`ni`/`etas`/`intrepid`/`ebel`/`gcan`/`gcanfd`）经统一硬件适配层 `src/can_canhw.cpp` → `vendor/canhw` 接入；原有 9 款驱动代码与行为不变。
+> 这些适配层厂商**无软件终端电阻**（`term` 忽略；广成终端电阻为硬件拨码）；`devIdx` 对 `ni` 不适用（接口名固定 `CAN1`/`CAN2`）。
 > 完整支持矩阵与各厂商寻址方式见 [docs/can-hardware.md](can-hardware.md)。
 
 ### GET /api/can/channels
@@ -227,8 +229,8 @@ HTTP API接口文档，供前端和Python脚本使用。
 
 | 参数 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `device` | string | `zlg` | 驱动名（上表 **15 款**之一）。网页端默认传 `virtual` |
-| `devType` | int | 按驱动而定 | 型号/类型：`zlg`→4、`zlgcanfd`→41、`vector`=hwType、`slcan`=COM口号、`toomoss`=通道数、`chuangxin`=VCI device_type(3/4/20/21)；`esd`/`ni`/`etas`/`intrepid`/`ebel`/`virtual` 忽略 |
+| `device` | string | `zlg` | 驱动名（上表 **17 款**之一）。网页端默认传 `virtual` |
+| `devType` | int | 按驱动而定 | 型号/类型：`zlg`→4、`zlgcanfd`→41、`vector`=hwType、`slcan`=COM口号、`toomoss`=通道数、`chuangxin`=VCI device_type(3/4/20/21)、`gcan`=3(单通道)/4(双通道)/16(modul 8/16)、`gcanfd`=6(固定)；`esd`/`ni`/`etas`/`intrepid`/`ebel`/`virtual` 忽略 |
 | `devIdx` | int | 0 | 设备索引，同型号多台选第 N 台 |
 | `ch` | string | `all` | `all`=多通道设备同时开 ch0(SECC)+ch1(EVCC)；`0`/`1`=只开指定通道（**未开通道对应的模型不启动**，单侧接实物可独立工作） |
 | `baud` | int | 250000 | 波特率 |

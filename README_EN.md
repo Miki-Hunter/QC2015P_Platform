@@ -97,7 +97,7 @@ No client to install: **change parameters, watch messages, follow the charging p
 <td width="50%" valign="top">
 
 ### 🔧 Changes Take Effect Instantly
-Drag a parameter onto the canvas, edit the value, click "Apply" — **effective in milliseconds**. No restart, and certainly no reflashing.
+Drag a parameter onto the canvas and edit the value — **it takes effect the moment you're done** (checkboxes send on click; number/array inputs on blur or Enter). No "Apply" button, no restart, no reflashing.
 
 </td>
 <td width="50%" valign="top">
@@ -193,7 +193,11 @@ Drag parameters from the left list onto the canvas to **view and modify** values
 | 📡 DBC Signals | 👁️ Read-only | Signal values carried in messages (voltage, current, …), **translated into names and numbers** |
 | 📊 Monitor Variables | 👁️ Read-only | Live internal state (charging progress, detection results, …) |
 
-- 🖱️ **Drag to add** · ✏️ **Click to edit** · 📋 **Apply all** · 💾 **Import/Export** (JSON) · 📌 **Default config** (common parameters on startup)
+- 🖱️ **Drag to add** — from the list on the left
+- ⚡ **Applies immediately** — checkboxes send on click; number/array inputs on blur or Enter; invalid input reverts automatically — **no "Apply" needed**
+- ↩️ **Per-card reset** — restore a card to the value it had when added, applied right away
+- 💾 **Import/Export** — canvas saved as `.canvas` text (same format as the default config), export lets you pick the save path
+- 📌 **Default config** — common parameters shown on startup
 
 ### 3️⃣ Message Trace — 15-Colour Identification
 
@@ -324,18 +328,23 @@ The standard contains roughly **370 cases**, split evenly between charger and ve
 
 ### Recordings included
 
-📂 [`通信协议一致性_GBT34658-2025/`](通信协议一致性_GBT34658-2025/) — **78 BLF files** so far, grouped into folders by standard chapter:
+📂 [`通信协议一致性_GBT34658-2025/`](通信协议一致性_GBT34658-2025/) — **130 BLF files** so far, grouped into folders by standard chapter:
 
 | Directory (chapter) | Content | Files |
 |:--------------------|:--------|:-----:|
 | `8.2.2 版本协商` | EVCC version negotiation (DL) | 14 |
+| `8.3.1 不需要确认的短消息` | Transport short messages, no confirmation needed (TL, both sides) | 2 |
+| `8.3.2 需要确认的短消息` | Transport short messages, confirmation needed (TL, both sides) | 9 |
 | `8.3.3 长消息` | EVCC multi-frame long messages (TL) | 16 |
 | `8.4.2 功能协商FDC=1` | Function negotiation (AL, both sides) | 13 |
 | `8.4.3 充电模式参数配置FDC=1` | Parameter configuration (AL, both sides) | 9 |
 | `8.4.5 扫码刷卡FDC=1` | Authentication / scan-to-charge (AL, both sides) | 15 |
 | `8.4.9 输出回路检测FDC=1` | Output circuit detection (AL, both sides) | 10 |
+| `8.4.11 充电模式预充及能量传输FDC=1` | Pre-charge & energy transfer (AL, both sides) | 19 |
+| `8.4.13 结束FDC=1` | End of charging (AL, both sides) | 22 |
+| `EVCC/` root | Phase acknowledgement PhaseAck (AL) | 1 |
 
-> By device under test: **55 EVCC + 23 SECC**, all captured automatically by this platform and openable frame by frame in CANoe / CANalyzer.
+> By device under test: **85 EVCC + 45 SECC**, all captured automatically by this platform and openable frame by frame in CANoe / CANalyzer.
 
 How to read a test-case ID:
 
@@ -349,7 +358,7 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
   └─────────────────────────────────────────── test case
 ```
 
-> 🚧 **Work in progress**: EVCC version negotiation, long messages and application-layer cases (function negotiation / parameter configuration / authentication / output circuit detection) are covered, plus the matching SECC application-layer cases; the rest follow in standard order.
+> 🚧 **Work in progress**: EVCC version negotiation, transport-layer short and long messages, and the application-layer cases (function negotiation / parameter configuration / authentication / output circuit detection / pre-charge & energy transfer / end of charging) are covered, along with the matching SECC cases; the rest follow in standard order.
 
 ---
 
@@ -387,7 +396,7 @@ Afterwards the right-hand panel lists PASS/FAIL and duration for all 30 steps an
 
 | Category | Blocks |
 |:---------|:-------|
-| 🔌 Connection | Connect (pick from 15 devices, device number, channel, termination resistor) / disconnect CAN, wait for model, full reset, restart HIL app |
+| 🔌 Connection | Connect (pick from 17 devices, device number, channel, termination resistor) / disconnect CAN, wait for model, full reset, restart HIL app |
 | ⚙️ Parameter·Signal | Set parameter, get parameter, read DBC signal, read Monitor variable, current timestamp |
 | 🔁 Control | Wait N ms, wait_until, if / elseif / else, for / while, break / continue |
 | ✅ Verdict | assert check, log, recording control, PASS / FAIL |
@@ -434,22 +443,22 @@ print(MsgGet(0x1836F456, "PGI05_K1"))
 
 ---
 
-## 🔌 Supported CAN Hardware (15)
+## 🔌 Supported CAN Hardware (17)
 
 **What it buys you**: you don't have to buy a specific adapter for this platform — use whatever CAN hardware you already have; with none, the built-in "Virtual CAN" works out of the box.
 
 | Category | Brands / models | Driver DLL |
 |:---------|:----------------|:-----------|
 | **Native drivers (9)** | ZLG USBCAN2 / USBCANFD-200U, PEAK PCAN family, Vector VN series, Kvaser family, TOSUN TCANFD, TOOMOSS USB2CAN, SLCAN serial | `USBCAN.dll` / `zlgcan.dll` / `vxlapi64.dll` / `libTSCAN.dll` … |
-| **New in this release (6, via adapter)** | ChuangXin USBCAN-2A/2C · CANalyst-II, ESD NTCAN, NI-XNET, ETAS BOA, Intrepid neoVI, EbEl FlexCard (classic CAN only) | `ControlCAN.dll` / `ntcan64.dll` / `nixnet.dll` / BOA / `icsneo40.dll` / `fcbase.dll` |
+| **Via adapter (8)** | ChuangXin USBCAN-2A/2C · CANalyst-II, ESD NTCAN, NI-XNET, ETAS BOA, Intrepid neoVI, EbEl FlexCard (classic CAN only), **GuangCheng GCAN** (USBCAN-Ⅰ/Ⅱ family, mini/OBD/Me, modul 8/16, USBCAN Ⅱ FD) | `ControlCAN.dll` / `ntcan64.dll` / `nixnet.dll` / BOA / `icsneo40.dll` / `fcbase.dll` / `ECanVci64.dll` + `ECANFDVCI64.dll` |
 | **Virtual** | Virtual dual channel (no hardware, bridged internally) | none |
 
-> Driver sources: ZLG (both generations), Vector, TOSUN and ChuangXin DLLs **ship with the package**; PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl need their **official drivers installed**.
+> Driver sources: ZLG (both generations), Vector, TOSUN, ChuangXin and **GuangCheng** DLLs **ship with the package**; PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl need their **official drivers installed**.
 
 ### How hardware is invoked (changed in this release)
 
 - **One entry point, no impact on the 1ms fixed step**: every device goes through the same device interface and the same asynchronous I/O path — model threads only enqueue/dequeue once per millisecond, while USB and driver calls happen on a dedicated I/O thread.
-- **New vendors plug in through an adapter**: the six new brands are adapted by one hardware abstraction layer (`vendor/canhw` + `src/can_canhw.cpp`) instead of a bespoke driver each; **the original nine drivers are unchanged in code and behaviour**.
+- **New vendors plug in through an adapter**: ChuangXin / ESD / NI-XNET / ETAS / Intrepid / EbEl / GuangCheng (classic + FD, 8 driver keys in total) are all adapted by one hardware abstraction layer (`vendor/canhw` + `src/can_canhw.cpp`) instead of a bespoke driver each; **the original nine drivers are unchanged in code and behaviour**.
 - **Scripts run across benches unchanged**: switch hardware with environment variables:
   ```bash
   QC2015P_DEVICE=chuangxin QC2015P_DEVTYPE=4 python TC_xxx.py
@@ -505,7 +514,7 @@ Data flow in one line: **frames from the hardware are stored for display and dec
 
 | Dependency | Description | Required |
 |:-----------|:------------|:--------:|
-| **Any supported CAN adapter (15)** | ZLG / PEAK PCAN / Vector / Kvaser / TOSUN / TOOMOSS / SLCAN / ChuangXin / ESD / NI-XNET / ETAS / Intrepid / EbEl — not needed in **virtual CAN** mode | ⭕ Optional |
+| **Any supported CAN adapter (17)** | ZLG / PEAK PCAN / Vector / Kvaser / TOSUN / TOOMOSS / SLCAN / ChuangXin / ESD / NI-XNET / ETAS / Intrepid / EbEl / GuangCheng GCAN — not needed in **virtual CAN** mode | ⭕ Optional |
 | **Windows 10/11** | Operating system | ✅ |
 | **Chrome / Edge** | Browser | ✅ |
 
@@ -515,7 +524,7 @@ This repository provides **pre-compiled executables** — no build environment n
 
 **Step 1: Download** — grab the `build` folder, or the packaged archive from [Releases](https://github.com/Miki-Hunter/QC2015P_Platform/releases).
 
-**Step 2: Connect CAN (or stay virtual)** — the web CAN panel defaults to "**Virtual CAN (no hardware)**", so you can connect and start testing right away. For real hardware pick **brand → model** in the panel (all 15 brands are listed under [CAN hardware](#🔌-supported-can-hardware-15)); it also offers termination-resistor control and single-channel independent operation. Note: ZLG / Vector / TOSUN / ChuangXin DLLs ship with the package; PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl need their official drivers.
+**Step 2: Connect CAN (or stay virtual)** — the web CAN panel defaults to "**Virtual CAN (no hardware)**", so you can connect and start testing right away. For real hardware pick **brand → model** in the panel (all 17 brands are listed under [CAN hardware](#🔌-supported-can-hardware-17)); it also offers termination-resistor control and single-channel independent operation. Note: ZLG / Vector / TOSUN / ChuangXin / GuangCheng DLLs ship with the package; PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl need their official drivers.
 
 **Step 3: Launch** — enter the `build` folder and double-click `QC2015P_HIL.exe`.
 
@@ -553,7 +562,7 @@ QC2015P_Platform/
 │   ├── demo.py                      ← Demo script
 │   └── screenshots/                 ← UI screenshots (12 images)
 │
-├── 📂 通信协议一致性_GBT34658-2025/   ← Conformance test recordings (78 files, grouped by standard chapter)
+├── 📂 通信协议一致性_GBT34658-2025/   ← Conformance test recordings (130 files, grouped by standard chapter)
 │
 ├── 📄 README.md                     ← Chinese README
 ├── 🎬 演示视频_compressed.mp4        ← Demo video (1080p, 26MB)
@@ -568,7 +577,7 @@ QC2015P_Platform/
 |:------|:-----------|:------------------------------|
 | **Frontend** | Vue.js 3 + Vite 5 | The UI in the browser — **no client install** |
 | **Backend** | C++ 17 + MinGW-w64 | The program that simulates and sends/receives frames, **one step per millisecond** |
-| **CAN** | 15 devices: ZLG / PEAK PCAN / Vector / Kvaser / TOSUN / TOOMOSS / SLCAN / ChuangXin / ESD / NI / ETAS / Intrepid / EbEl + virtual | The hardware box talking to real chargers / vehicles — every major brand covered |
+| **CAN** | 17 devices: ZLG / PEAK PCAN / Vector / Kvaser / TOSUN / TOOMOSS / SLCAN / ChuangXin / ESD / NI / ETAS / Intrepid / EbEl / GuangCheng + virtual | The hardware box talking to real chargers / vehicles — every major brand covered |
 | **Model** | Simulink Coder | Charging logic built graphically, **code generated automatically** |
 | **Protocol** | GB/T 27930.2-2024 + GB/T 27930-2015 | Both generations of the national standard |
 | **DBC** | CANdb++ format | The message spec: **which bits are voltage, which are current** |
@@ -607,7 +616,7 @@ Run it from a command line to see the error. Common causes: missing DLLs (keep t
 <summary><b>Q: CAN connection failed?</b></summary>
 
 1. No hardware needed: pick "**Virtual CAN (no hardware)**" in the panel — it occupies no device at all.
-2. With real hardware, first check the **brand and model are selected correctly** (two-level cascade in the panel) and the vendor driver is installed (PEAK / Kvaser / TOOMOSS need their official installers; Vector / TOSUN DLLs ship with the package). The device must not be open in other software (CANoe, …).
+2. With real hardware, first check the **brand and model are selected correctly** (two-level cascade in the panel) and the vendor driver is installed (PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl need their official installers; ZLG / Vector / TOSUN / ChuangXin / GuangCheng DLLs ship with the package). The device must not be open in other software (CANoe, …).
 3. Use the panel's "refresh devices" button to list the concrete channels; a missing driver DLL is reported clearly by the API.
 </details>
 
@@ -646,6 +655,8 @@ It states **whether this end supports 2015P (the 2024 standard)**: `true` (defau
 <details>
 <summary><b>📝 Changelog</b> (click to expand)</summary>
 
+- **2026-12-02** — **GuangCheng GCAN** devices added (`gcan` classic + `gcanfd` FD keys, covering the USBCAN-Ⅰ/Ⅱ family, mini/OBD/Me, modul 8/16 and USBCAN Ⅱ FD), DLLs shipped with the package — device total **15 → 17**; **parameter canvas now applies changes in real time** — checkboxes send on click, number/array inputs send on blur or Enter, invalid input reverts automatically, a per-card "reset" was added, and import/export now uses the `.canvas` text format; conformance recordings grew to **130** (new: 8.3.1/8.3.2 short messages, 8.4.11 pre-charge & energy transfer, 8.4.13 end of charging)
+- **2026-11-19** — TOSUN driver hardening (DLL upgraded to v1.0.0.46, the known-crashing channel-probe API is skipped by default); "full reset" button added to the SECC/EVCC pages; fixed DBC Chinese encoding that emptied the message list
 - **2026-11-14** — Supported devices expanded to **15**: ChuangXin (USBCAN/CANalyst-II), ESD NTCAN, NI-XNET, ETAS BOA, Intrepid neoVI and EbEl FlexCard added through a unified hardware adapter (`vendor/canhw`) — **the original nine drivers are unchanged in code and behaviour**; all hardware now goes through the asynchronous I/O path so swapping devices never affects the 1ms fixed step; Python scripts accept `QC2015P_*` environment variables to switch hardware across benches
 - **2026-11-08** — Devices expanded to **9** (PEAK PCAN, Vector VN, Kvaser, TOSUN, TOOMOSS, SLCAN serial + both ZLG generations + virtual), with brand→model selection, termination resistor and single-channel independent operation; automation panel gained "full reset / assert equal / assert near / wait for change / array index" blocks and a "full reset" button; conformance recordings grew to **78** files grouped by standard chapter (new: authentication, output circuit detection)
 - **2026-11-06** — New **full soft reset** `/api/system/reset` (no process restart, fresh state in milliseconds); DBC multiplex signal fix (full signal dropdown, per-group value retention); fixed-step performance hardening (windowed p99/max period stats, lock slimming)

@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'QC2015P_EVCC'.
 //
-// Model version                  : 1.618
+// Model version                  : 1.648
 // Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
-// C/C++ source code generated on : Mon Nov 16 21:15:48 2026
+// C/C++ source code generated on : Tue Dec  1 22:27:16 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Custom Processor->Custom Processor
@@ -805,8 +805,8 @@ class QC2015P_EVCC final
     real_T LM_NACK;                    // '<S5>/LM_Send'
     real_T sendFlg;                    // '<S5>/LM_Send'
     real_T n_num;                      // '<S5>/LM_Send'
-    real_T sendFlg_i;                  // '<S5>/LM_Recv'
-    real_T n_num_p;                    // '<S5>/LM_Recv'
+    real_T sendFlg_g;                  // '<S5>/LM_Recv'
+    real_T n_num_h;                    // '<S5>/LM_Recv'
     real_T k_num;                      // '<S5>/LM_Recv'
     real_T recv_tfra;                  // '<S5>/LM_Recv'
     real_T totalBytes;                 // '<S5>/LM_Recv'
@@ -917,6 +917,7 @@ class QC2015P_EVCC final
     uint8_T RX_Status_i;               // '<S3>/CAN Unpack13'
     uint8_T RX_Status_k1;              // '<S3>/CAN Unpack12'
     uint8_T Switch44[12];              // '<S5>/Switch44'
+    uint8_T Transpose1[8];             // '<S5>/Transpose1'
     uint8_T Switch5[8];                // '<S129>/Switch5'
     uint8_T Switch12[8];               // '<S129>/Switch12'
     uint8_T Switch8[8];                // '<S129>/Switch8'
@@ -962,11 +963,13 @@ class QC2015P_EVCC final
     real_T UnitDelay13_DSTATE;         // '<S5>/Unit Delay13'
     real_T UnitDelay11_DSTATE;         // '<S5>/Unit Delay11'
     real_T UnitDelay15_DSTATE;         // '<S5>/Unit Delay15'
+    real_T UnitDelay18_DSTATE;         // '<S5>/Unit Delay18'
     real_T UnitDelay_DSTATE;           // '<S134>/Unit Delay'
     real_T DiscreteTimeIntegrator1_DSTATE;// '<S134>/Discrete-Time Integrator1'
     real_T UnitDelay6_DSTATE;          // '<S5>/Unit Delay6'
     real_T UnitDelay10_DSTATE;         // '<S5>/Unit Delay10'
     real_T UnitDelay8_DSTATE;          // '<S5>/Unit Delay8'
+    real_T UnitDelay14_DSTATE;         // '<S5>/Unit Delay14'
     real_T UnitDelay15_DSTATE_p;       // '<S4>/Unit Delay15'
     real_T UnitDelay1_DSTATE_l;        // '<S4>/Unit Delay1'
     real_T UnitDelay2_DSTATE;          // '<S4>/Unit Delay2'
@@ -995,9 +998,9 @@ class QC2015P_EVCC final
     real_T local_k;                    // '<S5>/LM_Send'
     real_T send_cnt;                   // '<S5>/LM_Send'
     real_T recv_no;                    // '<S5>/LM_Recv'
-    real_T LMS_T2_i;                   // '<S5>/LM_Recv'
-    real_T err_cnt_h;                  // '<S5>/LM_Recv'
-    real_T LMS_T3_k;                   // '<S5>/LM_Recv'
+    real_T LMS_T2_h;                   // '<S5>/LM_Recv'
+    real_T err_cnt_e;                  // '<S5>/LM_Recv'
+    real_T LMS_T3_a;                   // '<S5>/LM_Recv'
     real_T lm_tfra;                    // '<S5>/LM_Recv'
     real_T recv_num;                   // '<S5>/LM_Recv'
     real_T totalBytes;                 // '<S5>/AnalysisLM'
@@ -1072,15 +1075,14 @@ class QC2015P_EVCC final
     uint8_T UnitDelay2_DSTATE_p[8];    // '<S5>/Unit Delay2'
     uint8_T UnitDelay3_DSTATE_f[8];    // '<S5>/Unit Delay3'
     boolean_T Delay_DSTATE_p[10];      // '<S5>/Delay'
-    boolean_T UnitDelay_DSTATE_m;      // '<S5>/Unit Delay'
     boolean_T UnitDelay5_DSTATE_c;     // '<S5>/Unit Delay5'
     boolean_T UnitDelay19_DSTATE;      // '<S5>/Unit Delay19'
-    boolean_T DelayInput1_DSTATE;      // '<S161>/Delay Input1'
-    boolean_T DelayInput1_DSTATE_d;    // '<S162>/Delay Input1'
-    boolean_T DelayInput1_DSTATE_p;    // '<S163>/Delay Input1'
-    boolean_T DelayInput1_DSTATE_j;    // '<S165>/Delay Input1'
-    boolean_T DelayInput1_DSTATE_f;    // '<S164>/Delay Input1'
-    boolean_T DelayInput1_DSTATE_a;    // '<S160>/Delay Input1'
+    boolean_T DelayInput1_DSTATE;      // '<S160>/Delay Input1'
+    boolean_T DelayInput1_DSTATE_d;    // '<S161>/Delay Input1'
+    boolean_T DelayInput1_DSTATE_p;    // '<S162>/Delay Input1'
+    boolean_T DelayInput1_DSTATE_j;    // '<S164>/Delay Input1'
+    boolean_T DelayInput1_DSTATE_f;    // '<S163>/Delay Input1'
+    boolean_T DelayInput1_DSTATE_a;    // '<S159>/Delay Input1'
     boolean_T DelayInput1_DSTATE_o;    // '<S48>/Delay Input1'
     boolean_T DelayInput1_DSTATE_i;    // '<S44>/Delay Input1'
     boolean_T DelayInput1_DSTATE_m;    // '<S45>/Delay Input1'
@@ -1138,11 +1140,11 @@ class QC2015P_EVCC final
     uint8_T is_active_c15_QC2015P_EVCC;// '<S5>/LM_Send'
     uint8_T is_c15_QC2015P_EVCC;       // '<S5>/LM_Send'
     uint8_T is_S1_S4;                  // '<S5>/LM_Send'
-    uint8_T temporalCounter_i1_m5;     // '<S5>/LM_Send'
+    uint8_T temporalCounter_i1_g;      // '<S5>/LM_Send'
     uint8_T is_active_c11_QC2015P_EVCC;// '<S5>/LM_Recv'
     uint8_T is_c11_QC2015P_EVCC;       // '<S5>/LM_Recv'
     uint8_T is_S1;                     // '<S5>/LM_Recv'
-    uint8_T temporalCounter_i1_b;      // '<S5>/LM_Recv'
+    uint8_T temporalCounter_i1_gy;     // '<S5>/LM_Recv'
     uint8_T is_active_c50_QC2015P_EVCC;// '<S4>/normal250_5'
     uint8_T is_c50_QC2015P_EVCC;       // '<S4>/normal250_5'
     uint8_T is_active_c40_QC2015P_EVCC;// '<S4>/MAIN'
@@ -1334,21 +1336,24 @@ class QC2015P_EVCC final
     rtu_startFlg, real_T *rty_enable, DW_normal1000_50for3_QC2015P__T *localDW);
 
   // private member function(s) for subsystem '<Root>'
+  void enter_atomic_S0_init_or_S2_fini(void);
+  void QC2015P_EVCC_Puase(const real_T *DataTypeConversion40);
+  void QC2015P_EVCC_S1(const real_T DataTypeConversion5[8], const boolean_T
+                       *LogicalOperator4, const real_T *DataTypeConversion40);
+  void QC2015P_EVCC_Checking(const boolean_T *Delay);
   void QC2015P_EVCC_exit_internal_End(void);
   void QC2015P_EVCC_End(const boolean_T *Delay);
   void QC2015P_EVCC_Authentic(const boolean_T *Delay);
   void QC2015P_EVCC_OutLoopDete(const boolean_T *Delay, const real_T *Switch45);
-  void QC2015P_EVCC_ParmCfg(const boolean_T *Delay, const real_T *Switch7);
+  void QC2015P_EVCC_ParmCfg(const boolean_T *Compare, const boolean_T *Delay,
+    const real_T *Switch7);
   void QC2015P_EVCC_PreChgEnTrans(const boolean_T *Delay);
   void exit_internal_QC2015P_BeforeEnd(void);
   void QC2015P_EVCC_QC2015P_BeforeEnd(const boolean_T *LogicalOperator38, const
-    boolean_T *Delay, const real_T *Switch55, const real_T *Switch7, const
-    real_T *Switch45, const uint8_T Transpose1[8]);
+    boolean_T *Compare, const boolean_T *Delay, const real_T *Switch55, const
+    real_T *Switch7, const real_T *Switch45);
   void QC2015P_E_exit_internal_QC2015P(void);
   void QC2015P_EVC_enter_atomic_init_a(void);
-  void enter_atomic_S0_init_or_S2_fini(void);
-  void QC2015P_EVCC_S1(const real_T DataTypeConversion5[8], const boolean_T
-                       *LogicalOperator4, const real_T *DataTypeConversion40);
   void QC2015P_EV_enter_atomic_init_S0(void);
   void QC2015_exit_internal_Chage_Step(void);
   void QC2015P_E_enter_atomic_Send_BEM(real_T *SEQ_m);
@@ -1370,10 +1375,6 @@ extern const QC2015P_EVCC::ConstP_QC2015P_EVCC_T QC2015P_EVCC_ConstP;
 //-
 //  These blocks were eliminated from the model due to optimizations:
 //
-//  Block '<S5>/Constant63' : Unused code path elimination
-//  Block '<S5>/Min of Elements3' : Unused code path elimination
-//  Block '<S5>/Switch51' : Unused code path elimination
-//  Block '<S5>/Unit Delay14' : Unused code path elimination
 //  Block '<Root>/Data Type Conversion' : Eliminate redundant data type conversion
 //  Block '<Root>/Data Type Conversion1' : Eliminate redundant data type conversion
 //  Block '<Root>/Data Type Conversion2' : Eliminate redundant data type conversion
@@ -1533,48 +1534,47 @@ extern const QC2015P_EVCC::ConstP_QC2015P_EVCC_T QC2015P_EVCC_ConstP;
 //  '<S133>' : 'QC2015P_EVCC/QC2015P/QC2015P_STOP'
 //  '<S134>' : 'QC2015P_EVCC/QC2015P/SOC'
 //  '<S135>' : 'QC2015P_EVCC/QC2015P/VN'
-//  '<S136>' : 'QC2015P_EVCC/QC2015P/get_lm_tfra'
-//  '<S137>' : 'QC2015P_EVCC/QC2015P/keep1_for10000ms3'
-//  '<S138>' : 'QC2015P_EVCC/QC2015P/keep1_for10ms'
-//  '<S139>' : 'QC2015P_EVCC/QC2015P/keep1_for10ms1'
-//  '<S140>' : 'QC2015P_EVCC/QC2015P/keep1_for50ms'
-//  '<S141>' : 'QC2015P_EVCC/QC2015P/keep50ms1'
-//  '<S142>' : 'QC2015P_EVCC/QC2015P/keep50ms2'
-//  '<S143>' : 'QC2015P_EVCC/QC2015P/normal1000'
-//  '<S144>' : 'QC2015P_EVCC/QC2015P/normal1000_1'
-//  '<S145>' : 'QC2015P_EVCC/QC2015P/normal1000_50for3'
-//  '<S146>' : 'QC2015P_EVCC/QC2015P/normal1000_50for3_'
-//  '<S147>' : 'QC2015P_EVCC/QC2015P/normal250_3'
-//  '<S148>' : 'QC2015P_EVCC/QC2015P/Bit Shift/bit_shift'
-//  '<S149>' : 'QC2015P_EVCC/QC2015P/Bit Shift1/bit_shift'
-//  '<S150>' : 'QC2015P_EVCC/QC2015P/Bit Shift10/bit_shift'
-//  '<S151>' : 'QC2015P_EVCC/QC2015P/Bit Shift11/bit_shift'
-//  '<S152>' : 'QC2015P_EVCC/QC2015P/Bit Shift2/bit_shift'
-//  '<S153>' : 'QC2015P_EVCC/QC2015P/Bit Shift3/bit_shift'
-//  '<S154>' : 'QC2015P_EVCC/QC2015P/Bit Shift4/bit_shift'
-//  '<S155>' : 'QC2015P_EVCC/QC2015P/Bit Shift5/bit_shift'
-//  '<S156>' : 'QC2015P_EVCC/QC2015P/Bit Shift6/bit_shift'
-//  '<S157>' : 'QC2015P_EVCC/QC2015P/Bit Shift7/bit_shift'
-//  '<S158>' : 'QC2015P_EVCC/QC2015P/Bit Shift8/bit_shift'
-//  '<S159>' : 'QC2015P_EVCC/QC2015P/Bit Shift9/bit_shift'
-//  '<S160>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive1'
-//  '<S161>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive2'
-//  '<S162>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive3'
-//  '<S163>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive4'
-//  '<S164>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive5'
-//  '<S165>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive6'
-//  '<S166>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic'
-//  '<S167>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic1'
-//  '<S168>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic2'
-//  '<S169>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic3'
-//  '<S170>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic4'
-//  '<S171>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic5'
-//  '<S172>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive1/Positive'
-//  '<S173>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive2/Positive'
-//  '<S174>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive3/Positive'
-//  '<S175>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive4/Positive'
-//  '<S176>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive5/Positive'
-//  '<S177>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive6/Positive'
+//  '<S136>' : 'QC2015P_EVCC/QC2015P/keep1_for10000ms3'
+//  '<S137>' : 'QC2015P_EVCC/QC2015P/keep1_for10ms'
+//  '<S138>' : 'QC2015P_EVCC/QC2015P/keep1_for10ms1'
+//  '<S139>' : 'QC2015P_EVCC/QC2015P/keep1_for50ms'
+//  '<S140>' : 'QC2015P_EVCC/QC2015P/keep50ms1'
+//  '<S141>' : 'QC2015P_EVCC/QC2015P/keep50ms2'
+//  '<S142>' : 'QC2015P_EVCC/QC2015P/normal1000'
+//  '<S143>' : 'QC2015P_EVCC/QC2015P/normal1000_1'
+//  '<S144>' : 'QC2015P_EVCC/QC2015P/normal1000_50for3'
+//  '<S145>' : 'QC2015P_EVCC/QC2015P/normal1000_50for3_'
+//  '<S146>' : 'QC2015P_EVCC/QC2015P/normal250_3'
+//  '<S147>' : 'QC2015P_EVCC/QC2015P/Bit Shift/bit_shift'
+//  '<S148>' : 'QC2015P_EVCC/QC2015P/Bit Shift1/bit_shift'
+//  '<S149>' : 'QC2015P_EVCC/QC2015P/Bit Shift10/bit_shift'
+//  '<S150>' : 'QC2015P_EVCC/QC2015P/Bit Shift11/bit_shift'
+//  '<S151>' : 'QC2015P_EVCC/QC2015P/Bit Shift2/bit_shift'
+//  '<S152>' : 'QC2015P_EVCC/QC2015P/Bit Shift3/bit_shift'
+//  '<S153>' : 'QC2015P_EVCC/QC2015P/Bit Shift4/bit_shift'
+//  '<S154>' : 'QC2015P_EVCC/QC2015P/Bit Shift5/bit_shift'
+//  '<S155>' : 'QC2015P_EVCC/QC2015P/Bit Shift6/bit_shift'
+//  '<S156>' : 'QC2015P_EVCC/QC2015P/Bit Shift7/bit_shift'
+//  '<S157>' : 'QC2015P_EVCC/QC2015P/Bit Shift8/bit_shift'
+//  '<S158>' : 'QC2015P_EVCC/QC2015P/Bit Shift9/bit_shift'
+//  '<S159>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive1'
+//  '<S160>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive2'
+//  '<S161>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive3'
+//  '<S162>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive4'
+//  '<S163>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive5'
+//  '<S164>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive6'
+//  '<S165>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic'
+//  '<S166>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic1'
+//  '<S167>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic2'
+//  '<S168>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic3'
+//  '<S169>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic4'
+//  '<S170>' : 'QC2015P_EVCC/QC2015P/MsgSend/sendCyclic5'
+//  '<S171>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive1/Positive'
+//  '<S172>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive2/Positive'
+//  '<S173>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive3/Positive'
+//  '<S174>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive4/Positive'
+//  '<S175>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive5/Positive'
+//  '<S176>' : 'QC2015P_EVCC/QC2015P/MsgSend/Detect Rise Positive6/Positive'
 
 #endif                                 // RTW_HEADER_QC2015P_EVCC_h_
 

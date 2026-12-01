@@ -97,7 +97,7 @@
 <td width="50%" valign="top">
 
 ### 🔧 参数即改即生效
-把参数拖到画布上改个数值、点「应用」，**毫秒级生效**——不用重启，更不用重新烧录。
+把参数拖到画布上改个数值——**改完立刻生效**（勾选框点一下就发，数字/数组失焦或回车即发），不用点「应用」，更不用重启、烧录。
 
 </td>
 <td width="50%" valign="top">
@@ -193,7 +193,11 @@
 | 📡 DBC 信号 | 👁️ 只读 | 报文里承载的信号值（如电压、电流），**自动翻译成参数名和数字** |
 | 📊 Monitor 变量 | 👁️ 只读 | 模型内部的实时状态（充电进度、检测结果等） |
 
-- 🖱️ **拖拽添加** · ✏️ **点击编辑** · 📋 **全部应用** · 💾 **导入/导出**（JSON） · 📌 **默认配置**（启动即显示常用参数）
+- 🖱️ **拖拽添加** — 从左侧列表拖到画布
+- ⚡ **改完即生效** — 勾选框点一下即发；数字/数组失焦或回车即发，非法输入自动还原，**无需点「应用」**
+- ↩️ **单卡复位** — 一键恢复为加入画布时的值并立即生效
+- 💾 **导入/导出** — 画布配置存为 `.canvas` 文本（与默认配置同格式），导出时可自由选保存路径
+- 📌 **默认配置** — 预置常用参数，启动即显示
 
 ### 3️⃣ 报文追踪 — 15 色标识
 
@@ -320,18 +324,23 @@
 
 ### 仓库里已收录的实测报文
 
-📂 [`通信协议一致性_GBT34658-2025/`](通信协议一致性_GBT34658-2025/) — 已收录 **78 个 BLF**，按标准章节分子目录：
+📂 [`通信协议一致性_GBT34658-2025/`](通信协议一致性_GBT34658-2025/) — 已收录 **130 个 BLF**，按标准章节分子目录：
 
 | 目录（标准章节） | 内容 | 文件数 |
 |:-----------------|:-----|:------:|
 | `8.2.2 版本协商` | EVCC 数据链路层版本协商（DL） | 14 |
+| `8.3.1 不需要确认的短消息` | 传输层短消息·无需确认（TL，双端） | 2 |
+| `8.3.2 需要确认的短消息` | 传输层短消息·需确认（TL，双端） | 9 |
 | `8.3.3 长消息` | EVCC 多帧长消息收发（TL） | 16 |
 | `8.4.2 功能协商FDC=1` | 功能协商（AL，双端） | 13 |
 | `8.4.3 充电模式参数配置FDC=1` | 参数配置（AL，双端） | 9 |
 | `8.4.5 扫码刷卡FDC=1` | 鉴权 / 扫码刷卡（AL，双端） | 15 |
 | `8.4.9 输出回路检测FDC=1` | 输出回路检测（AL，双端） | 10 |
+| `8.4.11 充电模式预充及能量传输FDC=1` | 预充及能量传输（AL，双端） | 19 |
+| `8.4.13 结束FDC=1` | 结束充电（AL，双端） | 22 |
+| `EVCC/` 根目录 | 阶段确认 PhaseAck（AL） | 1 |
 
-> 按被测端分：**EVCC 55 个、SECC 23 个**，全部由本平台自动跑出并录制，CANoe / CANalyzer 可逐帧查看。
+> 按被测端分：**EVCC 85 个、SECC 45 个**，全部由本平台自动跑出并录制，CANoe / CANalyzer 可逐帧查看。
 
 用例编号规则：
 
@@ -345,7 +354,7 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
   └─────────────────────────────────────────── 测试用例
 ```
 
-> 🚧 **持续更新中**：已覆盖 EVCC 的版本协商、长消息与应用层（功能协商 / 参数配置 / 扫码刷卡 / 输出回路检测），以及 SECC 的对应应用层用例；后续按标准顺序补齐其余各项。
+> 🚧 **持续更新中**：已覆盖 EVCC 的版本协商、传输层短消息与长消息，以及应用层（功能协商 / 参数配置 / 扫码刷卡 / 输出回路检测 / 预充及能量传输 / 结束），SECC 侧对应的应用层与传输层短消息；后续按标准顺序补齐其余各项。
 
 ---
 
@@ -383,7 +392,7 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
 
 | 类别 | 积木 |
 |:-----|:-----|
-| 🔌 连接 | 连接（可选 15 款设备、设备号、通道、终端电阻）/ 断开 CAN、等待模型启动、全量复位、重启 HIL 应用 |
+| 🔌 连接 | 连接（可选 17 款设备、设备号、通道、终端电阻）/ 断开 CAN、等待模型启动、全量复位、重启 HIL 应用 |
 | ⚙️ 参数·信号 | 设置参数、读取参数、读 DBC 信号、读 Monitor 变量、当前时间戳 |
 | 🔁 控制 | 等待 N 毫秒、wait_until、if / elseif / else、for / while、break / continue |
 | ✅ 判断·结论 | assert 检查、记录日志、录制控制、PASS / FAIL 结论 |
@@ -430,27 +439,26 @@ print(MsgGet(0x1836F456, "PGI05_K1"))
 
 ---
 
-## 🔌 支持的 CAN 硬件（15 款）
+## 🔌 支持的 CAN 硬件（17 款）
 
 **对你的价值**：不用为了这个平台换盒子——手上有哪种 CAN 设备就用哪种；一台都没有，直接用内置的「虚拟 CAN」。
 
 | 类别 | 品牌 / 型号 | 驱动 DLL |
 |:-----|:-----------|:---------|
 | **原生驱动（9 款）** | ZLG USBCAN2 / USBCANFD-200U、PEAK PCAN 全系、Vector VN 系列、Kvaser 全系、TOSUN 同星 TCANFD、TOOMOSS USB2CAN、SLCAN 串口 | `USBCAN.dll` / `zlgcan.dll` / `vxlapi64.dll` / `libTSCAN.dll` 等 |
-| **本次新增（6 款，经适配层）** | 创芯 USBCAN-2A/2C · CANalyst-II、ESD NTCAN、NI-XNET、ETAS BOA、Intrepid neoVI、EbEl FlexCard（仅经典 CAN） | `ControlCAN.dll` / `ntcan64.dll` / `nixnet.dll` / BOA / `icsneo40.dll` / `fcbase.dll` |
+| **经适配层接入（8 款）** | 创芯 USBCAN-2A/2C · CANalyst-II、ESD NTCAN、NI-XNET、ETAS BOA、Intrepid neoVI、EbEl FlexCard（仅经典 CAN）、**广成 GCAN**（USBCAN-Ⅰ/Ⅱ 全系、mini/OBD/Me、modul 8/16、USBCAN Ⅱ FD） | `ControlCAN.dll` / `ntcan64.dll` / `nixnet.dll` / BOA / `icsneo40.dll` / `fcbase.dll` / `ECanVci64.dll` + `ECANFDVCI64.dll` |
 | **虚拟** | 虚拟双通道（无硬件，内部桥接） | 无 |
 
-> 驱动来源：ZLG 两代、Vector、TOSUN、创芯的 DLL **随包分发**；PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl 需安装各自**官方驱动**。
+> 驱动来源：ZLG 两代、Vector、TOSUN、创芯、**广成**的 DLL **随包分发**；PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl 需安装各自**官方驱动**。
 
 ### 硬件调用方式（本次更新）
 
 - **统一入口，换硬件不影响 1ms 定步长**：所有设备走同一个设备接口和同一条异步 I/O 通道——模型线程只管每 1 毫秒入队/出队，USB 与驱动调用在专用 I/O 线程完成。
-- **新厂商经适配层接入**：本次新增的 6 家统一由硬件抽象层（`vendor/canhw` + `src/can_canhw.cpp`）适配，不再为每家各写一套收发逻辑；**原有 9 款驱动的代码与行为完全不变**。
+- **新厂商经适配层接入**：创芯 / ESD / NI-XNET / ETAS / Intrepid / EbEl / 广成（经典 + FD，共 8 个驱动键）统一由硬件抽象层（`vendor/canhw` + `src/can_canhw.cpp`）适配，不再为每家各写一套收发逻辑；**原有 9 款驱动的代码与行为完全不变**。
 - **脚本跨台架复用**：同一份测试脚本不用改，用环境变量切换硬件即可：
   ```bash
   QC2015P_DEVICE=chuangxin QC2015P_DEVTYPE=4 python TC_xxx.py
   ```
-  支持 `QC2015P_DEVICE / BAUD / DEVTYPE / DEVIDX / TERM / CH / SECC_PHYS / EVCC_PHYS`；不设置时行为与旧版完全一致。
 
 > 📄 完整支持矩阵、各厂商寻址方式与验证状态见 [docs/can-hardware.md](docs/can-hardware.md)。
 
@@ -501,7 +509,7 @@ print(MsgGet(0x1836F456, "PGI05_K1"))
 
 | 依赖 | 说明 | 是否必需 |
 |:-----|:-----|:--------:|
-| **任意支持的 CAN 盒子（15 款）** | ZLG / PEAK PCAN / Vector / Kvaser / TOSUN 同星 / TOOMOSS / SLCAN / 创芯 / ESD / NI-XNET / ETAS / Intrepid / EbEl——用**虚拟 CAN** 模式时不需要硬件 | ⭕ 可选 |
+| **任意支持的 CAN 盒子（17 款）** | ZLG / PEAK PCAN / Vector / Kvaser / TOSUN 同星 / TOOMOSS / SLCAN / 创芯 / ESD / NI-XNET / ETAS / Intrepid / EbEl / 广成 GCAN——用**虚拟 CAN** 模式时不需要硬件 | ⭕ 可选 |
 | **Windows 10/11** | 操作系统 | ✅ |
 | **Chrome / Edge** | 浏览器 | ✅ |
 
@@ -511,7 +519,7 @@ print(MsgGet(0x1836F456, "PGI05_K1"))
 
 **第 1 步：下载** — 下载本仓库的 `build` 文件夹，或从 [Releases](https://github.com/Miki-Hunter/QC2015P_Platform/releases) 下载压缩包。
 
-**第 2 步：连接 CAN（或直接用虚拟的）** — 网页 CAN 面板默认就是「**虚拟CAN（无硬件）**」，直接点连接即可开始测试。接真实设备时按**品牌 → 型号**两级选择（15 款品牌见[硬件支持](#🔌-支持的-can-硬件15-款)），面板还能选终端电阻、单一通道独立工作。注意：ZLG / Vector / TOSUN / 创芯的 DLL 随包；PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl 需安装各自官方驱动。
+**第 2 步：连接 CAN（或直接用虚拟的）** — 网页 CAN 面板默认就是「**虚拟CAN（无硬件）**」，直接点连接即可开始测试。接真实设备时按**品牌 → 型号**两级选择（17 款品牌见[硬件支持](#🔌-支持的-can-硬件17-款)），面板还能选终端电阻、单一通道独立工作。注意：ZLG / Vector / TOSUN / 创芯 / 广成的 DLL 随包；PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl 需安装各自官方驱动。
 
 **第 3 步：启动程序** — 进入 `build` 文件夹，双击 `QC2015P_HIL.exe`。
 
@@ -549,7 +557,7 @@ QC2015P_Platform/
 │   ├── demo.py                      ← 演示脚本
 │   └── screenshots/                 ← 界面截图（12 张）
 │
-├── 📂 通信协议一致性_GBT34658-2025/   ← 一致性测试实测报文（78 个，按标准章节分目录）
+├── 📂 通信协议一致性_GBT34658-2025/   ← 一致性测试实测报文（130 个，按标准章节分目录）
 │
 ├── 📄 README.md                     ← 本文件
 ├── 🎬 演示视频_compressed.mp4        ← 操作演示（1080p，26MB）
@@ -564,7 +572,7 @@ QC2015P_Platform/
 |:-----|:-----|:---------------------|
 | **前端** | Vue.js 3 + Vite 5 | 浏览器里的界面，**不用装客户端** |
 | **后端** | C++ 17 + MinGW-w64 | 真正跑仿真、收发报文的程序，**1 毫秒走一步** |
-| **CAN** | 15 款设备：ZLG / PEAK PCAN / Vector / Kvaser / 同星 / TOOMOSS / SLCAN / 创芯 / ESD / NI / ETAS / Intrepid / EbEl + 虚拟 | 和真实充电桩 / 车辆通信的硬件盒子，主流厂商全覆盖 |
+| **CAN** | 17 款设备：ZLG / PEAK PCAN / Vector / Kvaser / 同星 / TOOMOSS / SLCAN / 创芯 / ESD / NI / ETAS / Intrepid / EbEl / 广成 + 虚拟 | 和真实充电桩 / 车辆通信的硬件盒子，主流厂商全覆盖 |
 | **模型** | Simulink Coder | 充电逻辑图形化搭建，**自动生成代码** |
 | **协议** | GB/T 27930.2-2024 + GB/T 27930-2015 | 新旧两版国标都支持 |
 | **DBC** | CANdb++ 格式 | 报文说明书：**哪几位是电压、哪几位是电流** |
@@ -603,7 +611,7 @@ QC2015P_Platform/
 <summary><b>Q: CAN 连接失败？</b></summary>
 
 1. 不插硬件也能测：面板里选「**虚拟CAN（无硬件）**」即可，它不占用任何设备。
-2. 用真实硬件时，先确认**品牌与型号选对**（面板两级级联），并装好对应厂商驱动（PEAK / Kvaser / TOOMOSS 需官方安装，Vector / TOSUN 的 DLL 已随包）；同一设备也不能被其他软件（CANoe 等）占用。
+2. 用真实硬件时，先确认**品牌与型号选对**（面板两级级联），并装好对应厂商驱动（PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl 需官方安装，ZLG / Vector / TOSUN / 创芯 / 广成的 DLL 已随包）；同一设备也不能被其他软件（CANoe 等）占用。
 3. 点面板「刷新设备」可查看具体通道清单；驱动缺失时接口会给出明确提示。
 </details>
 
@@ -642,6 +650,8 @@ QC2015P_Platform/
 <details>
 <summary><b>📝 更新记录</b>（点开查看）</summary>
 
+- **2026-12-02** — 新增**广成 GCAN** 设备支持（`gcan` 经典 + `gcanfd` FD 两个驱动键，覆盖 USBCAN-Ⅰ/Ⅱ 全系、mini/OBD/Me、modul 8/16、USBCAN Ⅱ FD），驱动 DLL 随包，设备总数 **15 → 17 款**；**参数画布改为实时生效**——勾选即发、数字/数组失焦或回车即发、非法输入自动还原，单卡新增「复位」，导入/导出改为 `.canvas` 文本格式；一致性测试报文扩至 **130 个**（新增 8.3.1/8.3.2 短消息、8.4.11 充电模式预充及能量传输、8.4.13 结束）
+- **2026-11-19** — TOSUN 驱动升级加固（DLL 升至 v1.0.0.46，默认不再调用已知会崩溃的通道探测 API）；SECC/EVCC 页面新增「全量复位」按钮；修复 DBC 中文编码导致的报文列表为空
 - **2026-11-14** — 支持设备扩至 **15 款**：新增创芯（USBCAN/CANalyst-II）、ESD NTCAN、NI-XNET、ETAS BOA、Intrepid neoVI、EbEl FlexCard 六家，统一经硬件适配层（`vendor/canhw`）接入，**原有 9 款驱动行为不变**；硬件调用统一走异步 I/O 通道，换任何设备都不影响 1ms 定步长；Python 脚本支持 `QC2015P_*` 环境变量，同一脚本跨台架直接切换硬件
 - **2026-11-08** — 设备大扩容至 **9 款**（PEAK PCAN、Vector VN、Kvaser、TOSUN 同星、TOOMOSS、SLCAN 串口 + ZLG 两代 + 虚拟），CAN 面板按品牌选型号、支持终端电阻与单通道独立工作；自动化面板新增「全量复位 / 检查相等 / 检查近似 / 等待值变化 / 数组取值」积木与「全量复位」按钮；一致性测试报文扩至 **78 个**并按标准章节分目录（新增扫码刷卡、输出回路检测）
 - **2026-11-06** — 新增**全量软复位** `/api/system/reset`（不重启进程，毫秒级恢复全新状态）；DBC 复用信号修复（信号下拉全量、各复用组保值）；定步长性能加固（窗口化 p99/max 周期统计、锁瘦身）

@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'QC2015P_SECC'.
 //
-// Model version                  : 1.627
+// Model version                  : 1.672
 // Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
-// C/C++ source code generated on : Mon Nov 16 21:04:15 2026
+// C/C++ source code generated on : Tue Dec  1 22:46:03 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Custom Processor->Custom Processor
@@ -53,12 +53,12 @@ struct rt_Simulink_Struct_type {
   real_T CEM_Cycle_Va;                 // Referenced by: '<S32>/CEM_Cycle_Va'
   real_T CHM_Cycle_Va;                 // Referenced by: '<S32>/CHM_Cycle_Va'
   real_T CML_Cycle_Va;                 // Referenced by: '<S32>/CML_Cycle_Va'
-  real_T CONTROL_SECC_Cycle_Va;// Referenced by: '<S116>/CONTROL_SECC_Cycle_Va'
+  real_T CONTROL_SECC_Cycle_Va;// Referenced by: '<S117>/CONTROL_SECC_Cycle_Va'
   real_T CRM_Cycle_Va;                 // Referenced by: '<S32>/CRM_Cycle_Va'
   real_T CRO_Cycle_Va;                 // Referenced by: '<S32>/CRO_Cycle_Va'
   real_T CSD_Cycle_Va;                 // Referenced by: '<S32>/CSD_Cycle_Va'
   real_T CST_Cycle_Va;                 // Referenced by: '<S32>/CST_Cycle_Va'
-  real_T LM_SECC_Cycle_Va;          // Referenced by: '<S116>/LM_SECC_Cycle_Va'
+  real_T LM_SECC_Cycle_Va;          // Referenced by: '<S117>/LM_SECC_Cycle_Va'
   real_T PGI21_A_Max;                  // Referenced by: '<S5>/PGI21_A_Max'
   real_T PGI21_A_Min;                  // Referenced by: '<S5>/PGI21_A_Min'
   real_T PGI21_V_Max;                  // Referenced by: '<S5>/PGI21_V_Max'
@@ -70,8 +70,8 @@ struct rt_Simulink_Struct_type {
                                // Referenced by: '<S5>/PGI93_ChargeCapacity_Va'
   real_T PGI93_DishargeCapacity_Va;
                              // Referenced by: '<S5>/PGI93_DishargeCapacity_Va'
-  real_T SM_RM_SECC_Cycle_Va;    // Referenced by: '<S116>/SM_RM_SECC_Cycle_Va'
-  real_T SM_URM_SECC_Cycle_Va;  // Referenced by: '<S116>/SM_URM_SECC_Cycle_Va'
+  real_T SM_RM_SECC_Cycle_Va;    // Referenced by: '<S117>/SM_RM_SECC_Cycle_Va'
+  real_T SM_URM_SECC_Cycle_Va;  // Referenced by: '<S117>/SM_URM_SECC_Cycle_Va'
   real_T SPN2560_CRM_BMSIdentify_Va;
                             // Referenced by: '<S4>/SPN2560_CRM_BMSIdentify_Va'
   real_T SPN2561_CRM_ChargerIndex_Va;
@@ -128,7 +128,7 @@ struct rt_Simulink_Struct_type {
                         // Referenced by: '<S4>/SPN3612_CSD_Energy_OutPower_Va'
   real_T SPN3613_CSD_ChrgNum_Va;// Referenced by: '<S4>/SPN3613_CSD_ChrgNum_Va'
   real_T TP_CTS_Cycle_Va;             // Referenced by: '<S32>/TP_CTS_Cycle_Va'
-  real_T VC_SECC_Cycle_Va;          // Referenced by: '<S116>/VC_SECC_Cycle_Va'
+  real_T VC_SECC_Cycle_Va;          // Referenced by: '<S117>/VC_SECC_Cycle_Va'
   boolean_T CCS_Data_SW;               // Referenced by: '<S32>/CCS_Data_SW'
   boolean_T CCS_Enable_SW;             // Referenced by: '<S32>/CCS_Enable_SW'
   boolean_T CCS_Enable_Va;             // Referenced by: '<S32>/CCS_Enable_Va'
@@ -146,13 +146,13 @@ struct rt_Simulink_Struct_type {
   boolean_T CML_Enable_Va;             // Referenced by: '<S32>/CML_Enable_Va'
   boolean_T CML_SendOnce;              // Referenced by: '<S32>/CML_SendOnce'
   boolean_T CONTROL_SECC_Data_SW;
-                                // Referenced by: '<S116>/CONTROL_SECC_Data_SW'
+                                // Referenced by: '<S117>/CONTROL_SECC_Data_SW'
   boolean_T CONTROL_SECC_Enable_SW;
-                              // Referenced by: '<S116>/CONTROL_SECC_Enable_SW'
+                              // Referenced by: '<S117>/CONTROL_SECC_Enable_SW'
   boolean_T CONTROL_SECC_Enable_Va;
-                              // Referenced by: '<S116>/CONTROL_SECC_Enable_Va'
+                              // Referenced by: '<S117>/CONTROL_SECC_Enable_Va'
   boolean_T CONTROL_SECC_SendOnce;
-                               // Referenced by: '<S116>/CONTROL_SECC_SendOnce'
+                               // Referenced by: '<S117>/CONTROL_SECC_SendOnce'
   boolean_T CRM_Data_SW;               // Referenced by: '<S32>/CRM_Data_SW'
   boolean_T CRM_Enable_SW;             // Referenced by: '<S32>/CRM_Enable_SW'
   boolean_T CRM_Enable_Va;             // Referenced by: '<S32>/CRM_Enable_Va'
@@ -170,10 +170,10 @@ struct rt_Simulink_Struct_type {
   boolean_T CST_Enable_Va;             // Referenced by: '<S32>/CST_Enable_Va'
   boolean_T CST_SendOnce;              // Referenced by: '<S32>/CST_SendOnce'
   boolean_T Card;                      // Referenced by: '<Root>/Card'
-  boolean_T LM_SECC_Data_SW;         // Referenced by: '<S116>/LM_SECC_Data_SW'
-  boolean_T LM_SECC_Enable_SW;     // Referenced by: '<S116>/LM_SECC_Enable_SW'
-  boolean_T LM_SECC_Enable_Va;     // Referenced by: '<S116>/LM_SECC_Enable_Va'
-  boolean_T LM_SECC_SendOnce;       // Referenced by: '<S116>/LM_SECC_SendOnce'
+  boolean_T LM_SECC_Data_SW;         // Referenced by: '<S117>/LM_SECC_Data_SW'
+  boolean_T LM_SECC_Enable_SW;     // Referenced by: '<S117>/LM_SECC_Enable_SW'
+  boolean_T LM_SECC_Enable_Va;     // Referenced by: '<S117>/LM_SECC_Enable_Va'
+  boolean_T LM_SECC_SendOnce;       // Referenced by: '<S117>/LM_SECC_SendOnce'
   boolean_T PGI01_Enable;              // Referenced by: '<S5>/PGI01_Enable'
   boolean_T PGI02_Enable;              // Referenced by: '<S5>/PGI02_Enable'
   boolean_T PGI03_Enable;              // Referenced by: '<S5>/PGI03_Enable'
@@ -224,9 +224,9 @@ struct rt_Simulink_Struct_type {
   boolean_T SECC_2015P_Enable;     // Referenced by: '<Root>/SECC_2015P_Enable'
   boolean_T SECC_ChargeSta;           // Referenced by: '<Root>/SECC_ChargeSta'
   boolean_T SECC_DefineMsg_Enable;
-                               // Referenced by: '<S116>/SECC_DefineMsg_Enable'
+                               // Referenced by: '<S117>/SECC_DefineMsg_Enable'
   boolean_T SECC_DefineMsg_SendOnce;
-                             // Referenced by: '<S116>/SECC_DefineMsg_SendOnce'
+                             // Referenced by: '<S117>/SECC_DefineMsg_SendOnce'
   boolean_T SECC_DiagSW;               // Referenced by: '<S5>/SECC_DiagSW'
   boolean_T SECC_LM_Pause;             // Referenced by: '<S5>/SECC_LM_Pause'
   boolean_T SECC_LM_STOPRecv;         // Referenced by: '<S5>/SECC_LM_STOPRecv'
@@ -244,19 +244,19 @@ struct rt_Simulink_Struct_type {
   boolean_T SECC_VNMan_SW;             // Referenced by: '<S5>/SECC_VNMan_SW'
   boolean_T SECC_VersionResult_SW;
                                  // Referenced by: '<S5>/SECC_VersionResult_SW'
-  boolean_T SM_RM_SECC_Data_SW;   // Referenced by: '<S116>/SM_RM_SECC_Data_SW'
+  boolean_T SM_RM_SECC_Data_SW;   // Referenced by: '<S117>/SM_RM_SECC_Data_SW'
   boolean_T SM_RM_SECC_Enable_SW;
-                                // Referenced by: '<S116>/SM_RM_SECC_Enable_SW'
+                                // Referenced by: '<S117>/SM_RM_SECC_Enable_SW'
   boolean_T SM_RM_SECC_Enable_Va;
-                                // Referenced by: '<S116>/SM_RM_SECC_Enable_Va'
-  boolean_T SM_RM_SECC_SendOnce; // Referenced by: '<S116>/SM_RM_SECC_SendOnce'
-  boolean_T SM_URM_SECC_Data_SW; // Referenced by: '<S116>/SM_URM_SECC_Data_SW'
+                                // Referenced by: '<S117>/SM_RM_SECC_Enable_Va'
+  boolean_T SM_RM_SECC_SendOnce; // Referenced by: '<S117>/SM_RM_SECC_SendOnce'
+  boolean_T SM_URM_SECC_Data_SW; // Referenced by: '<S117>/SM_URM_SECC_Data_SW'
   boolean_T SM_URM_SECC_Enable_SW;
-                               // Referenced by: '<S116>/SM_URM_SECC_Enable_SW'
+                               // Referenced by: '<S117>/SM_URM_SECC_Enable_SW'
   boolean_T SM_URM_SECC_Enable_Va;
-                               // Referenced by: '<S116>/SM_URM_SECC_Enable_Va'
+                               // Referenced by: '<S117>/SM_URM_SECC_Enable_Va'
   boolean_T SM_URM_SECC_SendOnce;
-                                // Referenced by: '<S116>/SM_URM_SECC_SendOnce'
+                                // Referenced by: '<S117>/SM_URM_SECC_SendOnce'
   boolean_T SPN2560_CRM_BMSIdentify_SW;
                             // Referenced by: '<S4>/SPN2560_CRM_BMSIdentify_SW'
   boolean_T SPN2561_CRM_ChargerIndex_SW;
@@ -317,10 +317,10 @@ struct rt_Simulink_Struct_type {
   boolean_T TP_CTS_Enable_SW;        // Referenced by: '<S32>/TP_CTS_Enable_SW'
   boolean_T TP_CTS_Enable_Va;        // Referenced by: '<S32>/TP_CTS_Enable_Va'
   boolean_T TP_CTS_SendOnce;          // Referenced by: '<S32>/TP_CTS_SendOnce'
-  boolean_T VC_SECC_Data_SW;         // Referenced by: '<S116>/VC_SECC_Data_SW'
-  boolean_T VC_SECC_Enable_SW;     // Referenced by: '<S116>/VC_SECC_Enable_SW'
-  boolean_T VC_SECC_Enable_Va;     // Referenced by: '<S116>/VC_SECC_Enable_Va'
-  boolean_T VC_SECC_SendOnce;       // Referenced by: '<S116>/VC_SECC_SendOnce'
+  boolean_T VC_SECC_Data_SW;         // Referenced by: '<S117>/VC_SECC_Data_SW'
+  boolean_T VC_SECC_Enable_SW;     // Referenced by: '<S117>/VC_SECC_Enable_SW'
+  boolean_T VC_SECC_Enable_Va;     // Referenced by: '<S117>/VC_SECC_Enable_Va'
+  boolean_T VC_SECC_SendOnce;       // Referenced by: '<S117>/VC_SECC_SendOnce'
   uint16_T PGI01_FCFDC_20;             // Referenced by: '<S5>/PGI01_FCFDC_20'
   uint16_T PGI01_FCFDC_30;             // Referenced by: '<S5>/PGI01_FCFDC_30'
   uint16_T PGI01_FCFDC_40;             // Referenced by: '<S5>/PGI01_FCFDC_40'
@@ -329,8 +329,8 @@ struct rt_Simulink_Struct_type {
   uint16_T PGI01_FCFDC_70;             // Referenced by: '<S5>/PGI01_FCFDC_70'
   uint16_T PGI01_FCFDC_80;             // Referenced by: '<S5>/PGI01_FCFDC_80'
   uint32_T SECC_CVList[4];             // Referenced by: '<S5>/CvList'
-  uint32_T SECC_DefineMsg_Cycle;// Referenced by: '<S116>/SECC_DefineMsg_Cycle'
-  uint32_T SECC_DefineMsg_ID;      // Referenced by: '<S116>/SECC_DefineMsg_ID'
+  uint32_T SECC_DefineMsg_Cycle;// Referenced by: '<S117>/SECC_DefineMsg_Cycle'
+  uint32_T SECC_DefineMsg_ID;      // Referenced by: '<S117>/SECC_DefineMsg_ID'
   uint32_T SECC_ProtocolVersion_Va;
                                // Referenced by: '<S5>/SECC_ProtocolVersion_Va'
   uint8_T CCS_Data_Va[8];              // Referenced by: '<S32>/CCS_Data_Va'
@@ -338,12 +338,12 @@ struct rt_Simulink_Struct_type {
   uint8_T CHM_Data_Va[8];              // Referenced by: '<S32>/CHM_Data_Va'
   uint8_T CML_Data_Va[8];              // Referenced by: '<S32>/CML_Data_Va'
   uint8_T CONTROL_SECC_Data_Va[8];
-                                // Referenced by: '<S116>/CONTROL_SECC_Data_Va'
+                                // Referenced by: '<S117>/CONTROL_SECC_Data_Va'
   uint8_T CRM_Data_Va[8];              // Referenced by: '<S32>/CRM_Data_Va'
   uint8_T CRO_Data_Va[8];              // Referenced by: '<S32>/CRO_Data_Va'
   uint8_T CSD_Data_Va[8];              // Referenced by: '<S32>/CSD_Data_Va'
   uint8_T CST_Data_Va[8];              // Referenced by: '<S32>/CST_Data_Va'
-  uint8_T LM_SECC_Data_Va[8];        // Referenced by: '<S116>/LM_SECC_Data_Va'
+  uint8_T LM_SECC_Data_Va[8];        // Referenced by: '<S117>/LM_SECC_Data_Va'
   uint8_T PGI01;                       // Referenced by: '<S5>/PGI01'
   uint8_T PGI03_Data[8];               // Referenced by: '<S5>/PGI03_Data'
   uint8_T PGI05;                       // Referenced by: '<S5>/PGI05'
@@ -386,19 +386,19 @@ struct rt_Simulink_Struct_type {
   uint8_T PGI93;                       // Referenced by: '<S5>/PGI93'
   uint8_T SECC_CANType;                // Referenced by: '<S5>/SECC_CANType'
   uint8_T SECC_CPVersion;              // Referenced by: '<S5>/SECC_CPVersion'
-  uint8_T SECC_DefineMsg_Data[8];// Referenced by: '<S116>/SECC_DefineMsg_Data'
+  uint8_T SECC_DefineMsg_Data[8];// Referenced by: '<S117>/SECC_DefineMsg_Data'
   uint8_T SECC_DefineMsg_Extended;
-                             // Referenced by: '<S116>/SECC_DefineMsg_Extended'
+                             // Referenced by: '<S117>/SECC_DefineMsg_Extended'
   uint8_T SECC_DefineMsg_Length;
-                               // Referenced by: '<S116>/SECC_DefineMsg_Length'
+                               // Referenced by: '<S117>/SECC_DefineMsg_Length'
   uint8_T SECC_K_Limit;                // Referenced by: '<S5>/SECC_K_Limit'
   uint8_T SECC_Reserved_VN;           // Referenced by: '<S5>/SECC_Reserved_VN'
   uint8_T SECC_TLVersion;              // Referenced by: '<S5>/SECC_TLVersion'
   uint8_T SECC_VersionResult_Va; // Referenced by: '<S5>/SECC_VersionResult_Va'
-  uint8_T SM_RM_SECC_Data_Va[8];  // Referenced by: '<S116>/SM_RM_SECC_Data_Va'
-  uint8_T SM_URM_SECC_Data_Va[8];// Referenced by: '<S116>/SM_URM_SECC_Data_Va'
+  uint8_T SM_RM_SECC_Data_Va[8];  // Referenced by: '<S117>/SM_RM_SECC_Data_Va'
+  uint8_T SM_URM_SECC_Data_Va[8];// Referenced by: '<S117>/SM_URM_SECC_Data_Va'
   uint8_T TP_CTS_Data_Va[8];           // Referenced by: '<S32>/TP_CTS_Data_Va'
-  uint8_T VC_SECC_Data_Va[8];        // Referenced by: '<S116>/VC_SECC_Data_Va'
+  uint8_T VC_SECC_Data_Va[8];        // Referenced by: '<S117>/VC_SECC_Data_Va'
 };
 
 extern CAN_DATATYPE CAN_DATATYPE_GROUND;
@@ -492,13 +492,13 @@ class QC2015P_SECC final
     CAN_MSG_BUS Switch4_h;             // '<S19>/Switch4'
     CAN_MSG_BUS Switch4_cs;            // '<S10>/Switch4'
     CAN_MSG_BUS Switch4_mu;            // '<S11>/Switch4'
-    CAN_MESSAGE_BUS CANPack6;          // '<S116>/CAN Pack6'
-    CAN_MESSAGE_BUS CANPack;           // '<S116>/CAN Pack'
-    CAN_MESSAGE_BUS CANPack1;          // '<S116>/CAN Pack1'
-    CAN_MESSAGE_BUS CANPack2;          // '<S116>/CAN Pack2'
-    CAN_MESSAGE_BUS CANPack3;          // '<S116>/CAN Pack3'
-    CAN_MESSAGE_BUS CANPack4;          // '<S116>/CAN Pack4'
-    CAN_MESSAGE_BUS VectorConcatenate[6];// '<S116>/Vector Concatenate'
+    CAN_MESSAGE_BUS CANPack6;          // '<S117>/CAN Pack6'
+    CAN_MESSAGE_BUS CANPack;           // '<S117>/CAN Pack'
+    CAN_MESSAGE_BUS CANPack1;          // '<S117>/CAN Pack1'
+    CAN_MESSAGE_BUS CANPack2;          // '<S117>/CAN Pack2'
+    CAN_MESSAGE_BUS CANPack3;          // '<S117>/CAN Pack3'
+    CAN_MESSAGE_BUS CANPack4;          // '<S117>/CAN Pack4'
+    CAN_MESSAGE_BUS VectorConcatenate[6];// '<S117>/Vector Concatenate'
     CAN_MESSAGE_BUS CANPack1_l;        // '<S4>/CAN Pack1'
     CAN_MESSAGE_BUS CANPack19;         // '<S4>/CAN Pack19'
     CAN_MESSAGE_BUS CANPack22;         // '<S4>/CAN Pack22'
@@ -609,6 +609,7 @@ class QC2015P_SECC final
     real_T SPN3603_BSD_MaxCellU;       // '<S3>/CAN Unpack8'
     real_T SPN3604_BSD_MinBatT;        // '<S3>/CAN Unpack8'
     real_T SPN3605_BSD_MaxBatT;        // '<S3>/CAN Unpack8'
+    real_T Switch53;                   // '<S5>/Switch53'
     real_T CANFDUnpack_o1;             // '<S5>/CAN FD Unpack'
     real_T CANFDUnpack_o2;             // '<S5>/CAN FD Unpack'
     real_T CANFDUnpack_o3;             // '<S5>/CAN FD Unpack'
@@ -622,7 +623,7 @@ class QC2015P_SECC final
     real_T DataTypeConversion26;       // '<S5>/Data Type Conversion26'
     real_T RandomNumber;               // '<S5>/Random Number'
     real_T RandomNumber1;              // '<S5>/Random Number1'
-    real_T DataTypeConversion10[5];    // '<S5>/Data Type Conversion10'
+    real_T DataTypeConversion10[6];    // '<S5>/Data Type Conversion10'
     real_T enable_m;                   // '<S5>/normal250_3'
     real_T enable_g;                   // '<S5>/normal250_2'
     real_T enable_i;                   // '<S5>/normal250_1'
@@ -640,12 +641,13 @@ class QC2015P_SECC final
     real_T RebootAllow;                // '<S5>/QC2015P_STOP'
     real_T SEQ;                        // '<S5>/QC2015P_MAIN'
     real_T ReStart;                    // '<S5>/QC2015P_MAIN'
-    real_T enable_l;                   // '<S116>/sendCyclic5'
-    real_T enable_a;                   // '<S116>/sendCyclic4'
-    real_T enable_f;                   // '<S116>/sendCyclic3'
-    real_T enable_mg;                  // '<S116>/sendCyclic2'
-    real_T enable_a4;                  // '<S116>/sendCyclic1'
-    real_T enable_h;                   // '<S116>/sendCyclic'
+    real_T enable_l;                   // '<S117>/sendCyclic5'
+    real_T enable_a;                   // '<S117>/sendCyclic4'
+    real_T enable_f;                   // '<S117>/sendCyclic3'
+    real_T enable_mg;                  // '<S117>/sendCyclic2'
+    real_T enable_a4;                  // '<S117>/sendCyclic1'
+    real_T enable_h;                   // '<S117>/sendCyclic'
+    real_T SEQ_a;                      // '<S5>/LM_Send'
     real_T LM_NACK;                    // '<S5>/LM_Send'
     real_T sendFlg;                    // '<S5>/LM_Send'
     real_T n_num;                      // '<S5>/LM_Send'
@@ -686,6 +688,7 @@ class QC2015P_SECC final
     real_T Sw9;                        // '<S4>/Sw9'
     real_T ChargeCapacity;             // '<S4>/Data Type Conversion12'
     real_T SEQ_g;                      // '<S4>/Data Type Conversion11'
+    real_T TPCM_SEQ;                   // '<S4>/Data Type Conversion14'
     real_T TmpBufferAtTmpGroundAtBusCreato;
     real_T TmpBufferAtTmpGroundAtBusCrea_p;
     real_T TmpBufferAtTmpGroundAtBusCrea_m;
@@ -727,11 +730,11 @@ class QC2015P_SECC final
     uint8_T Switch45[16];              // '<S5>/Switch45'
     uint8_T Delay1;                    // '<S5>/Delay1'
     uint8_T Transpose[8];              // '<S5>/Transpose'
-    uint8_T Switch8[8];                // '<S116>/Switch8'
-    uint8_T Switch12[8];               // '<S116>/Switch12'
-    uint8_T Switch10[8];               // '<S116>/Switch10'
-    uint8_T Switch5[8];                // '<S116>/Switch5'
-    uint8_T Switch14[8];               // '<S116>/Switch14'
+    uint8_T Switch8[8];                // '<S117>/Switch8'
+    uint8_T Switch12[8];               // '<S117>/Switch12'
+    uint8_T Switch10[8];               // '<S117>/Switch10'
+    uint8_T Switch5[8];                // '<S117>/Switch5'
+    uint8_T Switch14[8];               // '<S117>/Switch14'
     uint8_T PGI_Enable[255];           // '<S5>/QC2015P_MAIN'
     uint8_T Data_PGI03[8];             // '<S5>/QC2015P_MAIN'
     uint8_T K1;                        // '<S5>/QC2015P_MAIN'
@@ -759,6 +762,7 @@ class QC2015P_SECC final
     uint8_T CTS_Data[8];               // '<S4>/J1939_TP.CM_Recv'
     uint8_T SPN;                       // '<S4>/J1939_TP.CM_Recv'
     boolean_T Delay;                   // '<S5>/Delay'
+    boolean_T Delay2;                  // '<S5>/Delay2'
     boolean_T Compare;                 // '<S97>/Compare'
     B_MAIN_CNT_QC2015P_SECC_T sf_MAIN_CNT_e;// '<S5>/MAIN_CNT'
     B_MAIN_CNT_QC2015P_SECC_T sf_MAIN_CNT;// '<S4>/MAIN_CNT'
@@ -772,11 +776,13 @@ class QC2015P_SECC final
     real_T UnitDelay17_DSTATE;         // '<S5>/Unit Delay17'
     real_T UnitDelay12_DSTATE;         // '<S5>/Unit Delay12'
     real_T UnitDelay13_DSTATE;         // '<S5>/Unit Delay13'
+    real_T UnitDelay5_DSTATE;          // '<S5>/Unit Delay5'
     real_T DiscreteTimeIntegrator_DSTATE;// '<S5>/Discrete-Time Integrator'
     real_T UnitDelay9_DSTATE;          // '<S5>/Unit Delay9'
     real_T UnitDelay15_DSTATE;         // '<S5>/Unit Delay15'
     real_T UnitDelay8_DSTATE;          // '<S5>/Unit Delay8'
     real_T UnitDelay10_DSTATE;         // '<S5>/Unit Delay10'
+    real_T UnitDelay14_DSTATE;         // '<S5>/Unit Delay14'
     real_T DiscreteTimeIntegrator_DSTATE_i;// '<S4>/Discrete-Time Integrator'
     real_T NextOutput;                 // '<S5>/Random Number'
     real_T NextOutput_a;               // '<S5>/Random Number1'
@@ -792,7 +798,7 @@ class QC2015P_SECC final
     real_T STOP_reason;                // '<S5>/QC2015P_MAIN'
     real_T STOP_type;                  // '<S5>/QC2015P_MAIN'
     real_T Temp_PGI03_Enable;          // '<S5>/QC2015P_MAIN'
-    real_T cnt_j;                      // '<S116>/sendCyclic5'
+    real_T cnt_j;                      // '<S117>/sendCyclic5'
     real_T err_cnt;                    // '<S5>/LM_Send'
     real_T LMS_T1;                     // '<S5>/LM_Send'
     real_T local_n;                    // '<S5>/LM_Send'
@@ -883,7 +889,7 @@ class QC2015P_SECC final
     uint8_T UnitDelay_DSTATE[8];       // '<S5>/Unit Delay'
     uint8_T UnitDelay_DSTATE_l[255];   // '<S4>/Unit Delay'
     boolean_T Delay_DSTATE[10];        // '<S5>/Delay'
-    boolean_T UnitDelay4_DSTATE;       // '<S5>/Unit Delay4'
+    boolean_T Delay2_DSTATE_j[10];     // '<S5>/Delay2'
     boolean_T UnitDelay6_DSTATE;       // '<S5>/Unit Delay6'
     boolean_T UnitDelay19_DSTATE;      // '<S5>/Unit Delay19'
     boolean_T DelayInput1_DSTATE;      // '<S147>/Delay Input1'
@@ -943,8 +949,8 @@ class QC2015P_SECC final
     uint8_T is_S2;                     // '<S5>/QC2015P_MAIN'
     uint8_T is_ReLink_Reboot;          // '<S5>/QC2015P_MAIN'
     uint8_T is_Rebooting;              // '<S5>/QC2015P_MAIN'
-    uint8_T is_active_c28_QC2015P_SECC;// '<S116>/sendCyclic5'
-    uint8_T is_c28_QC2015P_SECC;       // '<S116>/sendCyclic5'
+    uint8_T is_active_c28_QC2015P_SECC;// '<S117>/sendCyclic5'
+    uint8_T is_c28_QC2015P_SECC;       // '<S117>/sendCyclic5'
     uint8_T is_active_c15_QC2015P_SECC;// '<S5>/LM_Send'
     uint8_T is_c15_QC2015P_SECC;       // '<S5>/LM_Send'
     uint8_T is_S1_S4;                  // '<S5>/LM_Send'
@@ -982,11 +988,11 @@ class QC2015P_SECC final
     DW_normal1000_50for3_QC2015P__T sf_normal1000_50for3_;// '<S5>/normal1000_50for3_' 
     DW_normal1000_50for3_QC2015P__T sf_normal1000_50for3;// '<S5>/normal1000_50for3' 
     DW_keep1_for10ms_QC2015P_SECC_T sf_keep1_for10ms1;// '<S5>/keep1_for10ms1'
-    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic4_f;// '<S116>/sendCyclic4'
-    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic3_d;// '<S116>/sendCyclic3'
-    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic2_n;// '<S116>/sendCyclic2'
-    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic1_m;// '<S116>/sendCyclic1'
-    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic_e;// '<S116>/sendCyclic'
+    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic4_f;// '<S117>/sendCyclic4'
+    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic3_d;// '<S117>/sendCyclic3'
+    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic2_n;// '<S117>/sendCyclic2'
+    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic1_m;// '<S117>/sendCyclic1'
+    DW_sendCyclic_QC2015P_SECC_T sf_sendCyclic_e;// '<S117>/sendCyclic'
     DW_MAIN_CNT_QC2015P_SECC_T sf_MAIN_CNT_e;// '<S5>/MAIN_CNT'
     DW_normal250_QC2015P_SECC_T sf_normal250_5;// '<S4>/normal250_5'
     DW_normal250_QC2015P_SECC_T sf_normal250_4;// '<S4>/normal250_4'
@@ -1153,22 +1159,23 @@ class QC2015P_SECC final
   void QC2015P_SECC_exit_internal_End(void);
   void QC2015P_SECC_End(void);
   void QC2015P_SECC_Authentic(void);
-  void QC2015P_SECC_Send_PGI51(void);
+  void QC2015P_SECC_FN(void);
   void QC2015P_SECC_OutLoopDete(void);
   void QC2015P_SECC_ParmCfg(void);
   void QC2015P_SECC_EnTrans(void);
   void exit_internal_QC2015P_BeforeEnd(void);
   void QC2015P_SECC_QC2015P_BeforeEnd(const boolean_T *LogicalOperator38, const
-    real_T *Switch53, const uint8_T Transpose1[8]);
+    uint8_T Transpose1[8]);
   void QC2015P_S_exit_internal_QC2015P(void);
   void QC2015P_SE_enter_atomic_init_gp(void);
   void QC2015P_SECC_QC2015P(const boolean_T *LogicalOperator38, const real_T
-    *Switch53, const real_T *out, const uint8_T Transpose1[8]);
+    *out, const uint8_T Transpose1[8]);
   void QC2015P_SE_enter_atomic_init_S0(void);
   void enter_atomic_S0_init_or_S2_fini(void);
-  void QC2015P_SECC_S1(const real_T DataTypeConversion6[8], const real_T
-                       *DataTypeConversion40, const boolean_T *LogicalOperator4);
-  void QC2015_enter_internal_Reply_RTS(void);
+  void QC2015P_SECC_Puase(const real_T *DataTypeConversion40);
+  void QC2015P_SECC_S1(const real_T DataTypeConversion6[8], const boolean_T
+                       *LogicalOperator4, const real_T *DataTypeConversion40);
+  void QC2015_enter_internal_Reply_RTS(real_T *SEQ_i);
   void QC2015P_SECC_Send_CRO(void);
   void QC2015_exit_internal_Chage_Step(void);
   void QC2015P_S_enter_atomic_Send_CEM(void);
@@ -1215,10 +1222,6 @@ extern const QC2015P_SECC::ConstP_QC2015P_SECC_T QC2015P_SECC_ConstP;
 //  Block '<S4>/Switch1' : Unused code path elimination
 //  Block '<S4>/Switch2' : Unused code path elimination
 //  Block '<S4>/Switch44' : Unused code path elimination
-//  Block '<S5>/Constant59' : Unused code path elimination
-//  Block '<S5>/Min of Elements3' : Unused code path elimination
-//  Block '<S5>/Switch55' : Unused code path elimination
-//  Block '<S5>/Unit Delay14' : Unused code path elimination
 //  Block '<Root>/Data Type Conversion' : Eliminate redundant data type conversion
 //  Block '<Root>/Data Type Conversion1' : Eliminate redundant data type conversion
 //  Block '<S4>/Data Type Conversion9' : Eliminate redundant data type conversion
@@ -1341,26 +1344,26 @@ extern const QC2015P_SECC::ConstP_QC2015P_SECC_T QC2015P_SECC_ConstP;
 //  '<S100>' : 'QC2015P_SECC/QC2015P/Compare To Constant29'
 //  '<S101>' : 'QC2015P_SECC/QC2015P/Compare To Constant3'
 //  '<S102>' : 'QC2015P_SECC/QC2015P/Compare To Constant30'
-//  '<S103>' : 'QC2015P_SECC/QC2015P/Compare To Constant36'
-//  '<S104>' : 'QC2015P_SECC/QC2015P/Compare To Constant37'
-//  '<S105>' : 'QC2015P_SECC/QC2015P/Compare To Constant4'
-//  '<S106>' : 'QC2015P_SECC/QC2015P/Compare To Constant41'
-//  '<S107>' : 'QC2015P_SECC/QC2015P/Compare To Constant5'
-//  '<S108>' : 'QC2015P_SECC/QC2015P/Compare To Constant6'
-//  '<S109>' : 'QC2015P_SECC/QC2015P/Compare To Constant7'
-//  '<S110>' : 'QC2015P_SECC/QC2015P/Compare To Constant8'
-//  '<S111>' : 'QC2015P_SECC/QC2015P/Compare To Constant9'
-//  '<S112>' : 'QC2015P_SECC/QC2015P/LM_Recv'
-//  '<S113>' : 'QC2015P_SECC/QC2015P/LM_Send'
-//  '<S114>' : 'QC2015P_SECC/QC2015P/MAIN_CNT'
-//  '<S115>' : 'QC2015P_SECC/QC2015P/MATLAB Function1'
-//  '<S116>' : 'QC2015P_SECC/QC2015P/MsgSend'
-//  '<S117>' : 'QC2015P_SECC/QC2015P/PACK_LM'
-//  '<S118>' : 'QC2015P_SECC/QC2015P/Pack_LM_ACK'
-//  '<S119>' : 'QC2015P_SECC/QC2015P/QC2015P_MAIN'
-//  '<S120>' : 'QC2015P_SECC/QC2015P/QC2015P_STOP'
-//  '<S121>' : 'QC2015P_SECC/QC2015P/VN'
-//  '<S122>' : 'QC2015P_SECC/QC2015P/get_lm_tfra'
+//  '<S103>' : 'QC2015P_SECC/QC2015P/Compare To Constant31'
+//  '<S104>' : 'QC2015P_SECC/QC2015P/Compare To Constant36'
+//  '<S105>' : 'QC2015P_SECC/QC2015P/Compare To Constant37'
+//  '<S106>' : 'QC2015P_SECC/QC2015P/Compare To Constant4'
+//  '<S107>' : 'QC2015P_SECC/QC2015P/Compare To Constant41'
+//  '<S108>' : 'QC2015P_SECC/QC2015P/Compare To Constant5'
+//  '<S109>' : 'QC2015P_SECC/QC2015P/Compare To Constant6'
+//  '<S110>' : 'QC2015P_SECC/QC2015P/Compare To Constant7'
+//  '<S111>' : 'QC2015P_SECC/QC2015P/Compare To Constant8'
+//  '<S112>' : 'QC2015P_SECC/QC2015P/Compare To Constant9'
+//  '<S113>' : 'QC2015P_SECC/QC2015P/LM_Recv'
+//  '<S114>' : 'QC2015P_SECC/QC2015P/LM_Send'
+//  '<S115>' : 'QC2015P_SECC/QC2015P/MAIN_CNT'
+//  '<S116>' : 'QC2015P_SECC/QC2015P/MATLAB Function1'
+//  '<S117>' : 'QC2015P_SECC/QC2015P/MsgSend'
+//  '<S118>' : 'QC2015P_SECC/QC2015P/PACK_LM'
+//  '<S119>' : 'QC2015P_SECC/QC2015P/Pack_LM_ACK'
+//  '<S120>' : 'QC2015P_SECC/QC2015P/QC2015P_MAIN'
+//  '<S121>' : 'QC2015P_SECC/QC2015P/QC2015P_STOP'
+//  '<S122>' : 'QC2015P_SECC/QC2015P/VN'
 //  '<S123>' : 'QC2015P_SECC/QC2015P/keep1_for10000ms'
 //  '<S124>' : 'QC2015P_SECC/QC2015P/keep1_for10ms'
 //  '<S125>' : 'QC2015P_SECC/QC2015P/keep1_for10ms1'

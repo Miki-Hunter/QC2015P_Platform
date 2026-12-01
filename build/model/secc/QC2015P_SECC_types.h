@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'QC2015P_SECC'.
 //
-// Model version                  : 1.627
+// Model version                  : 1.672
 // Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
-// C/C++ source code generated on : Mon Nov 16 21:04:15 2026
+// C/C++ source code generated on : Tue Dec  1 22:46:03 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Custom Processor->Custom Processor
@@ -94,20 +94,22 @@ struct UserMonitor_SECC
   boolean_T RelinkAllow;
   boolean_T RebootAllow;
   boolean_T DetectAllow;
+  uint16_T LM_SEQ;
 };
 
 #endif
 
-#ifndef DEFINED_TYPEDEF_FOR_struct_WCv6ubosP3YfKvVoToJBJ_
-#define DEFINED_TYPEDEF_FOR_struct_WCv6ubosP3YfKvVoToJBJ_
+#ifndef DEFINED_TYPEDEF_FOR_struct_Xwd4F72km8HqOoHPkd9VNF_
+#define DEFINED_TYPEDEF_FOR_struct_Xwd4F72km8HqOoHPkd9VNF_
 
-struct struct_WCv6ubosP3YfKvVoToJBJ
+struct struct_Xwd4F72km8HqOoHPkd9VNF
 {
   real_T SEQ;
   real_T ChargeCapacity;
   real_T signal3;
   real_T signal4;
   real_T signal5;
+  real_T TPCM_SEQ;
 };
 
 #endif

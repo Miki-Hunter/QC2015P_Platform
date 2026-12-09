@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'QC2015P_SECC'.
 //
-// Model version                  : 1.672
+// Model version                  : 1.694
 // Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
-// C/C++ source code generated on : Tue Dec  1 22:46:03 2026
+// C/C++ source code generated on : Wed Dec  9 22:51:41 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Custom Processor->Custom Processor
@@ -875,12 +875,12 @@ class QC2015P_SECC final
     int_T CANPack29_ModeSignalID;      // '<S4>/CAN Pack29'
     int_T CANPack32_ModeSignalID;      // '<S4>/CAN Pack32'
     uint16_T temporalCounter_i1;       // '<S5>/keep1_for10000ms'
-    uint16_T temporalCounter_i1_m;     // '<S5>/QC2015P_MAIN'
+    uint16_T temporalCounter_i1_b;     // '<S5>/QC2015P_MAIN'
     uint16_T temporalCounter_i2;       // '<S5>/QC2015P_MAIN'
     uint16_T temporalCounter_i1_a;     // '<S4>/MAIN'
     uint16_T temporalCounter_i2_i;     // '<S4>/MAIN'
     uint16_T temporalCounter_i3;       // '<S4>/J1939_TP.CM_Recv'
-    uint16_T temporalCounter_i1_b;     // '<S4>/Chart'
+    uint16_T temporalCounter_i1_bu;    // '<S4>/Chart'
     uint8_T UnitDelay11_DSTATE[255];   // '<S5>/Unit Delay11'
     uint8_T Delay1_DSTATE[50];         // '<S5>/Delay1'
     uint8_T UnitDelay7_DSTATE;         // '<S5>/Unit Delay7'
@@ -932,17 +932,16 @@ class QC2015P_SECC final
     uint8_T is_QC2015P_BeforeEnd;      // '<S5>/QC2015P_MAIN'
     uint8_T is_Authentic;              // '<S5>/QC2015P_MAIN'
     uint8_T is_Authentic_Main;         // '<S5>/QC2015P_MAIN'
-    uint8_T is_Send_PGI31;             // '<S5>/QC2015P_MAIN'
-    uint8_T is_FC_Start_b;             // '<S5>/QC2015P_MAIN'
+    uint8_T is_FC_Start_a;             // '<S5>/QC2015P_MAIN'
     uint8_T is_FN;                     // '<S5>/QC2015P_MAIN'
-    uint8_T is_FC_Start_h;             // '<S5>/QC2015P_MAIN'
+    uint8_T is_FC_Start_p;             // '<S5>/QC2015P_MAIN'
     uint8_T is_OutLoopDete;            // '<S5>/QC2015P_MAIN'
-    uint8_T is_FC_Start_i;             // '<S5>/QC2015P_MAIN'
+    uint8_T is_FC_Start_n;             // '<S5>/QC2015P_MAIN'
     uint8_T is_Send_PGI51;             // '<S5>/QC2015P_MAIN'
     uint8_T is_Detecting;              // '<S5>/QC2015P_MAIN'
     uint8_T is_ManualSet;              // '<S5>/QC2015P_MAIN'
     uint8_T is_ParmCfg;                // '<S5>/QC2015P_MAIN'
-    uint8_T is_FC_Start_f;             // '<S5>/QC2015P_MAIN'
+    uint8_T is_FC_Start_k;             // '<S5>/QC2015P_MAIN'
     uint8_T is_PreChgEnTrans;          // '<S5>/QC2015P_MAIN'
     uint8_T is_EnTrans;                // '<S5>/QC2015P_MAIN'
     uint8_T is_PreChg;                 // '<S5>/QC2015P_MAIN'
@@ -1160,6 +1159,7 @@ class QC2015P_SECC final
   void QC2015P_SECC_End(void);
   void QC2015P_SECC_Authentic(void);
   void QC2015P_SECC_FN(void);
+  void QC2015P_SECC_Send_PGI51(void);
   void QC2015P_SECC_OutLoopDete(void);
   void QC2015P_SECC_ParmCfg(void);
   void QC2015P_SECC_EnTrans(void);

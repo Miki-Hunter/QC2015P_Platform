@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'QC2015P_EVCC'.
 //
-// Model version                  : 1.648
+// Model version                  : 1.659
 // Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
-// C/C++ source code generated on : Tue Dec  1 22:27:16 2026
+// C/C++ source code generated on : Wed Dec  9 22:54:01 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Custom Processor->Custom Processor
@@ -1070,6 +1070,7 @@ class QC2015P_EVCC final
     uint16_T temporalCounter_i2_d;     // '<S4>/MAIN'
     uint16_T temporalCounter_i3_g;     // '<S4>/J1939_TP.CM_Send'
     uint8_T UnitDelay9_DSTATE[255];    // '<S5>/Unit Delay9'
+    uint8_T UnitDelay20_DSTATE;        // '<S5>/Unit Delay20'
     uint8_T UnitDelay4_DSTATE;         // '<S5>/Unit Delay4'
     uint8_T UnitDelay7_DSTATE_f;       // '<S5>/Unit Delay7'
     uint8_T UnitDelay2_DSTATE_p[8];    // '<S5>/Unit Delay2'

@@ -28,6 +28,7 @@ import os
 import sys
 import time
 import socket
+import threading
 import subprocess
 import urllib.request
 import urllib.parse
@@ -76,36 +77,54 @@ _timeout = 5  # HTTP请求超时(秒)
 # 高速TCP持久连接（端口9528，绕过HTTP线程创建开销）
 # ============================================================
 _fast_sock = None
+_fast_lock = threading.RLock()
+
+
+def _close_fast_socket():
+    global _fast_sock
+    with _fast_lock:
+        sock, _fast_sock = _fast_sock, None
+        if sock is not None:
+            sock.close()
+
 
 def _fast_connect():
-    """建立到9528的持久TCP连接"""
+    """建立到9528的持久TCP连接，失败时不缓存未连接的socket。"""
     global _fast_sock
-    if _fast_sock is not None:
+    if _fast_sock is None:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         try:
-            _fast_sock.sendall(b"")  # 检测连接是否存活
-            return _fast_sock
-        except (OSError, BrokenPipeError):
-            _fast_sock = None
-    _fast_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    _fast_sock.settimeout(_timeout)
-    _fast_sock.connect((_host, 9528))
+            sock.settimeout(_timeout)
+            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            sock.connect((_host, 9528))
+        except OSError:
+            sock.close()
+            raise
+        _fast_sock = sock
     return _fast_sock
 
+
 def _fast_send(cmd: str) -> str:
-    """通过持久TCP连接发送命令，返回响应行"""
-    sock = _fast_connect()
-    sock.sendall((cmd + "\n").encode("utf-8"))
-    # 读取响应（直到\n）
-    resp = b""
-    while True:
-        chunk = sock.recv(4096)
-        if not chunk:
-            _fast_sock = None
-            raise ConnectionError("Fast TCP连接断开")
-        resp += chunk
-        if b"\n" in resp:
-            break
-    return resp.decode("utf-8").strip()
+    """同一个连接上串行发送命令并完整读取一行响应。"""
+    with _fast_lock:
+        # GET/DBC 可安全重试，写入失败由既有 HTTP 回退路径处理。
+        attempts = 2 if cmd.startswith(("GET ", "DBC ")) else 1
+        for attempt in range(attempts):
+            try:
+                sock = _fast_connect()
+                sock.sendall((cmd + "\n").encode("utf-8"))
+                response = bytearray()
+                while not response.endswith(b"\n"):
+                    chunk = sock.recv(4096)
+                    if not chunk:
+                        raise ConnectionError("Fast TCP连接断开")
+                    response.extend(chunk)
+                return response.decode("utf-8").strip()
+            except OSError:
+                _close_fast_socket()
+                if attempt + 1 == attempts:
+                    raise
+
 
 def _fast_set(model: str, name: str, value: str) -> bool:
     """高速设置参数"""
@@ -131,8 +150,11 @@ def _fast_dbc(model: str, msg_id: int) -> Optional[Dict]:
 def configure(host: str = "localhost", port: int = 9527):
     """配置服务器地址"""
     global _host, _port
-    _host = host
-    _port = port
+    with _fast_lock:
+        if host != _host or port != _port:
+            _close_fast_socket()
+        _host = host
+        _port = port
 
 
 # ============================================================
@@ -191,7 +213,7 @@ def _model_base(model: str) -> str:
 
 def set_params(name: str, value: Union[str, int, float, bool, list]) -> bool:
     """
-    设置参数值（通过脚本队列，限速执行）。
+    设置参数值（HTTP 直接写入，后端限速）。
 
     模型参数:
         set_params("SECC_ChargeSta", 1)
@@ -307,15 +329,17 @@ def get_params(name: str, msg_id: Optional[int] = None) -> Any:
 
 def _get_dbc_signal(signal_name: str, msg_id: int) -> Any:
     """从DBC报文中解码单个信号"""
-    data = _get("/api/secc/dbc_params")
-    msgs = data.get("data", [])
-    for msg in msgs:
-        if msg.get("id") == msg_id:
-            signals = msg.get("signals", {})
-            for k, v in signals.items():
-                if k.strip() == signal_name or k.strip().lower() == signal_name.lower():
-                    return _parse_value(v)
-            return None
+    # Keep the formatted values of the original dbc_params API (including units).
+    # The single-message endpoint uses the same formatted signal map.
+    try:
+        result = _get("/api/dbc/msg", {"id": str(msg_id)})
+    except ConnectionError:
+        result = next((m for m in _get("/api/secc/dbc_params").get("data", [])
+                       if m.get("id") == msg_id), None)
+    if result is not None:
+        for key, value in result.get("signals", {}).items():
+            if key.strip().lower() == signal_name.lower():
+                return _parse_value(value)
     return None
 
 
@@ -336,8 +360,8 @@ def _get_dbc_raw(msg_id: int) -> Optional[Dict]:
 
 def _wait_result(timeout: float = 5.0) -> Optional[Dict]:
     """等待脚本命令执行结果（1ms轮询，降低延迟）"""
-    start = time.time()
-    while time.time() - start < timeout:
+    start = time.monotonic()
+    while time.monotonic() - start < timeout:
         result = _get("/api/script/result")
         if result.get("success") is not None:
             return result
@@ -347,7 +371,7 @@ def _wait_result(timeout: float = 5.0) -> Optional[Dict]:
 
 def _parse_value(value_str: str) -> Any:
     """解析值字符串为Python类型"""
-    if not value_str:
+    if value_str is None or value_str == "":
         return None
     if isinstance(value_str, (int, float, bool)):
         return value_str
@@ -471,15 +495,8 @@ def disconnect() -> bool:
     """
     r0 = _get("/api/can/disconnect", {"ch": 0})
     r1 = _get("/api/can/disconnect", {"ch": 1})
-    # 关闭高速TCP连接
-    global _fast_sock
-    if _fast_sock:
-        try:
-            _fast_sock.sendall(b"QUIT\n")
-            _fast_sock.close()
-        except (OSError, BrokenPipeError):
-            pass
-        _fast_sock = None
+    # 释放持久连接（服务端收到 EOF 后回收工作线程）。
+    _close_fast_socket()
     return r0.get("success", False) and r1.get("success", False)
 
 
@@ -580,13 +597,7 @@ def restart_hil(timeout: float = 20.0) -> bool:
         # 面板(/api/py/exec)内执行：延迟重启，保护当前 HTTP 响应不被掐断
         return _restart_hil_delayed()
 
-    global _fast_sock
-    if _fast_sock is not None:
-        try:
-            _fast_sock.close()
-        except Exception:
-            pass
-        _fast_sock = None
+    _close_fast_socket()
     try:
         _get("/api/app/restart")
     except Exception:
@@ -674,7 +685,7 @@ def get_trace(model: str = "SECC") -> List[Dict]:
     获取报文追踪。
 
     Returns:
-        [{"direction": "TX", "id": int, "data": [int], ...}, ...]
+        [{"direction": "TX", "id": int, "data": "01 02 ...", ...}, ...]
     """
     result = _get(f"/api/{model.lower()}/trace")
     return result.get("messages", [])
@@ -718,6 +729,12 @@ def SECC_ValueGet(name: str) -> Any:
         val = _fast_get("SECC", name)
         return _parse_value(val)
     except (ConnectionError, OSError):
+        try:
+            result = _get("/api/param", {"model": "SECC", "name": name})
+            if result.get("success"):
+                return _parse_value(result.get("value", ""))
+        except ConnectionError:
+            pass
         result = _get("/api/secc/params")
         for p in result.get("data", []):
             if p.get("name") == name:
@@ -746,6 +763,12 @@ def EVCC_ValueGet(name: str) -> Any:
         val = _fast_get("EVCC", name)
         return _parse_value(val)
     except (ConnectionError, OSError):
+        try:
+            result = _get("/api/param", {"model": "EVCC", "name": name})
+            if result.get("success"):
+                return _parse_value(result.get("value", ""))
+        except ConnectionError:
+            pass
         result = _get("/api/evcc/params")
         for p in result.get("data", []):
             if p.get("name") == name:
@@ -784,11 +807,11 @@ def MsgGet(msg_id, what=None) -> Any:
         raise QC2015PError(f"查询类型必须是字符串: {what!r}")
 
     # MsgGet(id, "Data") — 原始字节数组
-    if what == "Data":
+    if what.lower() == "data":
         return result.get("data", [])
 
     # MsgGet(id, "timestamp") — 更新时间戳
-    if what == "timestamp":
+    if what.lower() in ("timestamp", "lasttimestamp", "lastupdate"):
         return result.get("lastUpdate", 0)
 
     # 其余当作信号名查询（信号名可能有尾部空格，需strip匹配）

@@ -1,0 +1,123 @@
+# QC2015P-BLOCKS: eyJuYW1lIjoiVENfQy5FVkNDX05fRExfVmVyc2lvbk5lZ290aWF0aW9uXzAwNSIsImJsb2NrcyI6eyJibG9ja3MiOnsibGFuZ3VhZ2VWZXJzaW9uIjowLCJibG9ja3MiOlt7InR5cGUiOiJxY19jb25uZWN0IiwiaWQiOiJiMSIsImZpZWxkcyI6eyJERVZJQ0UiOiJ2aXJ0dWFsIiwiREVWSURYIjowLCJERVZUIjoiMCIsIkNIIjoiMCIsIkJBVUQiOiIyNTAwMDAiLCJURVJNIjoiMSJ9LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY19jb25uZWN0IiwiaWQiOiJiMiIsImZpZWxkcyI6eyJERVZJQ0UiOiJ2aXJ0dWFsIiwiREVWSURYIjowLCJERVZUIjoiMCIsIkNIIjoiMSIsIkJBVUQiOiIyNTAwMDAiLCJURVJNIjoiMSJ9LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY19yZWNvcmRfc3RhcnQiLCJpZCI6ImIzIiwiZmllbGRzIjp7Ik1PREVMIjoiU0VDQyIsIkZNVCI6IjEifSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfd2FpdF9tb2RlbCIsImlkIjoiYjQiLCJmaWVsZHMiOnsiTU9ERUwiOiJCT1RIIiwiVElNRU9VVCI6MTAwMDB9LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY192YXJfc2V0IiwiaWQiOiJiNiIsImZpZWxkcyI6eyJOQU1FIjoidDAifSwiaW5wdXRzIjp7IlZBTFVFIjp7ImJsb2NrIjp7InR5cGUiOiJxY19ub3dfbXMiLCJpZCI6ImI1In19fSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfc2V0IiwiaWQiOiJiOCIsImZpZWxkcyI6eyJNT0RFTCI6IlNFQ0MiLCJOQU1FIjoiVkNfU0VDQ19FbmFibGVfU1cifSwiaW5wdXRzIjp7IlZBTFVFIjp7InNoYWRvdyI6eyJ0eXBlIjoibWF0aF9udW1iZXIiLCJpZCI6InY3IiwiZmllbGRzIjp7Ik5VTSI6MX19fX0sIm5leHQiOnsiYmxvY2siOnsidHlwZSI6InFjX3NldCIsImlkIjoiYjEwIiwiZmllbGRzIjp7Ik1PREVMIjoiU0VDQyIsIk5BTUUiOiJTRUNDX0NoYXJnZVN0YSJ9LCJpbnB1dHMiOnsiVkFMVUUiOnsic2hhZG93Ijp7InR5cGUiOiJtYXRoX251bWJlciIsImlkIjoidjkiLCJmaWVsZHMiOnsiTlVNIjoxfX19fSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfc2V0IiwiaWQiOiJiMTIiLCJmaWVsZHMiOnsiTU9ERUwiOiJTRUNDIiwiTkFNRSI6IlNFQ0NfRGVmaW5lTXNnX0lEIn0sImlucHV0cyI6eyJWQUxVRSI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2MTEiLCJmaWVsZHMiOnsiTlVNIjoyMDQ1MzQ4NzB9fX19LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY19zZXQiLCJpZCI6ImIxNCIsImZpZWxkcyI6eyJNT0RFTCI6IlNFQ0MiLCJOQU1FIjoiU0VDQ19EZWZpbmVNc2dfTGVuZ3RoIn0sImlucHV0cyI6eyJWQUxVRSI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2MTMiLCJmaWVsZHMiOnsiTlVNIjo4fX19fSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfc2V0IiwiaWQiOiJiMTYiLCJmaWVsZHMiOnsiTU9ERUwiOiJTRUNDIiwiTkFNRSI6IlNFQ0NfRGVmaW5lTXNnX0RhdGEifSwiaW5wdXRzIjp7IlZBTFVFIjp7ImJsb2NrIjp7InR5cGUiOiJxY19hcnJheSIsImlkIjoiYjE1IiwiZmllbGRzIjp7IklURU1TIjoiMCwxLDIsMCwwLDIsMSwyNTUifX19fSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfc2V0IiwiaWQiOiJiMTgiLCJmaWVsZHMiOnsiTU9ERUwiOiJTRUNDIiwiTkFNRSI6IlNFQ0NfRGVmaW5lTXNnX0VuYWJsZSJ9LCJpbnB1dHMiOnsiVkFMVUUiOnsic2hhZG93Ijp7InR5cGUiOiJtYXRoX251bWJlciIsImlkIjoidjE3IiwiZmllbGRzIjp7Ik5VTSI6MX19fX0sIm5leHQiOnsiYmxvY2siOnsidHlwZSI6InFjX3Zhcl9zZXQiLCJpZCI6ImIyMCIsImZpZWxkcyI6eyJOQU1FIjoidHNfaW5pdCJ9LCJpbnB1dHMiOnsiVkFMVUUiOnsiYmxvY2siOnsidHlwZSI6InFjX21zZ190aW1lIiwiaWQiOiJiMTkiLCJmaWVsZHMiOnsiTVNHX0lEIjoiMjA1MDg0NDA0In19fX0sIm5leHQiOnsiYmxvY2siOnsidHlwZSI6InFjX3Zhcl9zZXQiLCJpZCI6ImIyMiIsImZpZWxkcyI6eyJOQU1FIjoicmVzIn0sImlucHV0cyI6eyJWQUxVRSI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2MjEiLCJmaWVsZHMiOnsiTlVNIjowfX19fSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfc2V0IiwiaWQiOiJiMjQiLCJmaWVsZHMiOnsiTU9ERUwiOiJFVkNDIiwiTkFNRSI6IkVWQ0NfQ2hhcmdlU3RhIn0sImlucHV0cyI6eyJWQUxVRSI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2MjMiLCJmaWVsZHMiOnsiTlVNIjoxfX19fSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfdmFyX3NldCIsImlkIjoiYjI2IiwiZmllbGRzIjp7Ik5BTUUiOiJ0MCJ9LCJpbnB1dHMiOnsiVkFMVUUiOnsiYmxvY2siOnsidHlwZSI6InFjX25vd19tcyIsImlkIjoiYjI1In19fSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfd2hpbGUiLCJpZCI6ImI4MCIsImZpZWxkcyI6eyJNT0RFIjoiV0hJTEUiLCJUSU1FT1VUIjoxNTAwMH0sImlucHV0cyI6eyJETyI6eyJibG9jayI6eyJ0eXBlIjoicWNfdmFyX3NldCIsImlkIjoiYjI4IiwiZmllbGRzIjp7Ik5BTUUiOiJ0czIifSwiaW5wdXRzIjp7IlZBTFVFIjp7ImJsb2NrIjp7InR5cGUiOiJxY19tc2dfdGltZSIsImlkIjoiYjI3IiwiZmllbGRzIjp7Ik1TR19JRCI6IjIwNTA4NDQwNCJ9fX19LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJjb250cm9sc19pZiIsImlkIjoiYjUyIiwiaW5wdXRzIjp7IklGMCI6eyJibG9jayI6eyJ0eXBlIjoibG9naWNfb3BlcmF0aW9uIiwiaWQiOiJiNTEiLCJmaWVsZHMiOnsiT1AiOiJBTkQifSwiaW5wdXRzIjp7IkEiOnsiYmxvY2siOnsidHlwZSI6ImxvZ2ljX2NvbXBhcmUiLCJpZCI6ImIzMyIsImZpZWxkcyI6eyJPUCI6IkVRIn0sImlucHV0cyI6eyJBIjp7ImJsb2NrIjp7InR5cGUiOiJxY19nZXRfc2lnbmFsIiwiaWQiOiJiMzEiLCJmaWVsZHMiOnsiTVNHX0lEIjoiMjA1MDg0NDA0IiwiU0lHIjoiRVZDQ19WZXJzaW9uUmVzdWx0In19fSwiQiI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2MzIiLCJmaWVsZHMiOnsiTlVNIjowfX19fX19LCJCIjp7ImJsb2NrIjp7InR5cGUiOiJsb2dpY19vcGVyYXRpb24iLCJpZCI6ImI1MCIsImZpZWxkcyI6eyJPUCI6IkFORCJ9LCJpbnB1dHMiOnsiQSI6eyJibG9jayI6eyJ0eXBlIjoibG9naWNfY29tcGFyZSIsImlkIjoiYjM2IiwiZmllbGRzIjp7Ik9QIjoiRVEifSwiaW5wdXRzIjp7IkEiOnsiYmxvY2siOnsidHlwZSI6InFjX2dldF9zaWduYWwiLCJpZCI6ImIzNCIsImZpZWxkcyI6eyJNU0dfSUQiOiIyMDUwODQ0MDQiLCJTSUciOiJFVkNDX1Byb3RvY29sVmVyc2lvbjAifX19LCJCIjp7InNoYWRvdyI6eyJ0eXBlIjoibWF0aF9udW1iZXIiLCJpZCI6InYzNSIsImZpZWxkcyI6eyJOVU0iOjJ9fX19fX0sIkIiOnsiYmxvY2siOnsidHlwZSI6ImxvZ2ljX29wZXJhdGlvbiIsImlkIjoiYjQ5IiwiZmllbGRzIjp7Ik9QIjoiQU5EIn0sImlucHV0cyI6eyJBIjp7ImJsb2NrIjp7InR5cGUiOiJsb2dpY19jb21wYXJlIiwiaWQiOiJiMzkiLCJmaWVsZHMiOnsiT1AiOiJFUSJ9LCJpbnB1dHMiOnsiQSI6eyJibG9jayI6eyJ0eXBlIjoicWNfZ2V0X3NpZ25hbCIsImlkIjoiYjM3IiwiZmllbGRzIjp7Ik1TR19JRCI6IjIwNTA4NDQwNCIsIlNJRyI6IkVWQ0NfUHJvdG9jb2xWZXJzaW9uMSJ9fX0sIkIiOnsic2hhZG93Ijp7InR5cGUiOiJtYXRoX251bWJlciIsImlkIjoidjM4IiwiZmllbGRzIjp7Ik5VTSI6MH19fX19fSwiQiI6eyJibG9jayI6eyJ0eXBlIjoibG9naWNfb3BlcmF0aW9uIiwiaWQiOiJiNDgiLCJmaWVsZHMiOnsiT1AiOiJBTkQifSwiaW5wdXRzIjp7IkEiOnsiYmxvY2siOnsidHlwZSI6ImxvZ2ljX2NvbXBhcmUiLCJpZCI6ImI0MiIsImZpZWxkcyI6eyJPUCI6IkVRIn0sImlucHV0cyI6eyJBIjp7ImJsb2NrIjp7InR5cGUiOiJxY19nZXRfc2lnbmFsIiwiaWQiOiJiNDAiLCJmaWVsZHMiOnsiTVNHX0lEIjoiMjA1MDg0NDA0IiwiU0lHIjoiRVZDQ19Qcm90b2NvbFZlcnNpb24yIn19fSwiQiI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2NDEiLCJmaWVsZHMiOnsiTlVNIjowfX19fX19LCJCIjp7ImJsb2NrIjp7InR5cGUiOiJsb2dpY19vcGVyYXRpb24iLCJpZCI6ImI0NyIsImZpZWxkcyI6eyJPUCI6IkFORCJ9LCJpbnB1dHMiOnsiQSI6eyJzaGFkb3ciOnsidHlwZSI6ImxvZ2ljX2Jvb2xlYW4iLCJpZCI6InY0MyIsImZpZWxkcyI6eyJCT09MIjoiVFJVRSJ9fX0sIkIiOnsiYmxvY2siOnsidHlwZSI6ImxvZ2ljX2NvbXBhcmUiLCJpZCI6ImI0NiIsImZpZWxkcyI6eyJPUCI6IkdUIn0sImlucHV0cyI6eyJBIjp7ImJsb2NrIjp7InR5cGUiOiJxY192YXJfZ2V0IiwiaWQiOiJiNDQiLCJmaWVsZHMiOnsiTkFNRSI6InRzMiJ9fX0sIkIiOnsiYmxvY2siOnsidHlwZSI6InFjX3Zhcl9nZXQiLCJpZCI6ImI0NSIsImZpZWxkcyI6eyJOQU1FIjoidHNfaW5pdCJ9fX19fX19fX19fX19fX19fX19fX0sIkRPMCI6eyJibG9jayI6eyJ0eXBlIjoicWNfdmFyX3NldCIsImlkIjoiYjMwIiwiZmllbGRzIjp7Ik5BTUUiOiJyZXMifSwiaW5wdXRzIjp7IlZBTFVFIjp7InNoYWRvdyI6eyJ0eXBlIjoibWF0aF9udW1iZXIiLCJpZCI6InYyOSIsImZpZWxkcyI6eyJOVU0iOjF9fX19fX19LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJjb250cm9sc19pZiIsImlkIjoiYjc3IiwiaW5wdXRzIjp7IklGMCI6eyJibG9jayI6eyJ0eXBlIjoibG9naWNfb3BlcmF0aW9uIiwiaWQiOiJiNzYiLCJmaWVsZHMiOnsiT1AiOiJBTkQifSwiaW5wdXRzIjp7IkEiOnsiYmxvY2siOnsidHlwZSI6ImxvZ2ljX2NvbXBhcmUiLCJpZCI6ImI2MCIsImZpZWxkcyI6eyJPUCI6IkVRIn0sImlucHV0cyI6eyJBIjp7ImJsb2NrIjp7InR5cGUiOiJxY192YXJfZ2V0IiwiaWQiOiJiNTgiLCJmaWVsZHMiOnsiTkFNRSI6InJlcyJ9fX0sIkIiOnsic2hhZG93Ijp7InR5cGUiOiJtYXRoX251bWJlciIsImlkIjoidjU5IiwiZmllbGRzIjp7Ik5VTSI6MX19fX19fSwiQiI6eyJibG9jayI6eyJ0eXBlIjoibG9naWNfb3BlcmF0aW9uIiwiaWQiOiJiNzUiLCJmaWVsZHMiOnsiT1AiOiJBTkQifSwiaW5wdXRzIjp7IkEiOnsiYmxvY2siOnsidHlwZSI6ImxvZ2ljX2NvbXBhcmUiLCJpZCI6ImI2MyIsImZpZWxkcyI6eyJPUCI6IkVRIn0sImlucHV0cyI6eyJBIjp7ImJsb2NrIjp7InR5cGUiOiJxY19nZXRfc2lnbmFsIiwiaWQiOiJiNjEiLCJmaWVsZHMiOnsiTVNHX0lEIjoiMjA1MDg0NDA0IiwiU0lHIjoiRVZDQ19WZXJzaW9uUmVzdWx0In19fSwiQiI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2NjIiLCJmaWVsZHMiOnsiTlVNIjoyfX19fX19LCJCIjp7ImJsb2NrIjp7InR5cGUiOiJsb2dpY19vcGVyYXRpb24iLCJpZCI6ImI3NCIsImZpZWxkcyI6eyJPUCI6IkFORCJ9LCJpbnB1dHMiOnsiQSI6eyJibG9jayI6eyJ0eXBlIjoibG9naWNfY29tcGFyZSIsImlkIjoiYjY2IiwiZmllbGRzIjp7Ik9QIjoiRVEifSwiaW5wdXRzIjp7IkEiOnsiYmxvY2siOnsidHlwZSI6InFjX2dldF9zaWduYWwiLCJpZCI6ImI2NCIsImZpZWxkcyI6eyJNU0dfSUQiOiIyMDUwODQ0MDQiLCJTSUciOiJFVkNDX1Byb3RvY29sVmVyc2lvbjAifX19LCJCIjp7InNoYWRvdyI6eyJ0eXBlIjoibWF0aF9udW1iZXIiLCJpZCI6InY2NSIsImZpZWxkcyI6eyJOVU0iOjI1NX19fX19fSwiQiI6eyJibG9jayI6eyJ0eXBlIjoibG9naWNfb3BlcmF0aW9uIiwiaWQiOiJiNzMiLCJmaWVsZHMiOnsiT1AiOiJBTkQifSwiaW5wdXRzIjp7IkEiOnsiYmxvY2siOnsidHlwZSI6ImxvZ2ljX2NvbXBhcmUiLCJpZCI6ImI2OSIsImZpZWxkcyI6eyJPUCI6IkVRIn0sImlucHV0cyI6eyJBIjp7ImJsb2NrIjp7InR5cGUiOiJxY19nZXRfc2lnbmFsIiwiaWQiOiJiNjciLCJmaWVsZHMiOnsiTVNHX0lEIjoiMjA1MDg0NDA0IiwiU0lHIjoiRVZDQ19Qcm90b2NvbFZlcnNpb24xIn19fSwiQiI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2NjgiLCJmaWVsZHMiOnsiTlVNIjoyNTV9fX19fX0sIkIiOnsiYmxvY2siOnsidHlwZSI6ImxvZ2ljX2NvbXBhcmUiLCJpZCI6ImI3MiIsImZpZWxkcyI6eyJPUCI6IkVRIn0sImlucHV0cyI6eyJBIjp7ImJsb2NrIjp7InR5cGUiOiJxY19nZXRfc2lnbmFsIiwiaWQiOiJiNzAiLCJmaWVsZHMiOnsiTVNHX0lEIjoiMjA1MDg0NDA0IiwiU0lHIjoiRVZDQ19Qcm90b2NvbFZlcnNpb24yIn19fSwiQiI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2NzEiLCJmaWVsZHMiOnsiTlVNIjoyNTV9fX19fX19fX19fX19fX19fX0sIkRPMCI6eyJibG9jayI6eyJ0eXBlIjoicWNfdmFyX3NldCIsImlkIjoiYjU0IiwiZmllbGRzIjp7Ik5BTUUiOiJyZXMifSwiaW5wdXRzIjp7IlZBTFVFIjp7InNoYWRvdyI6eyJ0eXBlIjoibWF0aF9udW1iZXIiLCJpZCI6InY1MyIsImZpZWxkcyI6eyJOVU0iOjJ9fX19LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY192YXJfc2V0IiwiaWQiOiJiNTYiLCJmaWVsZHMiOnsiTkFNRSI6ImZvdW5kIn0sImlucHV0cyI6eyJWQUxVRSI6eyJzaGFkb3ciOnsidHlwZSI6ImxvZ2ljX2Jvb2xlYW4iLCJpZCI6InY1NSIsImZpZWxkcyI6eyJCT09MIjoiVFJVRSJ9fX19LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJjb250cm9sc19mbG93X3N0YXRlbWVudHMiLCJpZCI6ImI1NyIsImZpZWxkcyI6eyJGTE9XIjoiQlJFQUsifX19fX19fX0sIm5leHQiOnsiYmxvY2siOnsidHlwZSI6InFjX3NsZWVwIiwiaWQiOiJiNzgiLCJmaWVsZHMiOnsiTVMiOjEwfX19fX19fX19LCJCT09MIjp7InNoYWRvdyI6eyJ0eXBlIjoibG9naWNfYm9vbGVhbiIsImlkIjoidjc5IiwiZmllbGRzIjp7IkJPT0wiOiJUUlVFIn19fX0sIm5leHQiOnsiYmxvY2siOnsidHlwZSI6ImNvbnRyb2xzX2lmIiwiaWQiOiJiOTciLCJpbnB1dHMiOnsiSUYwIjp7ImJsb2NrIjp7InR5cGUiOiJsb2dpY19vcGVyYXRpb24iLCJpZCI6ImI5NCIsImZpZWxkcyI6eyJPUCI6IkFORCJ9LCJpbnB1dHMiOnsiQSI6eyJibG9jayI6eyJ0eXBlIjoibG9naWNfY29tcGFyZSIsImlkIjoiYjg0IiwiZmllbGRzIjp7Ik9QIjoiRVEifSwiaW5wdXRzIjp7IkEiOnsiYmxvY2siOnsidHlwZSI6InFjX3Zhcl9nZXQiLCJpZCI6ImI4MiIsImZpZWxkcyI6eyJOQU1FIjoicmVzIn19fSwiQiI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2ODMiLCJmaWVsZHMiOnsiTlVNIjoyfX19fX19LCJCIjp7ImJsb2NrIjp7InR5cGUiOiJsb2dpY19vcGVyYXRpb24iLCJpZCI6ImI5MyIsImZpZWxkcyI6eyJPUCI6IkFORCJ9LCJpbnB1dHMiOnsiQSI6eyJibG9jayI6eyJ0eXBlIjoibG9naWNfY29tcGFyZSIsImlkIjoiYjkxIiwiZmllbGRzIjp7Ik9QIjoiR1RFIn0sImlucHV0cyI6eyJBIjp7ImJsb2NrIjp7InR5cGUiOiJtYXRoX2FyaXRobWV0aWMiLCJpZCI6ImI5MCIsImZpZWxkcyI6eyJPUCI6IlNVQiJ9LCJpbnB1dHMiOnsiQSI6eyJibG9jayI6eyJ0eXBlIjoicWNfbm93X21zIiwiaWQiOiJiODgifX0sIkIiOnsiYmxvY2siOnsidHlwZSI6InFjX3Zhcl9nZXQiLCJpZCI6ImI4OSIsImZpZWxkcyI6eyJOQU1FIjoidDAifX19fX19LCJCIjp7InNoYWRvdyI6eyJ0eXBlIjoibWF0aF9udW1iZXIiLCJpZCI6InY4NSIsImZpZWxkcyI6eyJOVU0iOjl9fX19fX0sIkIiOnsiYmxvY2siOnsidHlwZSI6ImxvZ2ljX2NvbXBhcmUiLCJpZCI6ImI5MiIsImZpZWxkcyI6eyJPUCI6IkxURSJ9LCJpbnB1dHMiOnsiQSI6eyJibG9jayI6eyJ0eXBlIjoibWF0aF9hcml0aG1ldGljIiwiaWQiOiJiOTAiLCJmaWVsZHMiOnsiT1AiOiJTVUIifSwiaW5wdXRzIjp7IkEiOnsiYmxvY2siOnsidHlwZSI6InFjX25vd19tcyIsImlkIjoiYjg4In19LCJCIjp7ImJsb2NrIjp7InR5cGUiOiJxY192YXJfZ2V0IiwiaWQiOiJiODkiLCJmaWVsZHMiOnsiTkFNRSI6InQwIn19fX19fSwiQiI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2ODciLCJmaWVsZHMiOnsiTlVNIjoxMTAwMH19fX19fX19fX19fSwiRE8wIjp7ImJsb2NrIjp7InR5cGUiOiJxY19sb2ciLCJpZCI6ImI4MSIsImZpZWxkcyI6eyJURVhUIjoi5rWL6K+V5oiQ5YqfLFRDX0MuRVZDQ19OX0RMX1ZlcnNpb25OZWdvdGlhdGlvbl8wMDUifX19LCJFTFNFIjp7ImJsb2NrIjp7InR5cGUiOiJxY19hc3NlcnQiLCJpZCI6ImI5NiIsImZpZWxkcyI6eyJERVNDIjoi5rWL6K+V5aSx6LSlLFRDX0MuRVZDQ19OX0RMX1ZlcnNpb25OZWdvdGlhdGlvbl8wMDUiLCJPTkZBSUwiOiJBQk9SVCJ9LCJpbnB1dHMiOnsiQk9PTCI6eyJzaGFkb3ciOnsidHlwZSI6ImxvZ2ljX2Jvb2xlYW4iLCJpZCI6InY5NSIsImZpZWxkcyI6eyJCT09MIjoiRkFMU0UifX19fX19LCJtdXRhdGlvbiI6eyJlbHNlaWZDb3VudCI6MCwiaGFzRWxzZSI6dHJ1ZX19LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY19zZXQiLCJpZCI6ImI5OSIsImZpZWxkcyI6eyJNT0RFTCI6IlNFQ0MiLCJOQU1FIjoiVkNfU0VDQ19FbmFibGVfU1cifSwiaW5wdXRzIjp7IlZBTFVFIjp7InNoYWRvdyI6eyJ0eXBlIjoibWF0aF9udW1iZXIiLCJpZCI6InY5OCIsImZpZWxkcyI6eyJOVU0iOjB9fX19LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY19zZXQiLCJpZCI6ImIxMDEiLCJmaWVsZHMiOnsiTU9ERUwiOiJTRUNDIiwiTkFNRSI6IlNFQ0NfQ2hhcmdlU3RhIn0sImlucHV0cyI6eyJWQUxVRSI6eyJzaGFkb3ciOnsidHlwZSI6Im1hdGhfbnVtYmVyIiwiaWQiOiJ2MTAwIiwiZmllbGRzIjp7Ik5VTSI6MH19fX0sIm5leHQiOnsiYmxvY2siOnsidHlwZSI6InFjX3NldCIsImlkIjoiYjEwMyIsImZpZWxkcyI6eyJNT0RFTCI6IkVWQ0MiLCJOQU1FIjoiRVZDQ19DaGFyZ2VTdGEifSwiaW5wdXRzIjp7IlZBTFVFIjp7InNoYWRvdyI6eyJ0eXBlIjoibWF0aF9udW1iZXIiLCJpZCI6InYxMDIiLCJmaWVsZHMiOnsiTlVNIjowfX19fSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfc2V0IiwiaWQiOiJiMTA1IiwiZmllbGRzIjp7Ik1PREVMIjoiU0VDQyIsIk5BTUUiOiJTRUNDX0RlZmluZU1zZ19FbmFibGUifSwiaW5wdXRzIjp7IlZBTFVFIjp7InNoYWRvdyI6eyJ0eXBlIjoibWF0aF9udW1iZXIiLCJpZCI6InYxMDQiLCJmaWVsZHMiOnsiTlVNIjowfX19fSwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfcmVjb3JkX3N0b3AiLCJpZCI6ImIxMDYiLCJmaWVsZHMiOnsiTU9ERUwiOiJTRUNDIiwiTkFNRSI6IiJ9LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY19kaXNjb25uZWN0IiwiaWQiOiJiMTA3IiwiZmllbGRzIjp7IkNIIjoiMCJ9LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY19kaXNjb25uZWN0IiwiaWQiOiJiMTA4IiwiZmllbGRzIjp7IkNIIjoiMSJ9LCJuZXh0Ijp7ImJsb2NrIjp7InR5cGUiOiJxY19yZXN0YXJ0IiwiaWQiOiJiMTA5IiwibmV4dCI6eyJibG9jayI6eyJ0eXBlIjoicWNfcmVzdWx0IiwiaWQiOiJiMTExIiwiZmllbGRzIjp7IlJFQVNPTiI6IuWujOaIkCJ9LCJpbnB1dHMiOnsiQk9PTCI6eyJzaGFkb3ciOnsidHlwZSI6ImxvZ2ljX2Jvb2xlYW4iLCJpZCI6InYxMTAiLCJmaWVsZHMiOnsiQk9PTCI6IlRSVUUifX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fV19fSwibm90ZXMiOnt9fQ==
+import sys
+import os
+from unittest import result
+
+# 当前文件名
+fileName = os.path.splitext(os.path.basename(__file__))[0]
+
+import time
+
+# 导入客户端库
+
+_here = os.path.dirname(os.path.abspath(__file__))
+for _p in (_here, os.path.dirname(_here), os.path.dirname(os.path.dirname(_here)),
+           os.path.dirname(os.path.dirname(os.path.dirname(_here)))):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from qc2015p_client import (
+    SECC_ValueSet, SECC_ValueGet, EVCC_ValueSet, EVCC_ValueGet,
+    MsgGet,
+    connect, disconnect,
+    get_status, is_running, logging, get_trace, rename_log,
+    restart_hil,
+    QC2015PError,
+)
+
+def init():
+    # 连接到QC2015P客户端（双通道）
+    connect()
+
+    # 等待模型运行
+    for _ in range(100):
+        if is_running("SECC") and is_running("EVCC"):
+            break
+        time.sleep(0.1)
+    else:
+        print("测试失败: SECC或EVCC未在10秒内启动")
+        return
+
+    status = get_status()
+    # print(f"系统状态: {status}")
+
+    if not is_running("SECC") or not is_running("EVCC"):
+        print("测试失败: SECC或EVCC未运行")
+        return
+
+def do_test():
+    try:
+        # startup
+        init()
+
+        # === TC_005: ===
+        t0 = time.time()
+        SECC_ValueSet("VC_SECC_Enable_SW",1)
+        SECC_ValueSet("SECC_ChargeSta", 1)
+        SECC_ValueSet("SECC_DefineMsg_ID", 0xC30F456) # 
+        SECC_ValueSet("SECC_DefineMsg_Length", 8) 
+        SECC_ValueSet("SECC_DefineMsg_Data", [0, 1, 2,0,0,2,1,255]) 
+        SECC_ValueSet("SECC_DefineMsg_Enable",1)
+
+        # 先记录 EVCC 当前时间戳（用于后续比对是否收到新帧）
+        msg_init = MsgGet(0xC3956F4)
+        ts_init = msg_init.get("timestamp", 0)
+
+
+        # 预期: EVCC在1s内发送 "车辆版本协商_继续协商_协议版本号=最高版本号"
+        # 即 EVCC_VersionResult==0, EVCC_ProtocolVersion0==2, 且有新帧
+        res = 0
+        EVCC_ValueSet("EVCC_ChargeSta", 1)
+        t0 = time.time()
+        while time.time()-t0 < 15:
+            msg2 = MsgGet(0xC3956F4)
+            signals2 = msg2.get("signals", {})
+            ts2 = msg2.get("timestamp", 0)
+            if (signals2.get("EVCC_VersionResult") == 0
+                    and signals2.get("EVCC_ProtocolVersion0") == 2
+                    and signals2.get("EVCC_ProtocolVersion1") == 0
+                    and signals2.get("EVCC_ProtocolVersion2") == 0
+                    and ts2 is not None and ts2 > ts_init):
+                res = 1
+            if (res == 1 and signals2.get("EVCC_VersionResult") == 2 
+                        and signals2.get("EVCC_ProtocolVersion0") == 255 
+                        and signals2.get("EVCC_ProtocolVersion1") == 255
+                        and signals2.get("EVCC_ProtocolVersion2") == 255):
+                res = 2
+                break
+            time.sleep(0.01)
+
+        if res == 2 and (9 <= time.time()-t0 <= 11):
+            print("测试成功,TC_C.EVCC_N_DL_VersionNegotiation_005")
+        else:
+            print("测试失败,TC_C.EVCC_N_DL_VersionNegotiation_005")
+            return
+        
+
+        # cleanup
+        SECC_ValueSet("VC_SECC_Enable_SW",0)
+        SECC_ValueSet("SECC_ChargeSta", 0)
+        EVCC_ValueSet("EVCC_ChargeSta", 0)
+        SECC_ValueSet("SECC_DefineMsg_Enable",0)
+
+    except QC2015PError as e:
+        print(f"测试失败: {e}")
+
+
+def main():
+    connect()  # 开通道（ch0 + ch1）
+    try:
+        logging(1)  # 开启录制
+        do_test()
+    finally:
+        # 收尾：停录制、关通道/关设备、重启 HIL（成功/失败/异常都会执行）
+        try:
+            logging(0)  # 停止录制
+            rename_log("SECC", fileName)  # 重命名录制文件
+        except Exception:
+            pass
+        disconnect()   # 关通道并关闭设备
+        restart_hil()  # 重启 QC2015P_HIL.exe
+
+if __name__ == "__main__":
+    main()

@@ -131,21 +131,21 @@
 
 <p align="center">
   <img src="docs/screenshots/01-home.png" width="90%" alt="主页" />
-  <br/><em>▲ 主页 — 选择进入 SECC（充电桩端）、EVCC（车辆端）或自动化测试</em>
+  <br/><em>▲ 测试工作台 — 选择进入 SECC（充电桩端）、EVCC（车辆端）或自动化测试</em>
 </p>
 
 ### SECC 页面（充电桩端）— 全貌
 
 <p align="center">
   <img src="docs/screenshots/02-secc-full.png" width="90%" alt="SECC 页面全貌" />
-  <br/><em>▲ SECC 页面 — 顶部充电阶段指示 + 左侧参数列表 + 中间参数画布 + 底部报文追踪</em>
+  <br/><em>▲ SECC 页面 — 顶部阶段与运行状态、左侧参数列表、中间参数画布、右侧 CAN 与步进状态、底部报文追踪与日志</em>
 </p>
 
 ### EVCC 页面（车辆端）— 全貌
 
 <p align="center">
   <img src="docs/screenshots/03-evcc-full.png" width="90%" alt="EVCC 页面全貌" />
-  <br/><em>▲ EVCC 页面 — 布局与 SECC 一致，参数和报文内容对应车辆端</em>
+  <br/><em>▲ EVCC 页面 — 布局与 SECC 一致，可查看车辆端 SOC、充电电压、充电电流与实时报文</em>
 </p>
 
 ---
@@ -158,7 +158,7 @@
 
 <p align="center">
   <img src="docs/screenshots/06-charging-phase.png" width="70%" alt="充电阶段指示" />
-  <br/><em>▲ 顶部 SEQ 徽章 — 当前阶段「鉴权」，粉色背景</em>
+  <br/><em>▲ 顶部状态与 SEQ 徽章 — 当前阶段「能量传输」，绿色背景</em>
 </p>
 
 | 阶段 | SEQ 值 | 颜色 |
@@ -184,7 +184,7 @@
 
 <p align="center">
   <img src="docs/screenshots/04-canvas-detail.png" width="70%" alt="参数画布" />
-  <br/><em>▲ 参数画布 — 拖拽参数卡片到画布，实时编辑值，灰色小字为备注说明</em>
+  <br/><em>▲ 参数画布 — 常用参数卡片实时显示与编辑，支持导入、导出、默认、清空及单卡复位</em>
 </p>
 
 | 类型 | 可编辑 | 说明 |
@@ -205,7 +205,7 @@
 
 <p align="center">
   <img src="docs/screenshots/05-trace-detail.png" width="90%" alt="报文追踪" />
-  <br/><em>▲ 报文追踪 — 15 种颜色按 ID 自动分配，左侧色条 + ID 文字色 + 微弱背景色三层标识</em>
+  <br/><em>▲ 报文追踪 — 按 ID 着色；筛选并展开 0x1836F456 后，可同时查看原始字节、采集与观察时序以及 DBC 解码信号</em>
 </p>
 
 - 📦 **10 万条留存** — 前后端各留 10 万条，虚拟滚动不卡顿
@@ -218,7 +218,7 @@
 
 <p align="center">
   <img src="docs/screenshots/10-recording.png" width="50%" alt="录制面板" />
-  <br/><em>▲ 录制控制 — 选择 ASC 或 BLF 格式，一键开始/停止录制</em>
+  <br/><em>▲ 录制与导出已整合在报文追踪右上角 — 选择 ASC 或 BLF，点击录制开始或停止</em>
 </p>
 
 | 格式 | 说明 | 打开工具 |
@@ -368,7 +368,7 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
 
 <p align="center">
   <img src="docs/screenshots/11-testpanel.png" width="95%" alt="自动化测试面板" />
-  <br/><em>▲ 自动化测试面板 — 左侧积木库 + 中间拖拽画板 + 右侧运行步骤与 Python 预览，顶部是 PASS / FAIL 结论条</em>
+  <br/><em>▲ 自动化测试面板 — 左侧积木库、中间 Blockly 工作区、右侧运行输出与 Python 实时预览；图中已还原随包研发用例，预览检查通过</em>
 </p>
 
 | 区域 | 在这里做什么 |

@@ -6,11 +6,17 @@ QC2015P 本地测试平台 Demo Script
 运行前确保 QC2015P_HIL.exe 已启动。
 
 使用方法:
-    python demo.py
+    python scripts/tools/demo.py
 """
 
+import os
 import sys
 import time
+
+# 本脚本位于 scripts/tools/，把上级 scripts/ 加入 sys.path 以导入客户端库
+_scripts = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _scripts not in sys.path:
+    sys.path.insert(0, _scripts)
 
 # 导入客户端库
 from qc2015p_client import (

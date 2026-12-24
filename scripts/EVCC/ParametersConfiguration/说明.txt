@@ -1,0 +1,6 @@
+﻿充电模式参数配置（8.4.3）
+
+本目录：EVCC 侧参数配置测试脚本（TC_C.EVCC_*_AL_ParametersConfiguration*.py）。
+
+说明：脚本内的 sys.path 自举会向上找到 scripts/ 根目录，可直接在本目录运行：
+    python scripts/EVCC/ParametersConfiguration/<脚本名>.py

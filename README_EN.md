@@ -131,21 +131,21 @@ Export the traffic as **ASC** (opens directly in CANoe) or **BLF**, ready for re
 
 <p align="center">
   <img src="docs/screenshots/01-home.png" width="90%" alt="Home Page" />
-  <br/><em>▲ Home — choose SECC (EVSE side), EVCC (vehicle side) or the automation panel</em>
+  <br/><em>▲ Test workbench — choose SECC (EVSE side), EVCC (vehicle side) or the automation panel</em>
 </p>
 
 ### SECC Page (EVSE Side) — Full View
 
 <p align="center">
   <img src="docs/screenshots/02-secc-full.png" width="90%" alt="SECC Page Full View" />
-  <br/><em>▲ SECC page — charging phase indicator on top, parameter list on the left, parameter canvas in the middle, message trace at the bottom</em>
+  <br/><em>▲ SECC page — phase and run status on top, parameter list on the left, parameter canvas in the middle, CAN and step status on the right, message trace and logs at the bottom</em>
 </p>
 
 ### EVCC Page (Vehicle Side) — Full View
 
 <p align="center">
   <img src="docs/screenshots/03-evcc-full.png" width="90%" alt="EVCC Page Full View" />
-  <br/><em>▲ EVCC page — same layout as SECC, with parameters and messages for the vehicle side</em>
+  <br/><em>▲ EVCC page — same layout as SECC, showing vehicle-side SOC, charging voltage, charging current and live messages</em>
 </p>
 
 ---
@@ -158,7 +158,7 @@ The top navigation bar shows the current charging phase in real time, with colou
 
 <p align="center">
   <img src="docs/screenshots/06-charging-phase.png" width="70%" alt="Charging Phase Indicator" />
-  <br/><em>▲ Top SEQ badge — current phase "Authentication", pink background</em>
+  <br/><em>▲ Top status and SEQ badge — current phase "Energy Transfer", green background</em>
 </p>
 
 | Phase | SEQ Value | Colour |
@@ -184,7 +184,7 @@ Drag parameters from the left list onto the canvas to **view and modify** values
 
 <p align="center">
   <img src="docs/screenshots/04-canvas-detail.png" width="70%" alt="Parameter Canvas" />
-  <br/><em>▲ Parameter canvas — drag cards onto the canvas, edit values in real time, gray text shows notes</em>
+  <br/><em>▲ Parameter canvas — frequently used cards show and edit live values, with import, export, default, clear and per-card reset controls</em>
 </p>
 
 | Type | Editable | Description |
@@ -205,7 +205,7 @@ The charger and the vehicle exchange hundreds of messages per second (the trade 
 
 <p align="center">
   <img src="docs/screenshots/05-trace-detail.png" width="90%" alt="Message Trace" />
-  <br/><em>▲ Message trace — 15 colours assigned by ID, with colour bar + ID text + subtle background</em>
+  <br/><em>▲ Message trace — colour-coded by ID; filtered and expanded frame 0x1836F456 shows raw bytes, capture and observation timing, and decoded DBC signals</em>
 </p>
 
 - 📦 **100K-message buffer** — backend and frontend each keep 100K; virtual scrolling stays smooth
@@ -218,7 +218,7 @@ The charger and the vehicle exchange hundreds of messages per second (the trade 
 
 <p align="center">
   <img src="docs/screenshots/10-recording.png" width="50%" alt="Recording Panel" />
-  <br/><em>▲ Recording control — pick ASC or BLF, start/stop with one click</em>
+  <br/><em>▲ Recording and export are integrated at the top-right of the trace — pick ASC or BLF, then click record to start or stop</em>
 </p>
 
 | Format | Description | Tool |
@@ -372,7 +372,7 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
 
 <p align="center">
   <img src="docs/screenshots/11-testpanel.png" width="95%" alt="Automation Test Panel" />
-  <br/><em>▲ Automation test panel — block library on the left, drag-and-drop canvas in the middle, run steps and Python preview on the right, PASS / FAIL verdict bar on top</em>
+  <br/><em>▲ Automation test panel — block toolbox on the left, Blockly workspace in the middle, run output and live Python preview on the right; the screenshot shows a bundled case restored with a passing preview check</em>
 </p>
 
 | Pane | What you do there |

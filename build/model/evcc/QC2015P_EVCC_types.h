@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'QC2015P_EVCC'.
 //
-// Model version                  : 1.660
+// Model version                  : 1.721
 // Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
-// C/C++ source code generated on : Sun Dec 20 16:10:20 2026
+// C/C++ source code generated on : Sun Dec 27 14:47:34 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Custom Processor->Custom Processor
@@ -97,6 +97,83 @@ struct UserMonitor_EVCC
   boolean_T RelinkAllow;
   boolean_T RebootAllow;
   boolean_T DetectAllow;
+};
+
+#endif
+
+#ifndef DEFINED_TYPEDEF_FOR_struct_WazCg1juUfKO16dKpC3ESD_
+#define DEFINED_TYPEDEF_FOR_struct_WazCg1juUfKO16dKpC3ESD_
+
+struct struct_WazCg1juUfKO16dKpC3ESD
+{
+  boolean_T BCL_Enable;
+  uint8_T BCL_Data[8];
+  real_T BEM_Enable;
+  uint8_T BEM_Data[8];
+  real_T BHM_Enable;
+  uint8_T BHM_Data[8];
+  real_T BRO_Enable;
+  uint8_T BRO_Data[8];
+  real_T BSD_Enable;
+  uint8_T BSD_Data[8];
+  boolean_T BST_Enable;
+  uint8_T BST_Data[8];
+  real_T BSM_Enable;
+  uint8_T BSM_Data[8];
+  boolean_T TP_RTS_Enable;
+  uint8_T TP_RTS_Data[8];
+  boolean_T TP_DT_Enable;
+  uint8_T TP_DT_Data[8];
+};
+
+#endif
+
+#ifndef DEFINED_TYPEDEF_FOR_struct_IpqiaDBUeIOvcIbHWPKG7D_
+#define DEFINED_TYPEDEF_FOR_struct_IpqiaDBUeIOvcIbHWPKG7D_
+
+struct struct_IpqiaDBUeIOvcIbHWPKG7D
+{
+  real_T SEQ;
+  real_T SOC_Exe;
+  real_T MTimer;
+  real_T ChargeVolt;
+  real_T ChargeCurrent;
+};
+
+#endif
+
+#ifndef DEFINED_TYPEDEF_FOR_struct_PBHo3zedo9kLJzuJ2Xia1C_
+#define DEFINED_TYPEDEF_FOR_struct_PBHo3zedo9kLJzuJ2Xia1C_
+
+struct struct_PBHo3zedo9kLJzuJ2Xia1C
+{
+  boolean_T SMRM_Enable;
+  uint8_T SMRM_Data[8];
+  boolean_T LM_Enable;
+  uint8_T LM_Data[8];
+  boolean_T SMURM_Enable;
+  uint8_T SMURM_Data[8];
+  boolean_T Ctrl_Enable;
+  uint8_T Ctrl_Data[8];
+  boolean_T VN_Enable;
+  uint8_T VN_Data[8];
+};
+
+#endif
+
+#ifndef DEFINED_TYPEDEF_FOR_struct_IzJr1LqVR3PBzdWKnytb4_
+#define DEFINED_TYPEDEF_FOR_struct_IzJr1LqVR3PBzdWKnytb4_
+
+struct struct_IzJr1LqVR3PBzdWKnytb4
+{
+  real_T SEQ;
+  real_T SOC_Exe;
+  real_T MTimer;
+  real_T Charge_Vol;
+  real_T Charge_Cur;
+  real_T RelinkAllow;
+  real_T RebootAllow;
+  real_T DetectAllow;
 };
 
 #endif

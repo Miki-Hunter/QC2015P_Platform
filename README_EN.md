@@ -7,12 +7,16 @@
     <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-blueviolet?style=flat-square" />
     <img src="https://img.shields.io/badge/Backend-C%2B%2B-00599C?style=flat-square" />
     <img src="https://img.shields.io/badge/Frontend-Vue.js-42b883?style=flat-square" />
-    <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" /></a>
   </p>
 </p>
 
 <p align="center">
   <a href="README.md">🇨🇳 中文</a> | <b>🇬🇧 English</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Miki-Hunter/QC2015P_Platform/releases/download/v2.2.0/QC2015P_v2.2.0.zip">📥 Download v2.2.0</a> · <a href="#quick-start">🚀 Quick Start</a> · <a href="#transport">📦 Transport Examples</a> · <a href="#automation">🤖 Automation</a> · <a href="docs/API.md">📄 API</a>
 </p>
 
 ---
@@ -24,9 +28,9 @@
 </p>
 
 <details>
-<summary>📥 Download Original HD Video (1080p MP4)</summary>
+<summary>📥 Download the demo (MP4)</summary>
 
-Download the original recording from the [Releases](https://github.com/Miki-Hunter/QC2015P_Platform/releases) page.
+[Download the earlier demo](https://github.com/Miki-Hunter/QC2015P_Platform/raw/v2.1.0/演示视频_compressed.mp4) (about 26 MB). See the screenshots below for the current UI.
 
 </details>
 
@@ -34,7 +38,7 @@ Download the original recording from the [Releases](https://github.com/Miki-Hunt
 
 ## 📖 What Is This?
 
-In one sentence: **A single PC + a CAN adapter (a small USB-to-CAN box) can fully simulate the entire charging communication process between an EVSE (charger) and an EV in the lab.**
+**One Windows PC can play both the charger and the vehicle.** Virtual CAN lets you follow their conversation from plug-in to the end of charging.
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -52,13 +56,13 @@ In one sentence: **A single PC + a CAN adapter (a small USB-to-CAN box) can full
 │   └────────────────────┼────────────────────────────┘    │
 │                        │ USB                             │
 │              ┌─────────┴─────────┐                       │
-│              │   ZLG USBCAN2     │                       │
+│              │ Optional USB-CAN  │                       │
 │              │   CAN Adapter      │                       │
 │              └───────────────────┘                       │
 └──────────────────────────────────────────────────────────┘
 ```
 
-> 💡 **No CAN adapter? No problem**: the built-in **virtual CAN** links the charger and vehicle channels inside the PC — get the test flow running (or demo it to your boss) first, and plug in real hardware later.
+> 💡 **No adapter needed for a first run.** Virtual CAN connects both models inside the PC. The USB adapter in the diagram is for a physical bus. See [Quick Start](#quick-start).
 
 **In one line: it turns charging-communication testing from "you need a real car, a real charger and somebody staring at a screen" into "one PC, repeatable on demand, fully recorded".**
 
@@ -83,7 +87,7 @@ In one sentence: **A single PC + a CAN adapter (a small USB-to-CAN box) can full
 <td width="50%" valign="top">
 
 ### 🚗🔌 One PC Plays Both Ends
-The charger and the vehicle run **side by side** on the same PC, each advancing in 1ms steps and talking over a CAN cable — a complete charging session, start to finish.
+Both ends run **side by side** on the PC with a target step of 1 ms. They exchange messages over virtual or physical CAN.
 
 </td>
 <td width="50%" valign="top">
@@ -103,7 +107,7 @@ Drag a parameter onto the canvas and edit the value — **it takes effect the mo
 <td width="50%" valign="top">
 
 ### 🤖 Automate Without Writing Code
-**Drag blocks together** to build a test script, hit run, and get a PASS/FAIL verdict; anyone who writes Python can export the same script and run it offline.
+**Drag blocks together** to build a test and follow the results. Export Python scripts to repeat tests against the local HIL service.
 
 </td>
 </tr>
@@ -165,7 +169,7 @@ The top navigation bar shows the current charging phase in real time, with colou
 |:------|:---------:|:------:|
 | Initial | 0 | 🩶 Gray |
 | Version Negotiation | 1 | 🩵 Cyan |
-| Function Negotiation | 2~200 | 💙 Blue |
+| Function Negotiation | 2–9 / 100–200 | 💙 Blue |
 | Parameter Configuration | 201~300 | 💜 Purple |
 | **Authentication** | **301~400** | **💗 Pink** |
 | Reservation | 401~500 | ❤️ Rose |
@@ -177,6 +181,8 @@ The top navigation bar shows the current charging phase in real time, with colou
 | Charging Complete | 801~900 | 🩵 Teal |
 
 > The 2015 legacy phases (SEQ 10~99, labelled `(old)`) and the reconnect/reboot branches (SEQ 1000~1020) are shown too; unknown values render as "unknown".
+
+> 💡 SECC step `775` and EVCC step `773` both mean energy transfer. Compare the phase labels and trace to see what each side is waiting for.
 
 ### 2️⃣ Parameter Canvas — Drag & Drop
 
@@ -201,18 +207,18 @@ Drag parameters from the left list onto the canvas to **view and modify** values
 
 ### 3️⃣ Message Trace — 15-Colour Identification
 
-The charger and the vehicle exchange hundreds of messages per second (the trade term is "frames"). This panel lists them live, **assigning each message its own colour** so you can tell at a glance who is talking:
+The trace groups frames by CAN ID and colour. **TX means sent by the current channel and RX means received by it.**
 
 <p align="center">
   <img src="docs/screenshots/05-trace-detail.png" width="90%" alt="Message Trace" />
   <br/><em>▲ Message trace — colour-coded by ID; filtered and expanded frame 0x1836F456 shows raw bytes, capture and observation timing, and decoded DBC signals</em>
 </p>
 
-- 📦 **100K-message buffer** — backend and frontend each keep 100K; virtual scrolling stays smooth
+- 📦 **100K-entry buffer** — the server keeps the latest 100,000 entries. Export promptly or start recording before a run
 - 🔍 **Live filtering** — by ID or name
 - ⬆️ **Scroll-up history** — earlier messages load automatically at the top
-- 🖱️ **Click to decode** — open any message row for DBC signal details
-- ⏱️ **Message period** — computed automatically for each ID
+- 🖱️ **Decode a frame** — use the row arrow to inspect bytes and DBC signals. Click “最新” to follow live traffic again
+- ⏱️ **Message period** — compare capture and model observation intervals for the same channel, ID and direction
 
 ### 4️⃣ Recording & Export
 
@@ -226,7 +232,8 @@ The charger and the vehicle exchange hundreds of messages per second (the trade 
 | **ASC** | Text format, human-readable | Open directly in CANoe / CANalyzer |
 | **BLF** | Vector binary format, smaller files | CANoe / CANalyzer / Python |
 
-- SECC and EVCC record **independently**; files are named automatically (e.g. `SECC_20260830_143022.asc`)
+- **Record** — start before plug-in on either or both sides. Raw bus frames are saved to `build/Logger/`.
+- **Export** — save the selected channel’s trace history with its original frames and available reassembled records. Use the [project DBC](build/27930_2024_MIX_update.dbc) and [long-message export guide](docs/API.md#从报文追踪导出长消息).
 
 ### 5️⃣ Parameter List — Three in One
 
@@ -250,6 +257,7 @@ The charger and the vehicle exchange hundreds of messages per second (the trade 
 
 ---
 
+<a id="protocol"></a>
 ## 🔌 Dual Protocol: 2024 Standard + 2015 Legacy
 
 One model ships both protocol stacks, and **which flow actually runs is decided by negotiation between the two ends** — "new charger + old vehicle" and "old charger + new vehicle" need neither different hardware nor a different build.
@@ -260,7 +268,7 @@ One model ships both protocol stacks, and **which flow actually runs is decided 
 | EV side (EVCC) | `EVCC_2015P_Enable` | `true` | same |
 
 - **`true` (default)**: supports 2024 and remains 2015-compatible. Negotiation decides — even with both ends enabled it may fall back to 2015 when the **version is below 2.0.0**; if either end is `false`, the session runs 2015 or fails to charge.
-- **`false`**: this end runs 2015 only (2015P is backward compatible with 2015, so charging still works).
+- **`false`** selects 2015 only on this side. To try the legacy flow, clear both switches after connecting and before plugging in, then plug in and authorize.
 
 **Supported 2015 messages**
 
@@ -269,14 +277,14 @@ One model ships both protocol stacks, and **which flow actually runs is decided 
 | 🔌 SECC | `CHM` handshake · `CRM` recognition · `CRO` ready · `CML` params · `CCS` charging · `CST` stop · `CSD` statistics · `CEM` error |
 | 🚗 EVCC | `BHM` handshake · `BRM` recognition · `BCP` params · `BRO` ready · `BCL` demand · `BCS` status · `BSM` monitoring · `BST` stop · `BSD` statistics · `BEM` error |
 
-> Transport-layer messages are grouped under the `TP_*` prefix.
+> Search for `TPCM` in the trace to find 2015 transport control and data frames.
 
-**How deep the control goes** (full parameter reference in [docs/API.md](docs/API.md)):
+**How deep the control goes** (check the parameter list on each page for exact names)
 
 - **Message level**: decide per message whether it is sent, how often, and whether its payload uses custom values
 - **Signal level**: rewrite one specific field inside a message (battery type, SOC, …)
 - **Raw injection**: inject an extra message of your own to simulate a faulty device
-- **How parameters are named**: pairs of `_SW` (switch, default off) + `_Va` (the value used once the switch is on) — leave everything untouched and the model drives it; full names in [docs/API.md](docs/API.md)
+- **Parameter names** — when `_SW` and `_Va` appear together, the switch activates the specified value.
 
 ### The "switches" behind every transmitted message: Va & SW
 
@@ -287,28 +295,44 @@ One model ships both protocol stacks, and **which flow actually runs is decided 
   <br/><em>▲ Inside the model (Simulink · MsgSend block) — every message's transmit logic is split into a row of operable switches: cycle Cycle_Va, enable Enable_SW/Enable_Va, one-frame SendOnce (rising-edge triggered), payload override Data_SW/Data_Va</em>
 </p>
 
-**Every message in both 2024 and 2015 carries these switches** (using `SM_RM_SECC` from the image):
+**For the illustrated `SM_RM_SECC` message**, you can control the following settings.
 
 | Switch | What it controls | In the image |
 |:-------|:-----------------|:-------------|
 | `<MSG>_Cycle_Va` | **Transmit cycle**: how often a frame goes out | `SM_RM_SECC_Cycle_Va` = 50 (one frame every 50ms) |
 | `<MSG>_Enable_SW` + `<MSG>_Enable_Va` | **Enable flag**: with the switch on, `_Va` decides; with it off (default) the state machine decides | `SM_RM_SECC_Enable_SW` |
-| `<MSG>_SendOnce` | **One-frame debug send**: a **0 → 1 rising edge** sends exactly one frame — click once, one frame; for debugging and test timing | present on every message (e.g. `CHM_SendOnce`) |
+| `<MSG>_SendOnce` | **One-frame debug send**: a **0 → 1 rising edge** sends exactly one frame — click once, one frame; for debugging and test timing | e.g. `SM_RM_SECC_SendOnce` |
 | `<MSG>_Data_SW` + `<MSG>_Data_Va[8]` | **Payload override**: send custom 8 bytes when open; state-machine payload when off (default) | the green badge `[0,0,0,0,0,0,0,0]` |
 
-> These follow exactly the `_SW` / `_Va` rule above: **touch nothing = fully automatic**; to take over one point, turn on that point's `_SW`.
+> 💡 On virtual CAN, set `SM_RM_SECC_Enable_Va` to `false` and turn on `SM_RM_SECC_Enable_SW`. Observe the vehicle’s response, then clear the switch to restore automatic control.
 
 **Custom injected messages** are named **`DefineMsg`**: `SECC_DefineMsg_ID / Length / Enable / Extended / Cycle` (same on the EVCC side) — inject a message out of thin air to simulate a faulty device or build a special scenario.
 
-**2015 messages are decoded in the UI too**: the built-in dictionary has 25 messages (10 from 2024 + 25 from 2015); multi-packet `BRM`/`BCP`/`BCS` are reassembled via J1939 before decoding, so the trace shows names and signal values directly.
+**The UI also decodes 2015 messages.** The current MIX DBC defines 38 messages. The trace reassembles `BRM`, `BCP` and `BCS` for comparison with their original packets.
 
-📊 A real sample recording ships in the repository root: [`向下兼容2015协议_V1.0.blf`](向下兼容2015协议_V1.0.blf) — open it in CANoe / CANalyzer, no hardware required.
+📊 Open the [archived 2015 charging session](https://github.com/Miki-Hunter/QC2015P_Platform/blob/v2.1.0/向下兼容2015协议_V1.0.blf) in CANoe or CANalyzer to inspect individual frames.
+
+<a id="transport"></a>
+### 📦 Transport Examples — Why does one message take several frames?
+
+A classic CAN frame carries up to 8 data bytes. For a longer message, the receiver tells the sender where to start and how many packets it can send before waiting again. That number is the **window size**.
+
+| What to check | 2024 long message · LM11 | 2015 J1939 transport · BRM |
+|:---|:---|:---|
+| Direction | Charger → vehicle, 57 bytes in 9 data frames | Vehicle → charger, 49 bytes in 7 packets in this model |
+| Sequence | Header → start confirmation → frames 01–09 → end confirmation | Request RTS → grant CTS → TP.DT data → EOM_ACK |
+| Bus IDs in hex | `1834F456`, `0C3756F4` | `1CEC56F4`, `1CECF456`, `1CEB56F4` |
+| Explore | [LM11 replay](docs/lm11-replay.html) · [Timing](docs/long-message.md) | [J1939 replay](docs/j1939-replay.html) · [BRM, BCP and BCS](docs/j1939-2015.md) |
+
+Keep each HTML file and its PNGs together. Open the HTML locally and step through with ← / →. In LM11, select “4 + 4 + 1” to see why the charger waits after frame 4. In the BRM pause example, watch how the vehicle responds to a zero grant and resumes.
+
+> 🔎 Check one channel at a time. Exclude software reassembly records `0x11` and `0x1C0256F4` when counting physical frames.
 
 ---
 
 ## 🧪 Protocol Conformance Testing (GB/T 34658-2025)
 
-**What it buys you**: now that the new national standard is in force, "it charges" is no longer enough — certification bodies and OEM acceptance teams ask whether **every item the standard requires** is satisfied. This folder holds **recorded traffic from conformance runs** on this platform, ready to keep as evidence, hand over, or review.
+**Why it matters** — If a receiver withholds confirmation, does the sender retry or stop? Compare recorded frames with the test procedure. Assess conformance against the test conditions and acceptance criteria for the actual device.
 
 **GB/T 34658-2025 — "Conformance test of the communication protocol between off-board conductive chargers and the battery management system of electric vehicles"** is the **companion test standard** to the GB/T 27930 series: it defines *how to verify each item one by one*.
 
@@ -319,16 +343,11 @@ One model ships both protocol stacks, and **which flow actually runs is decided 
 | **Transport (TL)** | Multi-frame long messages | Long-message send / receive (LM / RM / URM) |
 | **Application (AL)** | End-to-end charging logic | Wake-up, function negotiation, parameter configuration, authentication, charging schedule, power supply mode, pre-charging & energy transfer, phase ack, suspend, end of charging, backward compatibility… |
 
-The standard contains roughly **370 cases**, split evenly between charger and vehicle, each in a **positive** (normal flow) and a **negative** (fault injection) variant:
+Tests are grouped by the controller under test. **Positive** cases exercise normal operation. **Negative** cases check the response to faults. For example, a vehicle can pass a negative test by retrying when the charger withholds confirmation.
 
-| Device under test | Positive | Negative | Total |
-|:------------------|:--------:|:--------:|:-----:|
-| 🔌 SECC (charger) | 71 | 114 | **185** |
-| 🚗 EVCC (vehicle) | 67 | 117 | **184** |
+### Archived captures (v2.1.0)
 
-### Recordings included
-
-📂 [`通信协议一致性_GBT34658-2025/`](通信协议一致性_GBT34658-2025/) — **130 BLF files** so far, grouped into folders by standard chapter:
+📂 [`通信协议一致性_GBT34658-2025/`](https://github.com/Miki-Hunter/QC2015P_Platform/tree/v2.1.0/通信协议一致性_GBT34658-2025/) — The table counts **130 archived BLF files** by section, excluding separate reruns.
 
 | Directory (chapter) | Content | Files |
 |:--------------------|:--------|:-----:|
@@ -344,7 +363,7 @@ The standard contains roughly **370 cases**, split evenly between charger and ve
 | `8.4.13 结束FDC=1` | End of charging (AL, both sides) | 22 |
 | `EVCC/` root | Phase acknowledgement PhaseAck (AL) | 1 |
 
-> By device under test: **85 EVCC + 45 SECC**, all captured automatically by this platform and openable frame by frame in CANoe / CANalyzer.
+> **85 EVCC and 45 SECC captures**. Open the [long-message 001–002 capture](https://github.com/Miki-Hunter/QC2015P_Platform/blob/v2.1.0/通信协议一致性_GBT34658-2025/EVCC/8.3.3%20长消息/TC_C.EVCC_N_TL_LM.X_001~002.blf) to see the vehicle retry a header when confirmation is missing.
 
 How to read a test-case ID:
 
@@ -362,17 +381,18 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
 
 ---
 
+<a id="automation"></a>
 ## 🤖 Automation
 
 ### Drag-and-Drop Test Panel (no coding)
 
 **What it buys you**: regression testing no longer means an engineer clicking through the UI, and nobody has to learn Python — drag "connect CAN → wait for model → set parameter → read signal → check → record verdict" together like blocks, press run, and the platform executes it end to end with a **PASS / FAIL** verdict.
 
-**Entry point**: the "Automation" card on the home page, or go straight to http://localhost:9527/testpanel.html
+**Entry point**: the "Automation" card on the home page, or go straight to http://127.0.0.1:9527/testpanel.html
 
 <p align="center">
   <img src="docs/screenshots/11-testpanel.png" width="95%" alt="Automation Test Panel" />
-  <br/><em>▲ Automation test panel — block toolbox on the left, Blockly workspace in the middle, run output and live Python preview on the right; the screenshot shows a bundled case restored with a passing preview check</em>
+  <br/><em>▲ Automation test panel — block toolbox on the left, Blockly workspace in the middle, run output and live Python preview on the right; the screenshot shows a sample workspace and its preview</em>
 </p>
 
 | Pane | What you do there |
@@ -382,21 +402,21 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
 | 📋 **Run steps (right)** | Scrolls in real time with a PASS/FAIL badge, timestamp and duration per step; the **Python preview** is generated underneath |
 | 🟢 **Verdict bar (top)** | Pass/fail counts and total duration — a failing step is visible immediately |
 
-**The example in the screenshot** is a real conformance case, `TC_C.SECC_N_AL_FunctionNegotiation.FDC1_001`; read top to bottom it *is* the test procedure:
+Here is an example of a negative SECC function negotiation test.
 
-1. **Set up**: connect both CAN channels (0 = charger, 1 = vehicle) → wait 500ms → start BLF recording
+1. **Set up** — connect both CAN channels (0 = charger, 1 = vehicle), wait 500 ms and start recording.
 2. **Build the condition**: set charger and vehicle parameters (notes such as "disable this side's diagnostics (observe the device under test)")
 3. **Wait for the result**: inside a 5500ms timeout loop, read `S_SECC_PGI` repeatedly; on the target value, `result + 1` and break out
 4. **Wrap up**: stop and name the recording → disconnect both channels → verdict "`result = 1`, reason: complete"
 5. **Optional**: end with "restart HIL app" to shut down cleanly and release the ZLG channel state
 
-Afterwards the right-hand panel lists PASS/FAIL and duration for all 30 steps and the top bar shows **PASS**. This script uses no `assert` checks, hence the 0 / 0 counters; add asserts and they accumulate per check.
+> 💡 Restore a workspace from a script with block metadata, generate blocks from plain Python or execute the original source. Check device settings and cleanup first. Some scripts connect to hardware or restart HIL.
 
 **Available blocks**
 
 | Category | Blocks |
 |:---------|:-------|
-| 🔌 Connection | Connect (pick from 17 devices, device number, channel, termination resistor) / disconnect CAN, wait for model, full reset, restart HIL app |
+| 🔌 Connection | Connect (pick from 17 driver options, device number, channel, termination resistor) / disconnect CAN, wait for model, full reset, restart HIL app |
 | ⚙️ Parameter·Signal | Set parameter, get parameter, read DBC signal, read Monitor variable, current timestamp |
 | 🔁 Control | Wait N ms, wait_until, if / elseif / else, for / while, break / continue |
 | ✅ Verdict | assert check, log, recording control, PASS / FAIL |
@@ -406,64 +426,32 @@ Afterwards the right-hand panel lists PASS/FAIL and duration for all 30 steps an
 **Key capabilities**
 
 - **Step-by-step visualization**: the step panel scrolls live and the executing block is highlighted — when something goes wrong you see exactly where
-- **Save and share**: the workspace saves to JSON as a template; export to a **Python script** that runs offline with `qc2015p_client.py` (bottom-right of the screenshot, syntax-checked)
-- **Fast**: lightweight single-item endpoints + connection reuse + server-side push (SSE) — about 1ms per interaction, loop sampling under 10ms
+- **Save and export** — save a JSON workspace or export Python. Install the required modules separately before running exported code.
+- **Results** — inspect steps, durations and output. Whole-script Python mode submits the program once and uses the process exit status.
 - **Local only**: Python snippets and the restart endpoint are restricted to `127.0.0.1`
 
-### Python Scripts (Optional)
+### External APIs (Optional)
 
-For hundreds or thousands of repeated runs (conformance cases, regressions), you can also write Python directly — the client library uses only the standard library.
-
-```python
-import sys
-sys.path.insert(0, "docs")
-from qc2015p_client import *
-
-connect(baud=250000)            # connect CAN (both channels)
-SECC_ValueSet("ChargeSta", 1)   # set an EVSE parameter
-print(EVCC_ValueGet("ChargeSta"))
-print(MsgGet(0x1836F456, "PGI05_K1"))
-```
-
-| Function | Description | Example |
-|:---------|:------------|:--------|
-| `connect(baud, device)` | Connect both CAN channels (`device` = `virtual` / `zlg` / `zlgcanfd`) | `connect(device="virtual")` |
-| `disconnect()` | Disconnect both channels | `disconnect()` |
-| `SECC_ValueSet / Get` | Read/write SECC parameters | `SECC_ValueSet("ChargeSta", 1)` |
-| `EVCC_ValueSet / Get` | Read/write EVCC parameters | `EVCC_ValueGet("ChargeSta")` |
-| `MsgGet(id[, what])` | Read a message / raw bytes / one signal | `MsgGet(0x1836F456, "PGI05_K1")` |
-| `wait_params / poll_params` | Wait for a value / sample repeatedly | `wait_params("SECC_ChargeSta", 1)` |
-| `logging / rename_log` | Recording control / rename a recording | `logging(1, ch=0, fmt=1)` |
-| `get_trace / get_status` | Message trace / system status | `get_trace("SECC")` |
-| `restart_hil(timeout)` | Restart the program cleanly | `restart_hil()` |
-
-> ⚡ `*_ValueSet` / `*_ValueGet` / `MsgGet` use the program's **internal high-speed channel (persistent TCP, port 9528)** at ≈0.3ms each, and fall back to plain HTTP automatically — no script changes needed.
-> 📌 Parameter names are the **field names exactly as shown in the Web UI**: pass `"ChargeSta"` for `ChargeSta`, and the full name for `SECC_2015P_Enable`.
-> 📄 Full reference: [docs/API.md](docs/API.md) | Client source: [docs/qc2015p_client.py](docs/qc2015p_client.py)
+With HIL running, open [service status](http://127.0.0.1:9527/api/status) to check whether both models are running and see their step counts. For integration with your own tools, see the [HTTP, SSE and TCP reference](docs/API.md).
 
 ---
 
-## 🔌 Supported CAN Hardware (17)
+## 🔌 Supported CAN Hardware and Virtual CAN (17 Driver Options)
 
-**What it buys you**: you don't have to buy a specific adapter for this platform — use whatever CAN hardware you already have; with none, the built-in "Virtual CAN" works out of the box.
+The workbench lists 8 native hardware drivers, 8 adapter-layer drivers and virtual CAN. A driver can cover several models. See the [hardware matrix](docs/can-hardware.md) for validation status.
 
 | Category | Brands / models | Driver DLL |
 |:---------|:----------------|:-----------|
-| **Native drivers (9)** | ZLG USBCAN2 / USBCANFD-200U, PEAK PCAN family, Vector VN series, Kvaser family, TOSUN TCANFD, TOOMOSS USB2CAN, SLCAN serial | `USBCAN.dll` / `zlgcan.dll` / `vxlapi64.dll` / `libTSCAN.dll` … |
+| **Native hardware drivers (8)** | ZLG USBCAN2 / USBCANFD-200U/400U, PEAK PCAN family, Vector VN series, Kvaser family, TOSUN TCANFD, TOOMOSS USB2CAN, SLCAN serial | `USBCAN.dll` / `zlgcan.dll` / `vxlapi64.dll` / `libTSCAN.dll` … |
 | **Via adapter (8)** | ChuangXin USBCAN-2A/2C · CANalyst-II, ESD NTCAN, NI-XNET, ETAS BOA, Intrepid neoVI, EbEl FlexCard (classic CAN only), **GuangCheng GCAN** (USBCAN-Ⅰ/Ⅱ family, mini/OBD/Me, modul 8/16, USBCAN Ⅱ FD) | `ControlCAN.dll` / `ntcan64.dll` / `nixnet.dll` / BOA / `icsneo40.dll` / `fcbase.dll` / `ECanVci64.dll` + `ECANFDVCI64.dll` |
 | **Virtual** | Virtual dual channel (no hardware, bridged internally) | none |
 
 > Driver sources: ZLG (both generations), Vector, TOSUN, ChuangXin and **GuangCheng** DLLs **ship with the package**; PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl need their **official drivers installed**.
 
-### How hardware is invoked (changed in this release)
+### How hardware is invoked
 
-- **One entry point, no impact on the 1ms fixed step**: every device goes through the same device interface and the same asynchronous I/O path — model threads only enqueue/dequeue once per millisecond, while USB and driver calls happen on a dedicated I/O thread.
-- **New vendors plug in through an adapter**: ChuangXin / ESD / NI-XNET / ETAS / Intrepid / EbEl / GuangCheng (classic + FD, 8 driver keys in total) are all adapted by one hardware abstraction layer (`vendor/canhw` + `src/can_canhw.cpp`) instead of a bespoke driver each; **the original nine drivers are unchanged in code and behaviour**.
-- **Scripts run across benches unchanged**: switch hardware with environment variables:
-  ```bash
-  QC2015P_DEVICE=chuangxin QC2015P_DEVTYPE=4 python TC_xxx.py
-  ```
-  Supported: `QC2015P_DEVICE / BAUD / DEVTYPE / DEVIDX / TERM / CH / SECC_PHYS / EVCC_PHYS`; with none set, behaviour is identical to before.
+- **Common interface** — the models run at their target step while a dedicated I/O thread handles USB and driver calls.
+- **Hardware adapter layer** — eight driver keys cover ChuangXin, ESD, NI-XNET, ETAS, Intrepid, EbEl and GuangCheng (classic and FD).
 
 > 📄 Full support matrix, per-vendor addressing and validation status: [docs/can-hardware.md](docs/can-hardware.md).
 
@@ -495,7 +483,7 @@ The browser handles "seeing" and "clicking", the C++ program does the "computing
 │          │              │              │                             │
 │   ┌──────┴──────┐ ┌─────┴──────┐ ┌────┴──────┐                     │
 │   │  SECC Model  │ │  EVCC Model │ │ CAN Driver│                    │
-│   │  CPU2 Bound  │ │  CPU4 Bound  │ │ZLG Dual Ch│                    │
+│   │  SECC thread  │ │  EVCC thread  │ │ZLG Dual Ch│                    │
 │   │  1ms Step    │ │  1ms Step    │ │USBCAN2/FD │                    │
 │   └──────┬──────┘ └─────┬──────┘ └────┬──────┘                     │
 │          │              │              │                             │
@@ -504,40 +492,43 @@ The browser handles "seeing" and "clicking", the C++ program does the "computing
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-Data flow in one line: **frames from the hardware are stored for display and decoded into parameter values; a parameter you edit lands in the model on the next millisecond.**
+**The trace and DBC decoder receive CAN frames, and the models read the parameters edited in the browser.** Both models target 1 ms steps. Windows scheduling, drivers and load affect actual timing.
 
 ---
 
+<a id="quick-start"></a>
 ## 🚀 Quick Start
 
 ### 📋 Prerequisites
 
 | Dependency | Description | Required |
 |:-----------|:------------|:--------:|
-| **Any supported CAN adapter (17)** | ZLG / PEAK PCAN / Vector / Kvaser / TOSUN / TOOMOSS / SLCAN / ChuangXin / ESD / NI-XNET / ETAS / Intrepid / EbEl / GuangCheng GCAN — not needed in **virtual CAN** mode | ⭕ Optional |
-| **Windows 10/11** | Operating system | ✅ |
+| **Supported CAN adapter** | ZLG / PEAK PCAN / Vector / Kvaser / TOSUN / TOOMOSS / SLCAN / ChuangXin / ESD / NI-XNET / ETAS / Intrepid / EbEl / GuangCheng GCAN — not needed in **virtual CAN** mode | ⭕ Optional |
+| **Windows 10/11 x64** | Operating system | ✅ |
 | **Chrome / Edge** | Browser | ✅ |
 
 ### ▶️ Usage Steps
 
 This repository provides **pre-compiled executables** — no build environment needed.
 
-**Step 1: Download** — grab the `build` folder, or the packaged archive from [Releases](https://github.com/Miki-Hunter/QC2015P_Platform/releases).
+**Step 1 · Download and extract** — download [QC2015P v2.2.0 for Windows](https://github.com/Miki-Hunter/QC2015P_Platform/releases/download/v2.2.0/QC2015P_v2.2.0.zip), extract the full archive and keep the [build](build/) folder intact.
 
-**Step 2: Connect CAN (or stay virtual)** — the web CAN panel defaults to "**Virtual CAN (no hardware)**", so you can connect and start testing right away. For real hardware pick **brand → model** in the panel (all 17 brands are listed under [CAN hardware](#🔌-supported-can-hardware-17)); it also offers termination-resistor control and single-channel independent operation. Note: ZLG / Vector / TOSUN / ChuangXin / GuangCheng DLLs ship with the package; PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl need their official drivers.
+**Step 2 · Launch** — double-click `build\QC2015P_HIL.exe` and leave it running. Open the [local workbench](http://127.0.0.1:9527/). When “HIL 服务在线” appears, open SECC.
 
-**Step 3: Launch** — enter the `build` folder and double-click `QC2015P_HIL.exe`.
+**Step 3 · Connect CAN** — under “CAN连接” select **虚拟CAN (virtual CAN) → 两通道 (both channels) → 250 kbps**. Click “连接” once to start both sides. For physical hardware, select the brand, model and channel mapping.
 
-> ⚠️ Keep the `build` directory intact (DLLs, `web`, `model`, DBC files) — the program reads them at runtime.
+**Step 4 · Plug in and authorize** — leave both 2015P switches enabled. Check `SECC_ChargeSta` (插枪) on the charger canvas. `EVCC_ChargeSta` follows automatically. At authentication (鉴权), check `Card` on the charger and watch for precharge and energy transfer (能量传输).
 
-**Step 4: Access in Browser**
+> 💡 To repeat the run, export your trace first. Full reset (全量复位) stops recording, disconnects CAN, restores defaults and clears the trace. Resume at step 3.
+
+**Browser pages**
 
 | Page | URL | Description |
 |:-----|:----|:------------|
-| 🏠 Home | http://localhost:9527 | Navigation entry |
-| 🔌 SECC | http://localhost:9527/secc.html | EVSE side testing |
-| 🚗 EVCC | http://localhost:9527/evcc.html | Vehicle side testing |
-| 🤖 Automation | http://localhost:9527/testpanel.html | Drag-and-drop test scripting with PASS/FAIL |
+| 🏠 Home | http://127.0.0.1:9527 | Navigation entry |
+| 🔌 SECC | http://127.0.0.1:9527/secc.html | EVSE side testing |
+| 🚗 EVCC | http://127.0.0.1:9527/evcc.html | Vehicle side testing |
+| 🤖 Automation | http://127.0.0.1:9527/testpanel.html | Drag-and-drop test scripting with PASS/FAIL |
 
 ---
 
@@ -558,15 +549,13 @@ QC2015P_Platform/
 │
 ├── 📂 docs/
 │   ├── API.md                       ← HTTP API reference
-│   ├── qc2015p_client.py            ← Python client library (zero deps)
-│   ├── demo.py                      ← Demo script
-│   └── screenshots/                 ← UI screenshots (12 images)
+│   ├── j1939-2015.md / long-message.md ← Transport examples
+│   ├── j1939-replay.html / lm11-replay.html ← Interactive replays
+│   └── screenshots/                 ← UI screenshots
 │
-├── 📂 通信协议一致性_GBT34658-2025/   ← Conformance test recordings (130 files, grouped by standard chapter)
-│
-├── 📄 README.md                     ← Chinese README
-├── 🎬 演示视频_compressed.mp4        ← Demo video (1080p, 26MB)
-└── 📊 向下兼容2015协议_V1.0.blf       ← Sample 2015 charging session (opens in CANoe)
+├── 📄 README.md / README_EN.md       ← Chinese and English guides
+├── 🎬 演示视频.gif                   ← Demo
+└── 📄 LICENSE                       ← MIT license
 ```
 
 ---
@@ -577,7 +566,7 @@ QC2015P_Platform/
 |:------|:-----------|:------------------------------|
 | **Frontend** | Vue.js 3 + Vite 5 | The UI in the browser — **no client install** |
 | **Backend** | C++ 17 + MinGW-w64 | The program that simulates and sends/receives frames, **one step per millisecond** |
-| **CAN** | 17 devices: ZLG / PEAK PCAN / Vector / Kvaser / TOSUN / TOOMOSS / SLCAN / ChuangXin / ESD / NI / ETAS / Intrepid / EbEl / GuangCheng + virtual | The hardware box talking to real chargers / vehicles — every major brand covered |
+| **CAN** | Virtual CAN / ZLG / PEAK PCAN / Vector / Kvaser / TOSUN / TOOMOSS / SLCAN / ChuangXin / ESD / NI / ETAS / Intrepid / EbEl / GuangCheng | The hardware box talking to real chargers / vehicles — every major brand covered |
 | **Model** | Simulink Coder | Charging logic built graphically, **code generated automatically** |
 | **Protocol** | GB/T 27930.2-2024 + GB/T 27930-2015 | Both generations of the national standard |
 | **DBC** | CANdb++ format | The message spec: **which bits are voltage, which are current** |
@@ -609,7 +598,7 @@ QC2015P_Platform/
 
 Run it from a command line to see the error. Common causes: missing DLLs (keep the `build` directory intact) or port 9527 already in use.
 
-> Port 9528 (high-speed command port) being occupied does not prevent startup — the program prints `[WARN] Fast port 9528 bind failed` and keeps running; the Python client falls back to HTTP.
+> If port 9528 is busy, the web interface and HTTP API remain available on port 9527.
 </details>
 
 <details>
@@ -623,15 +612,15 @@ Run it from a command line to see the error. Common causes: missing DLLs (keep t
 <details>
 <summary><b>Q: Parameter changes not taking effect?</b></summary>
 
-1. Make sure you clicked "**Apply**"
-2. Make sure the corresponding **Enable** parameter is `true`
-3. Make sure the model is running (CAN connected)
+1. Check that CAN is connected, the model is running and the parameter is writable.
+2. Canvas checkboxes write immediately. Press Enter or leave the field to submit numbers or arrays. No Apply button is needed.
+3. For a payload override check `_Data_SW` and `_Data_Va` on the sending side. DBC signals and Monitor variables are read-only.
 </details>
 
 <details>
 <summary><b>Q: What does the <code>2015P_Enable</code> switch mean?</b></summary>
 
-It states **whether this end supports 2015P (the 2024 standard)**: `true` (default) supports 2024 while remaining 2015-compatible, and negotiation decides which flow runs; `false` makes this end run 2015 only. If either end is `false`, the session runs 2015 or fails to charge. See [Dual Protocol](#🔌-dual-protocol-2024-standard--2015-legacy).
+It states **whether this end supports 2015P (the 2024 standard)**: `true` (default) supports 2024 while remaining 2015-compatible, and negotiation decides which flow runs; `false` makes this end run 2015 only. If either end is `false`, the session runs 2015 or fails to charge. See [Dual Protocol](#protocol).
 </details>
 
 <details>
@@ -647,14 +636,21 @@ It states **whether this end supports 2015P (the 2024 standard)**: `true` (defau
 ## 📄 Related Documentation
 
 - [HTTP API Reference](docs/API.md) — complete interface docs (fast TCP, SSE, automation-panel endpoints)
-- [Python Client Library](docs/qc2015p_client.py) — zero dependencies, import and use
-- [Python Demo Script](docs/demo.py) — run with `python demo.py`
+- [2015 J1939 transport](docs/j1939-2015.md) · [LM11 long messages](docs/long-message.md)
+- [Deployment and troubleshooting](docs/DEPLOY.md) · [CAN hardware](docs/can-hardware.md) · [Vendor SDKs](docs/vendor-sdk.md)
+
+---
+
+## 📜 License
+
+The original work developed for this project is licensed under the [MIT License](LICENSE). Copyright in third-party libraries, SDKs and driver files remains with their respective owners. Use and distribution of these components are governed by their original licenses.
 
 ---
 
 <details>
 <summary><b>📝 Changelog</b> (click to expand)</summary>
 
+- **v2.2.0** — Updated the workbench and trace UI with expandable frames and side-by-side capture and model timing. Both models share a 1 ms time base and CAN sends wake the I/O thread. Includes J1939 and LM11 replays.
 - **2026-12-02** — **GuangCheng GCAN** devices added (`gcan` classic + `gcanfd` FD keys, covering the USBCAN-Ⅰ/Ⅱ family, mini/OBD/Me, modul 8/16 and USBCAN Ⅱ FD), DLLs shipped with the package — device total **15 → 17**; **parameter canvas now applies changes in real time** — checkboxes send on click, number/array inputs send on blur or Enter, invalid input reverts automatically, a per-card "reset" was added, and import/export now uses the `.canvas` text format; conformance recordings grew to **130** (new: 8.3.1/8.3.2 short messages, 8.4.11 pre-charge & energy transfer, 8.4.13 end of charging)
 - **2026-11-19** — TOSUN driver hardening (DLL upgraded to v1.0.0.46, the known-crashing channel-probe API is skipped by default); "full reset" button added to the SECC/EVCC pages; fixed DBC Chinese encoding that emptied the message list
 - **2026-11-14** — Supported devices expanded to **15**: ChuangXin (USBCAN/CANalyst-II), ESD NTCAN, NI-XNET, ETAS BOA, Intrepid neoVI and EbEl FlexCard added through a unified hardware adapter (`vendor/canhw`) — **the original nine drivers are unchanged in code and behaviour**; all hardware now goes through the asynchronous I/O path so swapping devices never affects the 1ms fixed step; Python scripts accept `QC2015P_*` environment variables to switch hardware across benches

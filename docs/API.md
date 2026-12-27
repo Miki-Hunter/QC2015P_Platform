@@ -13,11 +13,19 @@ HTTP 基址为 `http://127.0.0.1:9527`。除 Python POST 外，以下 HTTP 路�
 | `/api/can/devices` | 返回 `devices`，值为逗号分隔的驱动键 |
 | `/api/can/channels` | `device,devType,devIdx`。返回设备通道与可用性，供连接前选择 |
 | `/api/can/connect` | `device,devType,devIdx,baud,ch,term,seccPhys,evccPhys`。返回 `success,opened,deviceChannels,seccPhys,evccPhys` 等 |
-| `/api/can/disconnect` | `ch=0/1`，停止对应逻辑通道。依次关闭两路可释放共享设备 |
+| `/api/can/disconnect` | `ch=0/1`，停止对应模型及其录制，关闭共享设备及两路 CAN。要停两个模型，依次请求两路或执行全量复位 |
 
 `ch=all` 尝试连接两侧逻辑通道，`ch=0` 为 SECC，`ch=1` 为 EVCC。物理通道由 `seccPhys` 与 `evccPhys` 绑定。单通道设备使用其可用物理通道。`term=0/1` 仅在驱动支持软件终端电阻的情况下生效。
 
-`status` 中 `running` 表示模型是否在跑，`stepCount` 是步数，`avgPeriodUs`、`jitterUs`、`p99PeriodUs`、`maxPeriodUs`、`maxPhaseErrUs` 为窗口统计，`overrunCount` 累计实际周期超过 1500 µs 的次数。
+每侧的 `running` 表示模型是否运行。`stepCount` 只累计完成的步数，`overrunCount` 累计相邻步起点间隔大于 1500 µs 的次数。`skippedSlots` 是严重迟到时跳过的墙钟时隙数，跳过的时隙不推进模型。重置模型会清零这些计数。窗口统计每 1000 个实际间隔更新，未满首个窗口时为 0。
+
+| 字段 | 单位均为 µs |
+| --- | --- |
+| `avgPeriodUs` / `jitterUs` | 平均周期 / 周期偏离 1000 的绝对值均值 |
+| `p99PeriodUs` / `maxPeriodUs` | 周期的第 99 百分位 / 最长周期 |
+| `maxPhaseErrUs` | 步起点相对公共时基上目标时隙的最大迟到量 |
+
+若驱动迟迟未返回，断开、复位或重启可能返回 `success=false`。先检查驱动再重试，服务不会在 I/O 线程使用设备时释放设备。
 
 ## 参数和 DBC
 
@@ -41,8 +49,8 @@ DBC 缓存的 `lastUpdate` 单位为 µs，`data` 是字节数组。实时查询
 | --- | --- |
 | `/api/{secc,evcc,can}/trace` | `since` 为 µs 游标，SECC/EVCC 分侧，CAN 返回两路。首次最多 200 条，增量最多 500 条 |
 | `/api/trace/older` | `before` 为 µs 时间戳，`channel` 可选，`limit` 默认 500、最大 5000 |
-| `/api/trace/export` | `channel` 可选，返回请求时追踪历史 JSON，前端可转换 ASC |
-| `/api/trace/export_blf` | `channel` 可选，返回 `success,name,count`，从 `/logger/<name>` 下载 |
+| `/api/trace/export` | `channel` 可选，默认返回原始追踪 JSON。加 `layout=mix` 生成供 ASC 使用的 MIX 布局 |
+| `/api/trace/export_blf` | `channel` 可选，默认使用 MIX 布局，`layout=raw` 保留原始重组数据。返回 `success,name,count`，从 `/logger/<name>` 下载 |
 | `/api/trace/clear` | 清除全部通道追踪及相邻帧周期索引 |
 | `/api/trace/decode` | 十进制 `id`、十六进制数据字符串 `data`。返回 `name,signals,signalDetails`，详情元素为 `name,value,raw,unit` |
 | `/api/{secc,evcc}/logging` | `format=asc/blf`，切换录制，返回新的 `logging` 状态 |
@@ -50,21 +58,37 @@ DBC 缓存的 `lastUpdate` 单位为 µs，`data` 是字节数组。实时查询
 | `/api/canvas/default` | `model`，返回默认画布配置数组 `[{name,note}]` |
 | `/api/{secc,evcc}/ui_logs` | `since` 为日志 ID 游标，返回 `logs` |
 
-追踪列表返回 `{"type":"trace","messages":[...]}`。单帧主要字段如下：
+追踪返回 `{"type":"trace","messages":[...]}`，保留最新 100,000 条。基本字段包括 `channel,direction,id,dlc,extended,data` 和可选 `name`。`data` 为空格分隔的十六进制字节，`dlc` 是有效字节数。时间字段以 µs 为单位。
 
-| 字段 | 含义 |
+| 字段 | 读法 |
 | --- | --- |
-| `timestamp` | 分页游标，单位 µs，在跨通道的入队顺序中严格递增；同微秒内可能按游标规则递增 1 µs |
-| `captureUs` | 主机单调时钟采集时刻，TX 在入队前记录，RX 在驱动返回后记录 |
-| `captureUnixUs` | 采集时刻映射到 Unix 纪元的微秒值，用于与外部日志对齐 |
-| `observedUs` | 模型线程观察到该帧时的单调时钟值 |
-| `observedPeriodUs` | 与同一 `(channel,id,direction)` 前一帧的模型观察时间差；首帧为 -1 |
-| `periodUs` | 与同一 `(channel,id,direction)` 前一帧的采集时间差；首帧为 -1 |
-| `channel,direction,id,dlc,extended` | 物理通道、方向、CAN ID、数据长度和扩展帧标志 |
-| `data` | 以空格分隔的十六进制文本 |
-| `name` | 当前 DBC 可解析时的名称，可能缺省 |
+| `timestamp` | 进程内严格递增的追踪游标。用作 `since` / `before`，不要用采集时间翻页 |
+| `captureUs` | 相对进程公共时基，TX 在成功入队前采样，RX 在驱动接收返回后采样。同批 RX 共用时间 |
+| `captureUnixUs` | 启动时 UTC 锚点加 `captureUs`，前端按 UTC+8 显示六位小数 |
+| `observedUs` | 模型线程进入追踪的时刻。减去 `captureUs` 可估算入队耗时或接收后等待模型处理的时间 |
+| `periodUs` / `observedPeriodUs` | 同通道、ID、方向相邻两条的采集间隔 / 模型记录间隔。首条为 -1，同微秒可以为 0 |
 
-不要用 `timestamp` 推算物理报文周期：它是为保证跨通道分页稳定而单调化的游标。周期应读取 `periodUs`（采集侧）或 `observedPeriodUs`（模型观察侧）。追踪保留最新 100,000 条。经典 CAN BLF 每帧至多 8 字节，长帧完整数据使用追踪 JSON 或 ASC。
+原有 DBC `lastUpdate` 和 Python `MsgGet(id, "timestamp")` 仍按模型记录时刻更新。`periodUs` 不含显示刷新等待，也不代表总线硬件时间戳。高频增量请求如超过 500 条，只返回最新 500 条，可用 `older` 回补。
+
+### 从报文追踪导出长消息
+
+从 SECC 或 EVCC 页选择 ASC 或 BLF，点击「导出」。两种格式都保留原始传输分帧，并附加匹配工程 MIX DBC 的重组记录。LM11、LM21、LM22 的重组记录取最后一个分片的采集时间。[2015 定向多包](j1939-2015.md)按匹配的 EOM_ACK 时间发布。按采集时刻稳定排序，以该通道首条记录为时间起点。实时「录制」仅记录原始总线帧。
+
+| 重组报文 | 原始有效长度 | 导出长度 | 对应工程 DBC 的处理 |
+| --- | ---: | ---: | --- |
+| LM11 / `11x` | 57 | 8 | 保留首字节 11（十六进制）。其后每组 8 个标志按非零置 1、低位在先打包，生成 7 个 MIX 字节 |
+| LM21 / `21x` | 10 | 12 | 末尾补两个 FF，保留电压、电流和重启次数等信号 |
+| LM22 / `22x` | 14 | 16 | 末尾补两个 FF，保留电池、电压、电流及其他信号 |
+
+表中 ID 的 `x` 表示扩展帧。LM11 使用经典 CAN 日志记录，LM21、LM22 使用 CAN FD 日志记录。FD 只用于在文件里承载重组数据，不会改变物理总线的分帧方式。只转换重组出的指定 PGI，真实同 ID 报文不变。超过 64 字节的载荷使用原始 JSON 导出。
+
+**在 CANoe 中查看**。使用离线模式，将 `27930_2024_MIX_update.dbc` 或 `27930_2024_MIX.dbc` 绑定到日志所在通道，SECC 对应 CAN 1，EVCC 对应 CAN 2。如果 DBC 只挂在 CAN 1，可以在离线源的通道映射中将 EVCC 文件的 CAN 2 映射到 CAN 1。按 `LM_SECC_PGI11`、`LM_SECC_PGI21`、`LM_EVCC_PGI22` 查看信号。旧版 57 字节的 LM11 记录与 8 字节 MIX 位图不兼容，需要从原始追踪重新导出。
+
+**原始数据**。默认 `/api/trace/export`、时间线和历史翻页保留 57、10、14 字节的实际内容。前端导出显式使用 `layout=mix`，响应中带 `layout` 标记。`/api/trace/export_blf?channel=0&layout=raw` 可获取原始重组长度的 BLF。Python `MsgGet`、DBC 监控和展开行的 LM11 解码一律按 8 字节 MIX 读取。
+
+**离线实测**。CANoe 13.0.117 分别使用两份工程 DBC 回放 SECC 和 EVCC 的 ASC、BLF，8 组均通过。每组比对三个重组报文的 23 个信号原始值。EVCC 文件使用 CAN 2 映射到 CAN 1。样本来自虚拟 CAN 握手，未使用实体总线。
+
+**复测**。通过虚拟 CAN 完成参数配置，断开两端并保留追踪。将同一通道分别导出为 ASC 和 BLF，按采集时间对照方向、ID 和载荷。使用上表核对 LM11、LM21 和 LM22 的重组长度。
 
 ## SSE 与脚本队列
 
@@ -102,4 +126,4 @@ curl.exe -H "Content-Type: text/plain; charset=utf-8" --data-binary "print(42)" 
 | `DBC SECC 406123606` | 单报文 JSON 或 `{}` |
 | `QUIT` | `BYE`，随后断开 |
 
-Python 模块封装及会话示例见 [自动化文档](../scripts/README.md)。
+导入自备 Python 用例时，请在运行 HIL 的环境中安装所需依赖。界面操作见[自动化测试](../README.md#automation)。

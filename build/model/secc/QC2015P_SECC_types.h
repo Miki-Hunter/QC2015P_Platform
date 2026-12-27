@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'QC2015P_SECC'.
 //
-// Model version                  : 1.694
+// Model version                  : 1.761
 // Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
-// C/C++ source code generated on : Sun Dec 20 16:08:19 2026
+// C/C++ source code generated on : Sun Dec 27 14:50:52 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Custom Processor->Custom Processor
@@ -99,17 +99,75 @@ struct UserMonitor_SECC
 
 #endif
 
-#ifndef DEFINED_TYPEDEF_FOR_struct_Xwd4F72km8HqOoHPkd9VNF_
-#define DEFINED_TYPEDEF_FOR_struct_Xwd4F72km8HqOoHPkd9VNF_
+#ifndef DEFINED_TYPEDEF_FOR_struct_xmAqOJWWFDTslVYpc91rtE_
+#define DEFINED_TYPEDEF_FOR_struct_xmAqOJWWFDTslVYpc91rtE_
 
-struct struct_Xwd4F72km8HqOoHPkd9VNF
+struct struct_xmAqOJWWFDTslVYpc91rtE
+{
+  boolean_T CCS_Enable;
+  uint8_T CCS_Data[8];
+  real_T CEM_Enable;
+  uint8_T CEM_Data[8];
+  real_T CHM_Enable;
+  uint8_T CHM_Data[8];
+  real_T CML_Enable;
+  uint8_T CML_Data[8];
+  real_T CRM_Enable;
+  uint8_T CRM_Data[8];
+  real_T CRO_Enable;
+  uint8_T CRO_Data[8];
+  real_T CSD_Enable;
+  uint8_T CSD_Data[8];
+  boolean_T CST_Enable;
+  uint8_T CST_Data[8];
+  boolean_T TP_CTS_Enable;
+  uint8_T TP_CTS_Data[8];
+};
+
+#endif
+
+#ifndef DEFINED_TYPEDEF_FOR_struct_nuACleHY9gKckUQYdhVxR_
+#define DEFINED_TYPEDEF_FOR_struct_nuACleHY9gKckUQYdhVxR_
+
+struct struct_nuACleHY9gKckUQYdhVxR
 {
   real_T SEQ;
   real_T ChargeCapacity;
-  real_T signal3;
-  real_T signal4;
-  real_T signal5;
   real_T TPCM_SEQ;
+};
+
+#endif
+
+#ifndef DEFINED_TYPEDEF_FOR_struct_G0nejx2ZTZi0tpHHNExPkF_
+#define DEFINED_TYPEDEF_FOR_struct_G0nejx2ZTZi0tpHHNExPkF_
+
+struct struct_G0nejx2ZTZi0tpHHNExPkF
+{
+  boolean_T VN_Enable;
+  uint8_T VN_Data[8];
+  boolean_T SMRM_Enable;
+  uint8_T SMRM_Data[8];
+  boolean_T LM_Enable;
+  uint8_T LM_Data[8];
+  boolean_T SMURM_Enable;
+  uint8_T SMURM_Data[8];
+  boolean_T Ctrl_Enable;
+  uint8_T Ctrl_Data[8];
+};
+
+#endif
+
+#ifndef DEFINED_TYPEDEF_FOR_struct_DqRsvT2wgAhExhkiNf4W8E_
+#define DEFINED_TYPEDEF_FOR_struct_DqRsvT2wgAhExhkiNf4W8E_
+
+struct struct_DqRsvT2wgAhExhkiNf4W8E
+{
+  real_T SEQ;
+  real_T ChargeCapacity;
+  real_T RelinkAllow;
+  real_T RebootAllow;
+  real_T DetectAllow;
+  uint16_T LM_SEQ;
 };
 
 #endif

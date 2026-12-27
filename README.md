@@ -7,12 +7,16 @@
     <img src="https://img.shields.io/badge/平台-Windows%2010%2F11-blueviolet?style=flat-square" />
     <img src="https://img.shields.io/badge/后端-C%2B%2B-00599C?style=flat-square" />
     <img src="https://img.shields.io/badge/前端-Vue.js-42b883?style=flat-square" />
-    <img src="https://img.shields.io/badge/许可证-MIT-green?style=flat-square" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-green?style=flat-square" alt="MIT 许可证" /></a>
   </p>
 </p>
 
 <p align="center">
   <b>🇨🇳 中文</b> | <a href="README_EN.md">🇬🇧 English</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Miki-Hunter/QC2015P_Platform/releases/download/v2.2.0/QC2015P_v2.2.0.zip">📥 下载 v2.2.0</a> · <a href="#quick-start">🚀 快速开始</a> · <a href="#transport">📦 传输层样例</a> · <a href="#automation">🤖 自动化测试</a> · <a href="docs/API.md">📄 API</a>
 </p>
 
 ---
@@ -24,9 +28,9 @@
 </p>
 
 <details>
-<summary>📥 原始高清视频下载（1080p MP4）</summary>
+<summary>📥 下载演示视频（MP4）</summary>
 
-从 [Releases](https://github.com/Miki-Hunter/QC2015P_Platform/releases) 页面下载原始录制文件。
+[下载早期版本的操作演示](https://github.com/Miki-Hunter/QC2015P_Platform/raw/v2.1.0/演示视频_compressed.mp4)（约 26 MB）。当前界面请参考下方截图。
 
 </details>
 
@@ -34,7 +38,7 @@
 
 ## 📖 这是什么？
 
-一句话：**一台电脑 + 一个 CAN 盒子（USB 转 CAN 的小转接器），就能在实验室里完整模拟充电桩与电动汽车的充电通信全过程。**
+**一台 Windows 电脑就能同时扮演充电桩和电动汽车，用虚拟 CAN 模拟从插枪到充电结束的通信过程。**
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -52,13 +56,13 @@
 │   └────────────────────┼────────────────────────────┘    │
 │                        │ USB                             │
 │              ┌─────────┴─────────┐                       │
-│              │   本项目支持型号在内     │                       │
+│              │   可选 USB-CAN    │                       │
 │              │   CAN 收发器       │                       │
 │              └───────────────────┘                       │
 └──────────────────────────────────────────────────────────┘
 ```
 
-> 💡 **没有 CAN 盒子也能跑**：内置「虚拟 CAN」，充电桩和车辆两路在电脑内部直连互通。
+> 💡 **没有 CAN 盒子也能跑**。虚拟 CAN 在电脑里连接车和桩。图中的 USB-CAN 适配器用于接入实体总线。第一次体验可直接跳到[快速开始](#quick-start)。
 
 **一句话价值：把充电通信测试从"必须真车真桩、靠人盯"变成"一台电脑、可反复重现、全过程留痕"。**
 
@@ -83,7 +87,7 @@
 <td width="50%" valign="top">
 
 ### 🚗🔌 充电桩和车辆，一台电脑同时扮演
-两端**同时运行**在电脑里，各自按 1 毫秒一步推进，通过 CAN 线实时对话，完整走完一次充电全过程。
+两端**同时运行**在电脑里，各自按 1 毫秒的目标步长推进，通过虚拟 CAN 或实体 CAN 交换报文。
 
 </td>
 <td width="50%" valign="top">
@@ -103,7 +107,7 @@
 <td width="50%" valign="top">
 
 ### 🤖 不会写代码也能自动化
-**拖拽积木**就能编排测试脚本，点一下自动跑完并给出 PASS/FAIL；会 Python 的同事也能导出脚本离线运行。
+**拖拽积木**就能编排测试脚本，查看每一步的执行结果。也能导出 Python 脚本，连接本机 HIL 服务重复运行。
 
 </td>
 </tr>
@@ -165,7 +169,7 @@
 |:-----|:------:|:----:|
 | 初始值 | 0 | 🩶 灰色 |
 | 版本协商 | 1 | 🩵 青色 |
-| 功能协商 | 2~200 | 💙 蓝色 |
+| 功能协商 | 2–9 / 100–200 | 💙 蓝色 |
 | 参数配置 | 201~300 | 💜 紫色 |
 | **鉴权** | **301~400** | **💗 粉色** |
 | 预约充电 | 401~500 | ❤️ 玫红 |
@@ -177,6 +181,8 @@
 | 充电结束 | 801~900 | 🩵 青绿 |
 
 > 2015 旧协议的阶段（SEQ 10~99，标签带「(旧)」后缀）与等待重连/重启（SEQ 1000~1020）同样会显示；不在范围内的值显示为「未知」。
+
+> 💡 桩端 `SEQ=775` 和车端 `SEQ=773` 都表示「能量传输」。两端各自推进，先看阶段名称，再结合报文判断双方在等什么。
 
 ### 2️⃣ 参数画布 — 拖拽编辑
 
@@ -201,18 +207,18 @@
 
 ### 3️⃣ 报文追踪 — 15 色标识
 
-充电桩和车辆每秒要来回几百条消息（行话叫「报文」），这里把它们实时列出来，**每条消息自动分配一种颜色**，一眼就能看出谁在说话：
+车和桩通过 CAN 交换报文。追踪面板按 ID 着色，**TX 表示当前通道发送，RX 表示当前通道接收**。
 
 <p align="center">
   <img src="docs/screenshots/05-trace-detail.png" width="90%" alt="报文追踪" />
   <br/><em>▲ 报文追踪 — 按 ID 着色；筛选并展开 0x1836F456 后，可同时查看原始字节、采集与观察时序以及 DBC 解码信号</em>
 </p>
 
-- 📦 **10 万条留存** — 前后端各留 10 万条，虚拟滚动不卡顿
+- 📦 **10 万条留存** — 后端滚动保留最近 10 万条记录，重要过程请及时导出或提前录制
 - 🔍 **实时过滤** — 按 ID 或名称筛选
 - ⬆️ **上划回看** — 滚到顶部自动加载更早历史
-- 🖱️ **点击解码** — 点击报文行查看 DBC 信号明细
-- ⏱️ **报文周期** — 自动计算每条报文的发送周期
+- 🖱️ **点击解码** — 点击行首箭头展开原始字节与该帧的 DBC 信号，点「最新」恢复实时跟随
+- ⏱️ **报文周期** — 比较同一通道、同一 ID 和方向的采集间隔与模型记录间隔
 
 ### 4️⃣ 录制与导出
 
@@ -226,7 +232,8 @@
 | **ASC** | 文本格式，人类可读 | CANoe / CANalyzer 直接打开 |
 | **BLF** | Vector 二进制格式，文件更小 | CANoe / CANalyzer / Python |
 
-- SECC 和 EVCC **独立录制**，互不干扰；文件自动命名（如 `SECC_20260830_143022.asc`）
+- **录制** — 桩端和车端可分别录制。插枪前开始录制，停止后可在 `build/Logger/` 找到原始总线帧。
+- **导出** — 从报文追踪导出当前通道的历史，保留原始分帧，并附加可重组的报文。用[工程 DBC](build/27930_2024_MIX_update.dbc) 解码，详见[长消息导出说明](docs/API.md#从报文追踪导出长消息)。
 
 ### 5️⃣ 参数列表 — 三合一
 
@@ -250,6 +257,7 @@
 
 ---
 
+<a id="protocol"></a>
 ## 🔌 双协议：2024 新国标 + 2015 旧快充
 
 同一套模型内置两套协议栈，**实际走哪套由两端协商**——「新桩配老车」「老桩配新车」不用换设备、不用换程序。
@@ -260,7 +268,7 @@
 | 车辆端 EVCC | `EVCC_2015P_Enable` | `true` | 同上 |
 
 - **`true`（默认）**：支持 2024，同时兼容 2015。实际由协商决定——即使两端都勾选，也可能因**版本号低于 2.0.0** 回退到 2015 流程；只要有一方置 `false`，要么整体走 2015，要么充电失败。
-- **`false`**：本端只跑 2015（2015P 向下兼容 2015，照常能充电）。
+- **`false`** 表示本端只使用 2015。要直接体验旧协议，连接后、插枪前取消勾选两端的开关，再插枪、刷卡。
 
 **支持的 2015 报文**
 
@@ -269,14 +277,14 @@
 | 🔌 SECC | `CHM` 握手 · `CRM` 辨识 · `CRO` 就绪 · `CML` 参数 · `CCS` 充电中 · `CST` 中止 · `CSD` 结束 · `CEM` 错误 |
 | 🚗 EVCC | `BHM` 握手 · `BRM` 辨识 · `BCP` 参数 · `BRO` 就绪 · `BCL` 需求 · `BCS` 状态 · `BSM` 监控 · `BST` 中止 · `BSD` 结束 · `BEM` 错误 |
 
-> 传输层报文以 `TP_*` 前缀管理。
+> 在追踪中搜索 `TPCM`，可找到 2015 多包传输的控制帧和数据帧。
 
-**能控制到什么程度**（完整参数说明见 [docs/API.md](docs/API.md)）：
+**能控制到什么程度？** 参数名以两端页面的参数列表为准。
 
 - **报文级**：单独决定每条报文发不发、多久发一次、内容用不用自定义值
 - **信号级**：精确到报文里的某一个字段（比如电池类型、SOC）单独改写
 - **自定义注入**：还能凭空注入一条报文，模拟异常设备
-- **参数怎么命名**：都以 `_SW`（开关，默认关）+ `_Va`（开关打开后才生效的值）成对出现——不动任何参数时，全部由模型自动控制；具体参数名见 [docs/API.md](docs/API.md)
+- **参数命名** — 成对出现的 `_SW` 和 `_Va` 分别表示开关和指定值。打开开关后，指定值才接管对应功能。
 
 ### 报文发送的"开关"：Va & SW 结构
 
@@ -287,28 +295,44 @@
   <br/><em>▲ 模型内部（Simulink · MsgSend 模块）— 每条报文的发送逻辑被拆成一排可操作的开关：周期 Cycle_Va、启用 Enable_SW/Enable_Va、单帧发送 SendOnce（上升沿触发）、内容覆盖 Data_SW/Data_Va</em>
 </p>
 
-**2024 和 2015 的每条报文都带这几个开关**（以图中的 `SM_RM_SECC` 为例）：
+**以图中的 `SM_RM_SECC` 为例**，可以分别控制以下几项。
 
 | 开关参数 | 管什么 | 图中示例 |
 |:---------|:-------|:---------|
 | `<MSG>_Cycle_Va` | **报文周期**：多久发一帧 | `SM_RM_SECC_Cycle_Va` = 50（每 50ms 一帧） |
 | `<MSG>_Enable_SW` + `<MSG>_Enable_Va` | **启用标志**：开关打开后发不发由 `_Va` 说了算；关着（默认）由模型状态机自动控制 | `SM_RM_SECC_Enable_SW` |
-| `<MSG>_SendOnce` | **单帧调试发送**：**0 → 1 上升沿**发送一帧——点一下发一帧，用于调试和构造测试时序 | 每条报文都有（如 `CHM_SendOnce`） |
+| `<MSG>_SendOnce` | **单帧调试发送**：**0 → 1 上升沿**发送一帧——点一下发一帧，用于调试和构造测试时序 | 例如 `SM_RM_SECC_SendOnce` |
 | `<MSG>_Data_SW` + `<MSG>_Data_Va[8]` | **内容覆盖**：打开后报文按自定义的 8 个字节发；关着（默认）用状态机算出的内容 | 图中绿条 `[0,0,0,0,0,0,0,0]` |
 
-> 这些开关和上面 `_SW` / `_Va` 的命名规则完全一致：**全部不动 = 全自动**；哪一个要接管，就打开哪一个的 `_SW`。
+> 💡 试一试，在虚拟 CAN 上将 `SM_RM_SECC_Enable_Va` 设为 `false`，再打开 `SM_RM_SECC_Enable_SW`，观察停发后的车端反应。关闭该开关即可交回模型控制。
 
 **自定义注入的报文**命名是 **`DefineMsg`**：`SECC_DefineMsg_ID / Length / Enable / Extended / Cycle`（EVCC 侧同名），可以凭空注入一条报文，用来模拟异常设备或构造特殊场景。
 
-**界面里也能直接看懂 2015 报文**：内置 25 条报文词典（2024 的 10 条 + 2015 的 25 条），`BRM`/`BCP`/`BCS` 多包长报文经 J1939 传输协议自动重组后解码，追踪面板直接显示报文名和信号值。
+**2015 报文也能直接解码。** 当前 MIX DBC 定义了 38 条报文。追踪面板会重组 `BRM`、`BCP`、`BCS`，方便对照原始分包和解码结果。
 
-📊 仓库根目录附带真实样本 [`向下兼容2015协议_V1.0.blf`](向下兼容2015协议_V1.0.blf)，用 CANoe / CANalyzer 直接打开即可复盘。
+📊 旧版[2015 兼容流程样本](https://github.com/Miki-Hunter/QC2015P_Platform/blob/v2.1.0/向下兼容2015协议_V1.0.blf)可在 CANoe / CANalyzer 中逐帧查看。
+
+<a id="transport"></a>
+### 📦 传输层样例 — 一条消息，为什么要分好几帧发？
+
+经典 CAN 一帧最多装 8 字节。消息太长时，发送方要拆包，接收方要告诉它「从第几包开始，这次能发几包」。这次允许连续发送的包数，就是**窗口大小**。
+
+| 看什么 | 2024 长消息 · LM11 | 2015 J1939 多包 · BRM |
+|:---|:---|:---|
+| 谁发给谁 | 桩 → 车，57 字节，9 个信息帧 | 车 → 桩，本模型发送 49 字节，7 个数据包 |
+| 怎么看开始和结束 | 首帧 → 开始确认 → 信息帧 01～09 → 结束确认 | 请求 RTS → 授权 CTS → 数据 TP.DT → 结束确认 EOM_ACK |
+| 抓包筛选 ID（十六进制） | `1834F456`、`0C3756F4` | `1CEC56F4`、`1CECF456`、`1CEB56F4` |
+| 对照查看 | [LM11 分窗回放](docs/lm11-replay.html) · [收发时序](docs/long-message.md) | [J1939 多包回放](docs/j1939-replay.html) · [BRM、BCP、BCS 详解](docs/j1939-2015.md) |
+
+把 HTML 和配套 PNG 保存在同一目录，用本地浏览器打开，按 ← / → 逐步查看。先在 LM11 中切换到「4 + 4 + 1」，看第 4 帧后桩在等什么。再看 J1939 的「BRM · 暂停与分窗」，观察授权包数为 0 时车辆如何暂停和恢复。
+
+> 🔎 在同一通道核对原始帧。`0x11` 和 `0x1C0256F4` 是软件重组记录，统计总线帧时别重复计入。
 
 ---
 
 ## 🧪 通信协议一致性测试（GB/T 34658-2025）
 
-**对你的价值**：新国标落地后，"能充上电"已经不够——认证机构、主机厂验收看的是"**标准里要求的每一项，你是不是都符合**"。本目录收录用本平台跑一致性测试得到的**实测报文**，可直接作为测试证据留存、交付与复盘。
+**对你的价值** — 充电流程走通后，还可以逐项检查异常情况。例如，接收方没有回复确认，发送方会重发还是退出？可用历史抓包对照用例复盘。具体设备是否符合标准，还要结合测试条件和逐项判据。
 
 **GB/T 34658-2025《电动汽车非车载传导式充电机与电池管理系统之间的通信协议一致性测试》** 是 GB/T 27930 系列的**配套测试标准**，规定了"怎么一项一项地验"。
 
@@ -319,12 +343,11 @@
 | **传输层 TL** | 多帧长消息传得对不对 | 长消息发送 / 接收（LM / RM / URM） |
 | **应用层 AL** | 充电全流程业务逻辑 | 唤醒、功能协商、参数配置、鉴权、充电计划、供电模式、预充及能量传输、阶段确认、暂停、结束充电、向后兼容… |
 
-充电桩端与车辆端各占一半，每项又分**正向**（正常流程）与**反向**（注入异常）：
+用例按被测端分为车端和桩端。**正向**检查正常流程，**反向**检查异常处理。比如故意让桩不发确认，车辆按预期重发，反向用例也能通过。
 
+### 历史实测报文（v2.1.0）
 
-### 仓库里已收录的实测报文
-
-📂 [`通信协议一致性_GBT34658-2025/`](通信协议一致性_GBT34658-2025/) — 已收录 **130 个 BLF**，按标准章节分子目录：
+📂 [`通信协议一致性_GBT34658-2025/`](https://github.com/Miki-Hunter/QC2015P_Platform/tree/v2.1.0/通信协议一致性_GBT34658-2025/) — 下表统计按标准章节归档的 **130 个 BLF**，不含另存的复测记录。
 
 | 目录（标准章节） | 内容 | 文件数 |
 |:-----------------|:-----|:------:|
@@ -340,7 +363,7 @@
 | `8.4.13 结束FDC=1` | 结束充电（AL，双端） | 22 |
 | `EVCC/` 根目录 | 阶段确认 PhaseAck（AL） | 1 |
 
-> 按被测端分：**EVCC 85 个、SECC 45 个**，全部由本平台自动跑出并录制，CANoe / CANalyzer 可逐帧查看。
+> 按被测端分，**EVCC 85 个、SECC 45 个**。打开[长消息 001～002 抓包](https://github.com/Miki-Hunter/QC2015P_Platform/blob/v2.1.0/通信协议一致性_GBT34658-2025/EVCC/8.3.3%20长消息/TC_C.EVCC_N_TL_LM.X_001~002.blf)，可以查看车辆在未收到确认时如何重发首帧。
 
 用例编号规则：
 
@@ -358,17 +381,18 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
 
 ---
 
+<a id="automation"></a>
 ## 🤖 自动化测试
 
 ### 拖拽式测试面板（不用写代码）
 
 **对你的价值**：回归测试不用再让工程师一条条点界面，也不用每个人都去学 Python——把"连接 CAN → 等模型 → 设参数 → 读信号 → 判断 → 记录结论"像搭积木一样拖出来，点一下运行，平台自动跑完并给出 **PASS / FAIL** 结论。
 
-**入口**：主页「自动化测试」卡片，或直接访问 http://localhost:9527/testpanel.html
+**入口**：主页「自动化测试」卡片，或直接访问 http://127.0.0.1:9527/testpanel.html
 
 <p align="center">
   <img src="docs/screenshots/11-testpanel.png" width="95%" alt="自动化测试面板" />
-  <br/><em>▲ 自动化测试面板 — 左侧积木库、中间 Blockly 工作区、右侧运行输出与 Python 实时预览；图中已还原随包研发用例，预览检查通过</em>
+  <br/><em>▲ 自动化测试面板 — 左侧积木库、中间 Blockly 工作区、右侧运行输出与 Python 实时预览；图中展示了用例的积木布局和预览结果</em>
 </p>
 
 | 区域 | 在这里做什么 |
@@ -378,21 +402,21 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
 | 📋 **右侧运行步骤** | 运行时逐步滚动：每步 PASS/FAIL 徽章、时间戳、耗时；下方同步生成 **Python 预览** |
 | 🟢 **顶部结论条** | 通过 / 失败计数 + 总耗时；哪一步没过，一眼就能看到 |
 
-**截图里的示例**是一条真实一致性用例 `TC_C.SECC_N_AL_FunctionNegotiation.FDC1_001`，从上往下读就是测试步骤：
+以桩端功能协商反向测试为例，按顺序读一遍测试步骤。
 
-1. **准备**：连接两路 CAN（0=充电桩，1=车辆）→ 等 500ms → 开始 BLF 录制
+1. **准备** — 连接两路 CAN（0=桩，1=车），等待 500 ms，开始录制。
 2. **构造条件**：设置充电桩与车辆参数（便签写着"关闭本端的诊断（观测被测设备的反应）"这类说明）
 3. **等结果**：5500ms 超时循环里反复读 `S_SECC_PGI`，命中目标值就 `result + 1` 并跳出
 4. **收尾**：停止录制并命名 → 断开两路 CAN → 给出结论「`result = 1`，原因：完成」
 5. **可选**：脚本末尾「重启 HIL 应用」，正常收尾后重启，释放 ZLG 通道状态
 
-跑完后右侧会列出这 30 步每一步的 PASS/FAIL 与耗时，顶部给出 **PASS** 结论。该脚本未使用 assert，所以"通过 / 失败"计数为 0；加了 assert 就会按检查项累计。
+> 💡 导入带积木数据的脚本可选「还原积木工作区」。普通 Python 脚本可选「按源码生成积木」或「原样执行 Python」。运行前请检查设备和收尾动作，部分用例会连接实体设备或重启 HIL。
 
 **能拖什么积木**
 
 | 类别 | 积木 |
 |:-----|:-----|
-| 🔌 连接 | 连接（可选 17 款设备、设备号、通道、终端电阻）/ 断开 CAN、等待模型启动、全量复位、重启 HIL 应用 |
+| 🔌 连接 | 连接（可选驱动、设备号、通道、终端电阻）/ 断开 CAN、等待模型启动、全量复位、重启 HIL 应用 |
 | ⚙️ 参数·信号 | 设置参数、读取参数、读 DBC 信号、读 Monitor 变量、当前时间戳 |
 | 🔁 控制 | 等待 N 毫秒、wait_until、if / elseif / else、for / while、break / continue |
 | ✅ 判断·结论 | assert 检查、记录日志、录制控制、PASS / FAIL 结论 |
@@ -402,63 +426,32 @@ TC_C . EVCC _ P _ DL _ VersionNegotiation _ 001
 **核心能力**
 
 - **单步可视化**：步骤面板实时滚动，画板上正在执行的积木同步高亮，跑飞了也能马上定位
-- **可保存、可分发**：工作区存 JSON 当模板；一键导出 **Python 脚本**，配合 `qc2015p_client.py` 离线跑（右下角即实时生成的代码，带语法检查）
-- **跑得快**：轻量单点接口 + 连接复用 + 服务端实时推送（SSE），单次交互约 1 毫秒，循环采样可稳定小于 10 毫秒
+- **保存与导出** — 工作区可存为 JSON 模板，也可导出 Python。运行导出的代码前，请自行配置所需模块。
+- **运行结果** — 查看步骤、耗时与输出。选择「Python 整体运行」时，面板一次提交整份脚本，按进程退出结果判定。
 - **纯本机**：Python 代码段与重启接口仅限 `127.0.0.1` 调用
 
-### Python 脚本（可选）
+### 外部接口（可选）
 
-需要成百上千次重复测试（跑一致性用例、做回归）时，也可以直接写 Python——客户端库仅依赖标准库，开箱即用。
-
-```python
-import sys
-sys.path.insert(0, "docs")
-from qc2015p_client import *
-
-connect(baud=250000)            # 连接 CAN（双通道）
-SECC_ValueSet("ChargeSta", 1)   # 设置充电桩参数
-print(EVCC_ValueGet("ChargeSta"))
-print(MsgGet(0x1836F456, "PGI05_K1"))
-```
-
-| 函数 | 说明 | 示例 |
-|:-----|:-----|:-----|
-| `connect(baud, device)` | 连接 CAN 双通道（`device` 可选 `virtual` / `zlg` / `zlgcanfd`） | `connect(device="virtual")` |
-| `disconnect()` | 断开 CAN 双通道 | `disconnect()` |
-| `SECC_ValueSet / Get` | 读写 SECC 参数 | `SECC_ValueSet("ChargeSta", 1)` |
-| `EVCC_ValueSet / Get` | 读写 EVCC 参数 | `EVCC_ValueGet("ChargeSta")` |
-| `MsgGet(id[, what])` | 读报文 / 原始字节 / 单个信号 | `MsgGet(0x1836F456, "PGI05_K1")` |
-| `wait_params / poll_params` | 等参数到期望值 / 轮询采样 | `wait_params("SECC_ChargeSta", 1)` |
-| `logging / rename_log` | 录制控制 / 重命名录制文件 | `logging(1, ch=0, fmt=1)` |
-| `get_trace / get_status` | 报文追踪 / 系统状态 | `get_trace("SECC")` |
-| `restart_hil(timeout)` | 正常收尾后重启程序 | `restart_hil()` |
-
-> ⚡ `*_ValueSet` / `*_ValueGet` / `MsgGet` 走程序内部的**高速通道（TCP 长连接，端口 9528）**，单次约 0.3ms；不可用时自动回退普通 HTTP，脚本无需改动。
-> 📌 参数名按 **Web 参数列表里的字段名原样传入**：`ChargeSta` 就传 `"ChargeSta"`，`SECC_2015P_Enable` 就传全名。
-> 📄 完整说明见 [docs/API.md](docs/API.md) | 客户端源码 [docs/qc2015p_client.py](docs/qc2015p_client.py)
+启动 HIL 后，可在浏览器打开[服务状态](http://127.0.0.1:9527/api/status)，查看两端的运行状态和步数。需要接入自己的测试工具时，参见 [HTTP、SSE 与 TCP 接口](docs/API.md)。
 
 ---
 
-## 🔌 支持的 CAN 硬件（17 款）
+## 🔌 支持的 CAN 硬件与虚拟 CAN（17 个驱动选项）
 
-**对你的价值**：不用为了这个平台换盒子——手上有哪种 CAN 设备就用哪种；一台都没有，直接用内置的「虚拟 CAN」。
+工作台提供 8 个原生硬件驱动、8 个适配层驱动和 1 个虚拟 CAN 选项。一个驱动可支持多个型号，具体验证状态见[硬件矩阵](docs/can-hardware.md)。
 
 | 类别 | 品牌 / 型号 | 驱动 DLL |
 |:-----|:-----------|:---------|
-| **原生驱动（9 款）** | ZLG USBCAN2 / USBCANFD-200U、PEAK PCAN 全系、Vector VN 系列、Kvaser 全系、TOSUN 同星 TCANFD、TOOMOSS USB2CAN、SLCAN 串口 | `USBCAN.dll` / `zlgcan.dll` / `vxlapi64.dll` / `libTSCAN.dll` 等 |
-| **经适配层接入（8 款）** | 创芯 USBCAN-2A/2C · CANalyst-II、ESD NTCAN、NI-XNET、ETAS BOA、Intrepid neoVI、EbEl FlexCard（仅经典 CAN）、**广成 GCAN**（USBCAN-Ⅰ/Ⅱ 全系、mini/OBD/Me、modul 8/16、USBCAN Ⅱ FD） | `ControlCAN.dll` / `ntcan64.dll` / `nixnet.dll` / BOA / `icsneo40.dll` / `fcbase.dll` / `ECanVci64.dll` + `ECANFDVCI64.dll` |
+| **原生硬件驱动（8 个）** | ZLG USBCAN2 / USBCANFD-200U、400U、PEAK PCAN 系列、Vector VN 系列、Kvaser 系列、TOSUN 同星 TCANFD、TOOMOSS USB2CAN、SLCAN 串口 | `USBCAN.dll` / `zlgcan.dll` / `vxlapi64.dll` / `libTSCAN.dll` 等 |
+| **经适配层接入（8 个）** | 创芯 USBCAN-2A/2C · CANalyst-II、ESD NTCAN、NI-XNET、ETAS BOA、Intrepid neoVI、EbEl FlexCard（仅经典 CAN）、**广成 GCAN**（USBCAN-Ⅰ/Ⅱ 全系、mini/OBD/Me、modul 8/16、USBCAN Ⅱ FD） | `ControlCAN.dll` / `ntcan64.dll` / `nixnet.dll` / BOA / `icsneo40.dll` / `fcbase.dll` / `ECanVci64.dll` + `ECANFDVCI64.dll` |
 | **虚拟** | 虚拟双通道（无硬件，内部桥接） | 无 |
 
 > 驱动来源：ZLG 两代、Vector、TOSUN、创芯、**广成**的 DLL **随包分发**；PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl 需安装各自**官方驱动**。
 
-### 硬件调用方式（本次更新）
+### 硬件调用方式
 
-- **统一入口，换硬件不影响 1ms 定步长**：所有设备走同一个设备接口和同一条异步 I/O 通道——模型线程只管每 1 毫秒入队/出队，USB 与驱动调用在专用 I/O 线程完成。
-- **新厂商经适配层接入**：创芯 / ESD / NI-XNET / ETAS / Intrepid / EbEl / 广成（经典 + FD，共 8 个驱动键）统一由硬件抽象层（`vendor/canhw` + `src/can_canhw.cpp`）适配，不再为每家各写一套收发逻辑；**原有 9 款驱动的代码与行为完全不变**。
-- **脚本跨台架复用**：同一份测试脚本不用改，用环境变量切换硬件即可：
-  ```bash
-  QC2015P_DEVICE=chuangxin QC2015P_DEVTYPE=4 python TC_xxx.py
-  ```
+- **统一入口** — 模型线程按目标步长运行，USB 和厂商驱动调用由专用 I/O 线程处理。
+- **硬件适配层** — 创芯、ESD、NI-XNET、ETAS、Intrepid、EbEl 和广成（经典与 FD）共用 8 个驱动键。
 
 > 📄 完整支持矩阵、各厂商寻址方式与验证状态见 [docs/can-hardware.md](docs/can-hardware.md)。
 
@@ -490,7 +483,7 @@ print(MsgGet(0x1836F456, "PGI05_K1"))
 │          │              │              │                             │
 │   ┌──────┴──────┐ ┌─────┴──────┐ ┌────┴──────┐                     │
 │   │  SECC 模型   │ │  EVCC 模型  │ │ CAN 驱动层 │                    │
-│   │  CPU2 绑定   │ │  CPU4 绑定  │ │如ZLG 双通道  │                    │
+│   │  桩端线程    │ │  车端线程   │ │如ZLG 双通道  │                    │
 │   │  1ms 定步长  │ │  1ms 定步长  │ │ USBCAN2/FD │                    │
 │   └──────┬──────┘ └─────┬──────┘ └────┬──────┘                     │
 │          │              │              │                             │
@@ -499,40 +492,43 @@ print(MsgGet(0x1836F456, "PGI05_K1"))
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-一句话数据流：**硬件收上来的报文一路存下来显示、一路解码成参数值；你在界面上改的参数，下一毫秒就写进模型。**
+**程序记录 CAN 收到的帧，用 DBC 解码信号，并将网页修改的参数写入模型。** 两端目标步长为 1 ms，实际周期受 Windows 调度、设备驱动和负载影响。
 
 ---
 
+<a id="quick-start"></a>
 ## 🚀 快速开始
 
 ### 📋 前置条件
 
 | 依赖 | 说明 | 是否必需 |
 |:-----|:-----|:--------:|
-| **任意支持的 CAN 盒子（17 款）** | ZLG / PEAK PCAN / Vector / Kvaser / TOSUN 同星 / TOOMOSS / SLCAN / 创芯 / ESD / NI-XNET / ETAS / Intrepid / EbEl / 广成 GCAN——用**虚拟 CAN** 模式时不需要硬件 | ⭕ 可选 |
-| **Windows 10/11** | 操作系统 | ✅ |
+| **适配的 CAN 盒子** | ZLG / PEAK PCAN / Vector / Kvaser / TOSUN 同星 / TOOMOSS / SLCAN / 创芯 / ESD / NI-XNET / ETAS / Intrepid / EbEl / 广成 GCAN——用**虚拟 CAN** 模式时不需要硬件 | ⭕ 可选 |
+| **Windows 10/11 x64** | 操作系统 | ✅ |
 | **Chrome / Edge** | 浏览器 | ✅ |
 
 ### ▶️ 使用步骤
 
 本仓库提供的是**编译好的可执行程序**，无需编译环境，直接运行即可。
 
-**第 1 步：下载** — 下载本仓库的 `build` 文件夹，或从 [Releases](https://github.com/Miki-Hunter/QC2015P_Platform/releases) 下载压缩包。
+**第 1 步 · 下载并解压** — 下载 [QC2015P v2.2.0 Windows 运行包](https://github.com/Miki-Hunter/QC2015P_Platform/releases/download/v2.2.0/QC2015P_v2.2.0.zip)，完整解压并保留 [build](build/) 目录结构。
 
-**第 2 步：连接 CAN（或直接用虚拟的）** — 网页 CAN 面板默认就是「**虚拟CAN（无硬件）**」，直接点连接即可开始测试。接真实设备时按**品牌 → 型号**两级选择（17 款品牌见[硬件支持](#🔌-支持的-can-硬件17-款)），面板还能选终端电阻、单一通道独立工作。注意：ZLG / Vector / TOSUN / 创芯 / 广成的 DLL 随包；PEAK / Kvaser / TOOMOSS / ESD / NI / ETAS / Intrepid / EbEl 需安装各自官方驱动。
+**第 2 步 · 启动程序** — 双击 `build\QC2015P_HIL.exe`，保持程序运行。打开[本地工作台](http://127.0.0.1:9527/)，看到「HIL 服务在线」后进入 SECC。
 
-**第 3 步：启动程序** — 进入 `build` 文件夹，双击 `QC2015P_HIL.exe`。
+**第 3 步 · 连接 CAN** — 右侧「CAN连接」选 **虚拟CAN（无硬件） → 两通道（默认） → 250 kbps**，点一次「连接」即可启动两端。接实体设备时按品牌、型号和实际通道配置。
 
-> ⚠️ 请保持 `build` 目录完整（DLL、`web`、`model`、DBC 文件），程序运行时需要读取这些资源。
+**第 4 步 · 插枪、刷卡** — 保持两端「新快充-启用」勾选。在桩端画布勾选 `SECC_ChargeSta`（插枪），车端 `EVCC_ChargeSta` 会同步更新。到「鉴权」时勾选桩端 `Card`，观察预充和能量传输。
 
-**第 4 步：浏览器访问**
+> 💡 想再试一次？先从「报文追踪」导出记录，再点「全量复位」。复位会停止录制、断开 CAN、恢复参数并清空追踪，从第 3 步重新连接即可。
+
+**浏览器页面**
 
 | 页面 | 地址 | 说明 |
 |:-----|:-----|:-----|
-| 🏠 主页 | http://localhost:9527 | 导航入口 |
-| 🔌 SECC | http://localhost:9527/secc.html | 充电桩端测试 |
-| 🚗 EVCC | http://localhost:9527/evcc.html | 车辆端测试 |
-| 🤖 自动化测试 | http://localhost:9527/testpanel.html | 拖拽编排测试脚本，自动给出 PASS/FAIL |
+| 🏠 主页 | http://127.0.0.1:9527 | 导航入口 |
+| 🔌 SECC | http://127.0.0.1:9527/secc.html | 充电桩端测试 |
+| 🚗 EVCC | http://127.0.0.1:9527/evcc.html | 车辆端测试 |
+| 🤖 自动化测试 | http://127.0.0.1:9527/testpanel.html | 拖拽编排测试脚本，自动给出 PASS/FAIL |
 
 ---
 
@@ -553,15 +549,13 @@ QC2015P_Platform/
 │
 ├── 📂 docs/
 │   ├── API.md                       ← HTTP API 参考
-│   ├── qc2015p_client.py            ← Python 客户端库（零依赖）
-│   ├── demo.py                      ← 演示脚本
-│   └── screenshots/                 ← 界面截图（12 张）
+│   ├── j1939-2015.md / long-message.md ← 两套传输层样例
+│   ├── j1939-replay.html / lm11-replay.html ← 分步回放
+│   └── screenshots/                 ← 界面截图
 │
-├── 📂 通信协议一致性_GBT34658-2025/   ← 一致性测试实测报文（130 个，按标准章节分目录）
-│
-├── 📄 README.md                     ← 本文件
-├── 🎬 演示视频_compressed.mp4        ← 操作演示（1080p，26MB）
-└── 📊 向下兼容2015协议_V1.0.blf       ← 2015 充电流程真实报文样本（CANoe 可直接打开）
+├── 📄 README.md / README_EN.md       ← 中英文说明
+├── 🎬 演示视频.gif                   ← 操作演示
+└── 📄 LICENSE                       ← MIT 许可
 ```
 
 ---
@@ -572,7 +566,7 @@ QC2015P_Platform/
 |:-----|:-----|:---------------------|
 | **前端** | Vue.js 3 + Vite 5 | 浏览器里的界面，**不用装客户端** |
 | **后端** | C++ 17 + MinGW-w64 | 真正跑仿真、收发报文的程序，**1 毫秒走一步** |
-| **CAN** | 17 款设备：ZLG / PEAK PCAN / Vector / Kvaser / 同星 / TOOMOSS / SLCAN / 创芯 / ESD / NI / ETAS / Intrepid / EbEl / 广成 + 虚拟 | 和真实充电桩 / 车辆通信的硬件盒子，主流厂商全覆盖 |
+| **CAN** | 虚拟 CAN / ZLG / PEAK PCAN / Vector / Kvaser / 同星 / TOOMOSS / SLCAN / 创芯 / ESD / NI / ETAS / Intrepid / EbEl / 广成 | 接入实体总线或进行虚拟联调 |
 | **模型** | Simulink Coder | 充电逻辑图形化搭建，**自动生成代码** |
 | **协议** | GB/T 27930.2-2024 + GB/T 27930-2015 | 新旧两版国标都支持 |
 | **DBC** | CANdb++ 格式 | 报文说明书：**哪几位是电压、哪几位是电流** |
@@ -604,7 +598,7 @@ QC2015P_Platform/
 
 用命令行运行查看错误信息。常见原因：缺少 DLL（确保 `build` 目录完整）、9527 端口被占用。
 
-> 9528（高速命令端口）被占用不影响启动，程序会打印 `[WARN] Fast port 9528 bind failed` 后继续运行，Python 客户端自动回退 HTTP。
+> 9528（高速命令端口）被占用时，仍可通过 9527 访问网页和 HTTP 接口。
 </details>
 
 <details>
@@ -618,15 +612,15 @@ QC2015P_Platform/
 <details>
 <summary><b>Q: 参数修改不生效？</b></summary>
 
-1. 确保点击了「**应用**」按钮
-2. 确保对应的 **Enable** 参数已设为 `true`
-3. 确保模型正在运行（CAN 已连接）
+1. 确认 CAN 已连接、模型正在运行，修改的是可写模型参数。
+2. 画布勾选框点击即发送，数字或数组按回车或移开焦点后发送，无需点「应用」。
+3. 若要覆盖报文内容，核对发送端的 `_Data_SW` 和 `_Data_Va`。DBC 信号和 Monitor 变量只读。
 </details>
 
 <details>
 <summary><b>Q: <code>2015P_Enable</code> 开关是什么意思？</b></summary>
 
-表示**本端是否支持 2015P（2024 新协议）**：`true`（默认）支持 2024 且兼容 2015，实际走哪套由协商决定；`false` 则本端只跑 2015。只要有一方为 `false`，要么整体走 2015，要么充电失败。详见[双协议章节](#🔌-双协议2024-新国标--2015-旧快充)。
+表示**本端是否支持 2015P（2024 新协议）**：`true`（默认）支持 2024 且兼容 2015，实际走哪套由协商决定；`false` 则本端只跑 2015。只要有一方为 `false`，要么整体走 2015，要么充电失败。详见[双协议章节](#protocol)。
 </details>
 
 <details>
@@ -642,14 +636,21 @@ QC2015P_Platform/
 ## 📄 相关文档
 
 - [HTTP API 参考文档](docs/API.md) — 完整接口说明（含高速 TCP、SSE、自动化面板接口）
-- [Python 客户端库](docs/qc2015p_client.py) — 零依赖，直接 import
-- [Python 演示脚本](docs/demo.py) — `python demo.py` 即可运行
+- [2015 J1939 多包传输](docs/j1939-2015.md) · [LM11 长消息收发](docs/long-message.md)
+- [运行、部署与排障](docs/DEPLOY.md) · [CAN 硬件](docs/can-hardware.md) · [厂商 SDK](docs/vendor-sdk.md)
+
+---
+
+## 📜 许可证
+
+本项目自主开发部分采用 [MIT License](LICENSE)。第三方库、SDK 及驱动文件的版权归各自权利人所有，使用及分发遵循其原有许可协议。
 
 ---
 
 <details>
 <summary><b>📝 更新记录</b>（点开查看）</summary>
 
+- **v2.2.0** — 更新工作台与报文追踪界面，新增单帧展开、采集与模型时序对照。双模型共用 1 ms 时基，CAN 发送改为事件唤醒。附 J1939 与 LM11 分步回放。
 - **2026-12-02** — 新增**广成 GCAN** 设备支持（`gcan` 经典 + `gcanfd` FD 两个驱动键，覆盖 USBCAN-Ⅰ/Ⅱ 全系、mini/OBD/Me、modul 8/16、USBCAN Ⅱ FD），驱动 DLL 随包，设备总数 **15 → 17 款**；**参数画布改为实时生效**——勾选即发、数字/数组失焦或回车即发、非法输入自动还原，单卡新增「复位」，导入/导出改为 `.canvas` 文本格式；一致性测试报文扩至 **130 个**（新增 8.3.1/8.3.2 短消息、8.4.11 充电模式预充及能量传输、8.4.13 结束）
 - **2026-11-19** — TOSUN 驱动升级加固（DLL 升至 v1.0.0.46，默认不再调用已知会崩溃的通道探测 API）；SECC/EVCC 页面新增「全量复位」按钮；修复 DBC 中文编码导致的报文列表为空
 - **2026-11-14** — 支持设备扩至 **15 款**：新增创芯（USBCAN/CANalyst-II）、ESD NTCAN、NI-XNET、ETAS BOA、Intrepid neoVI、EbEl FlexCard 六家，统一经硬件适配层（`vendor/canhw`）接入，**原有 9 款驱动行为不变**；硬件调用统一走异步 I/O 通道，换任何设备都不影响 1ms 定步长；Python 脚本支持 `QC2015P_*` 环境变量，同一脚本跨台架直接切换硬件

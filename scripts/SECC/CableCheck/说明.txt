@@ -1,6 +1,0 @@
-﻿输出回路检测（8.4.9）
-
-本目录：SECC 侧输出回路检测测试脚本（TC_C.SECC_*_AL_CableCheck*.py）。
-
-说明：脚本内的 sys.path 自举会向上找到 scripts/ 根目录，可直接在本目录运行：
-    python scripts/SECC/CableCheck/<脚本名>.py

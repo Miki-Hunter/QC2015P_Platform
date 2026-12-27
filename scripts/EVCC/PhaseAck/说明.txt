@@ -1,6 +1,0 @@
-﻿阶段确认（PhaseAck）
-
-本目录：EVCC 侧阶段确认测试脚本（TC_C.EVCC_*_AL_PhaseAck*.py）。章节归属以规范/测试计划为准。
-
-说明：脚本内的 sys.path 自举会向上找到 scripts/ 根目录，可直接在本目录运行：
-    python scripts/EVCC/PhaseAck/<脚本名>.py

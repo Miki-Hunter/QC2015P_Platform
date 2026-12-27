@@ -1,6 +1,0 @@
-﻿版本协商（GB/T 27930.2-2024 8.2.2）
-
-本目录：EVCC 侧版本协商测试脚本（TC_C.EVCC_*_DL_VersionNegotiation_*.py）。
-
-说明：脚本内的 sys.path 自举会向上找到 scripts/ 根目录，可直接在本目录运行：
-    python scripts/EVCC/VersionNegotiation/<脚本名>.py

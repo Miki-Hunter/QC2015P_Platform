@@ -4,7 +4,7 @@
 
 HIL 中逻辑通道 0 对应 SECC，1 对应 EVCC。物理通道由连接配置中的 `seccPhys` 和 `evccPhys` 指定，默认为 0、1。对于只有一条物理通道的适配器，应按台架目的选择单侧连接。连接前确认设备编号、仲裁波特率、接线和终端电阻。虚拟 CAN 提供双通道内部桥接，可用于验证双模型工作流。
 
-通过面板设备选择器、[HTTP API](API.md) 或 `qc2015p_client.connect()` 使用相同驱动键。Python 的 `QC2015P_DEVICE`、`QC2015P_DEVTYPE`、`QC2015P_DEVIDX`、`QC2015P_BAUD`、`QC2015P_TERM`、`QC2015P_CH`、`QC2015P_SECC_PHYS` 和 `QC2015P_EVCC_PHYS` 可覆盖用例里的连接参数。
+面板设备选择器和 [HTTP API](API.md) 使用相同的驱动键。对接外部工具时，在连接请求中指定设备类型、索引和通道映射。
 
 ## 驱动矩阵
 
@@ -22,18 +22,18 @@ HIL 中逻辑通道 0 对应 SECC，1 对应 EVCC。物理通道由连接配置�
 | `toomoss` | TOOMOSS USB2CAN / USB2CANFD | 1/2 | USB2XXX.dll | 通道 0/1；devIdx=第 N 台 | **软件** | 代码级 |
 | `virtual` | 无硬件虚拟双通道 | 2 | 无 | 全部忽略 | 无 | **实测** |
 
-### 3.2 canhw 适配层（新增 8 家）
+### canhw 适配层（8 个驱动键）
 
 | device | 品牌 / 型号 | 通道 | 依赖 DLL | 设备寻址 | 波特率 | 终端电阻 | 状态 |
 |---|---|---|---|---|---|---|---|
-| `chuangxin` | 创芯 USBCAN-2A/2C、CANalyst-II（兼容 ZLG VCI） | 1/2 | ControlCAN.dll（随仓库 `kerneldlls/`） | devType=VCI device_type：3/4/20/21；devIdx=设备索引 | 50K~1M | 硬件 | 代码级（DLL 已随包） |
+| `chuangxin` | 创芯 USBCAN-2A/2C、CANalyst-II（兼容 ZLG VCI） | 1/2 | ControlCAN.dll（随运行包部署） | devType=VCI device_type：3/4/20/21；devIdx=设备索引 | 50K~1M | 硬件 | 代码级（DLL 已随包） |
 | `esd` | ESD NTCAN CAN 接口卡 | 1 | ntcan64.dll（系统安装） | channel 0 基 | 10K~1M | 硬件 | 代码级 |
 | `ni` | NI-XNET | 1 | nixnet.dll（NI-XNET 驱动） | 接口名约定 `CAN1` / `CAN2`；devIdx 不适用 | 125K/250K/500K/1M | 硬件 | 代码级 |
 | `etas` | ETAS BOA V2 | 1 | BOA 驱动（注册表定位） | channelIndex 按 CSI 枚举 | 125K/250K/500K/1M | 硬件 | 代码级 |
 | `intrepid` | Intrepid neoVI | 1 | icsneo40.dll（系统安装） | channel 0~6 = HSCAN1~7 | 10K~1M | 硬件 | 代码级 |
 | `ebel` | Eberspächer FlexCard | 1 | fcbase.dll（系统安装） | channel 0~7 = CC1~8 | 10K~1M | 硬件 | 代码级（**仅经典 CAN**） |
-| `gcan` | 广成 USBCAN-Ⅰ Pro/Ⅱ C/Ⅱ pro/mini/OBD/Me/modul 8/16（ECanVci API） | 1/2/8 | ECanVci64.dll + CHUSBDLL64.dll（随仓库 `kerneldlls/`） | devType：3=单通道、4=双通道、16=modul 8/16；devIdx=设备索引（按 SN） | 5K~1M（SJA1000 Timing） | 硬件拨码 | 代码级（DLL 已随包） |
-| `gcanfd` | 广成 USBCAN Ⅱ FD（ECanFDVci API，通道按 CANFD 初始化，本工程收发经典帧） | 2 | ECANFDVCI64.dll + GCANUSB_x64.dll（随仓库 `kerneldlls/`） | devType=6 固定；devIdx=设备索引 | 仲裁段 5K~1M | 硬件拨码 | 代码级（DLL 已随包） |
+| `gcan` | 广成 USBCAN-Ⅰ Pro/Ⅱ C/Ⅱ pro/mini/OBD/Me/modul 8/16（ECanVci API） | 1/2/8 | ECanVci64.dll + CHUSBDLL64.dll（随运行包部署） | devType：3=单通道、4=双通道、16=modul 8/16；devIdx=设备索引（按 SN） | 5K~1M（SJA1000 Timing） | 硬件拨码 | 代码级（DLL 已随包） |
+| `gcanfd` | 广成 USBCAN Ⅱ FD（ECanFDVci API，通道按 CANFD 初始化，本工程收发经典帧） | 2 | ECANFDVCI64.dll + GCANUSB_x64.dll（随运行包部署） | devType=6 固定；devIdx=设备索引 | 仲裁段 5K~1M | 硬件拨码 | 代码级（DLL 已随包） |
 
 > 除 `gcanfd` 外，新增厂商在本工程中统一按**经典 CAN**注册（GB/T 27930 为 250k 经典 CAN）。
 > `gcanfd` 的通道按 CANFD 初始化但 `useCanFD=false`（本工程只跑经典帧，避免 dlc>8 截断歧义）；
@@ -42,7 +42,7 @@ HIL 中逻辑通道 0 对应 SECC，1 对应 EVCC。物理通道由连接配置�
 
 ## I/O 与扩展
 
-`ICanDevice` 提供设备生命周期、通道初始化、接收、发送和枚举。模型线程通过 CanManager 的收发队列与设备 I/O 线程交换帧。驱动调用的等待与厂商读线程留在 I/O 路径。录制写入独立线程，报文追踪和 DBC 解码由各自路径消费帧。
+`ICanDevice` 提供设备生命周期、通道初始化、接收、发送和枚举。模型线程通过 CanManager 的收发队列与设备 I/O 线程交换帧。发送入队后通过事件唤醒 I/O 线程。空闲时等待事件，超时参数为 1 ms，以便没有本机发送时也能接收外部报文。Windows 调度和厂商驱动可能延长实际等待。录制写入独立线程，报文追踪和 DBC 解码由各自路径消费帧。
 
 接入新设备时，优先复用 `src/can_canhw.cpp` 的适配方式或实现 `src/can_device.h` 定义的接口。将驱动注册键同步到构建源列表、面板设备类型和部署资源清单。按顺序验证枚举、打开、通道配置、双向收发、断开释放与重复连接。记录软件终端电阻是否真实有效及缺失 DLL 时的反馈。
 

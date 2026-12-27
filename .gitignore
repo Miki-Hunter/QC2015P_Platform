@@ -1,8 +1,19 @@
+# 研发脚本不随展示包分发
+/scripts/
+/build/scripts/
+/tests/
+/build/tests/
+/release/
+/build/kerneldlls/slprj/
+
 # 原始大型视频（压缩后的 mp4 已入库）
 演示视频.mkv
 
 # 录制文件
-!Logger/canvas/
+/build/Logger/*
+!/build/Logger/canvas/
+*.blf
+*.asc
 
 # build 目录下的文档副本（根目录已有原件）
 build/README.md

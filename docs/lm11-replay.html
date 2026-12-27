@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2015P · PGI11 长消息收发回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#192e45;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;width:95%;margin:26px auto}h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:17px}
+header,.bar,.actions,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header{margin-bottom:16px}.eyebrow{color:#526c84;font-size:12px;letter-spacing:.1em;font-weight:700}.sub{color:#526c84;font-size:13px}
+button{font:inherit;font-size:14px;padding:7px 12px;background:white;border:1px solid #c8d7e3;border-radius:7px;color:#213f5b;cursor:pointer}
+button:focus-visible{outline:3px solid #efa838}button:hover{border-color:#27669a}button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true],#next{background:#184f81;border-color:#184f81;color:white}
+.card{background:white;border:1px solid #dce4eb;border-radius:14px;padding:16px 20px;margin:14px 0}.overview{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.lane{--ink:#146a60;--light:#e5f6f2;background:var(--light);border-radius:9px;padding:10px 12px}
+.lane.tx{--ink:#205c98;--light:#eaf3fd}.lane h2{color:var(--ink);margin-bottom:7px}.rail{display:flex;flex-wrap:wrap;gap:5px}
+.state{padding:4px 7px;border:1px solid transparent;border-radius:5px;font-size:12px;color:var(--ink)}
+.state b,.mono{font-family:Consolas,monospace}.state.on{background:var(--ink);color:white}.state.before{border-style:dashed;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:.9fr 1.2fr;gap:14px}.grid .card{margin-top:0;min-width:0}
+#steps{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:10px 0 14px}
+#steps button{text-align:left;font-size:12px;padding:6px}.current{background:#eaf3ff;border-color:#4f7eac;font-weight:650}
+#bus{background:#153654;color:white;padding:10px 13px;border-radius:8px;margin:9px 0}
+#bus small{color:#bcd4ea}.bytes{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;font-size:17px}.byte{padding:1px 5px;background:#ffffff16;border-radius:3px}
+.byte.key{background:#ffdc95;color:#422b0b;font-weight:700}.explain{color:#304e67;margin-top:7px}.note{border-left:3px solid #2f7ab8;padding-left:9px;margin-top:10px}.note:last-child{border-color:#198775}.note p{color:#466179;font-size:13px}
+progress{width:100%;height:8px;accent-color:#176e61}.window{margin-top:8px}.foot{margin:9px 0 25px}
+details summary{cursor:pointer;font-weight:600}.source{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.source img{display:block;width:100%;margin-top:6px;border:1px solid #dce4eb;border-radius:8px}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.overview{grid-template-columns:1fr}.card{padding:13px}h1{font-size:23px}}
+@media(max-width:620px){.source{grid-template-columns:1fr}}
+</style>
+<main>
+<header><div><div class="eyebrow">QC2015P ／ LM_Send → LM_Recv</div><h1>用 PGI11 看懂长消息收发</h1></div>
+<nav aria-label="选择接收窗口"><button data-window="255">一次授权 · 9 帧</button><button data-window="4">分窗授权 · 4 + 4 + 1</button></nav></header>
+<section class="card">
+<div class="bar"><h2>桩端发送 57 字节，车端校验后确认</h2><small class="sub">深色为当前状态，虚线为前一步</small></div>
+<div class="overview"><div class="lane tx"><h2>SECC · LM_Send</h2><div id="tx" class="rail"></div></div>
+<div class="lane"><h2>EVCC · LM_Recv</h2><div id="rx" class="rail"></div></div></div>
+<div class="window"><div class="bar"><b id="grant"></b><small id="counts" class="sub"></small></div><progress id="progress" max="9" value="0" aria-label="接收信息帧数"></progress></div>
+</section>
+<div class="grid">
+<section class="card"><div class="bar"><h2>按事件回放</h2><small class="sub">模型步进 1 ms</small></div>
+<div id="steps"></div><div class="actions"><button id="prev">← 上一步</button><button id="play" aria-pressed="false">自动播放</button><span id="index" class="sub"></span><button id="next">下一步 →</button></div></section>
+<section class="card" aria-live="polite"><div class="bar"><h2 id="title"></h2><span class="sub" id="time"></span></div>
+<div id="bus"></div><p id="detail" class="explain"></p><div id="notes"></div></section>
+</div>
+<section class="card"><h2>对照模型和抓包</h2>
+<p class="explain">先看 <code>00 09 39 00</code>，它声明 9 个信息帧和 57 字节。PGI <code>11</code> 在第 1 个信息帧的第 2 字节。回包的 <code>01</code> 表示窗口确认，<code>03</code> 表示整条消息结束确认。选择「分窗授权」可以看到发送端的 S3，以及接收端请求第 5、9 帧的过程。</p>
+<p class="explain">图中发送状态取生成模型的输出。接收侧依据实际激活的 <code>LM_Recv</code> 状态映射回模型 <code>SEQ</code>，其 C++ 输出已被优化。状态读数都在本模型步执行结束后采集，发出的帧在下一模型步交给对端。时间相对 LM 首帧。</p></section>
+<details class="card"><summary>展开本例对应的两张 LM 源图</summary>
+<div class="source"><a href="lm11-send.png">桩端 SECC · LM_Send<img loading="lazy" src="lm11-send.png" alt="SECC 的 LM_Send 状态机"></a>
+<a href="lm11-recv.png">车端 EVCC · LM_Recv<img loading="lazy" src="lm11-recv.png" alt="EVCC 的 LM_Recv 状态机"></a></div>
+</details>
+<p class="sub foot"><a href="j1939-replay.html">2015 TPCM 回放</a> · <a href="long-message.md">长消息时序与回归</a> · 可用键盘 ← → 翻步</p>
+</main>
+<script>
+const samples = {"4":[[0,10,0,"1834F456","00093900FFFFFFFF"],[1,10,2,"0C3756F4","010104FFFFFFFFFF"],[2,2,2,"",""],[10,2,2,"1834F456","0111010000000000"],[11,2,3,"",""],[20,2,3,"1834F456","0200000100000000"],[30,2,3,"1834F456","0300000000000000"],[40,3,3,"1834F456","0400000000010000"],[41,3,5,"0C3756F4","010504FFFFFFFFFF"],[42,2,5,"",""],[50,2,5,"1834F456","0500000000000000"],[51,2,3,"",""],[60,2,3,"1834F456","0600000000000001"],[70,2,3,"1834F456","0700000000000000"],[80,3,3,"1834F456","0801000000000000"],[81,3,5,"0C3756F4","010901FFFFFFFFFF"],[82,2,5,"",""],[90,4,5,"1834F456","0900FFFFFFFFFFFF"],[91,4,6,"0C3756F4","03093900FFFFFFFF"],[92,5,10,"",""],[93,0,10,"",""],[101,0,0,"",""]],"255":[[0,10,0,"1834F456","00093900FFFFFFFF"],[1,10,2,"0C3756F4","010109FFFFFFFFFF"],[2,2,2,"",""],[10,2,2,"1834F456","0111010000000000"],[11,2,3,"",""],[20,2,3,"1834F456","0200000100000000"],[30,2,3,"1834F456","0300000000000000"],[40,2,3,"1834F456","0400000000010000"],[50,2,3,"1834F456","0500000000000000"],[60,2,3,"1834F456","0600000000000001"],[70,2,3,"1834F456","0700000000000000"],[80,2,3,"1834F456","0801000000000000"],[90,4,3,"1834F456","0900FFFFFFFFFFFF"],[91,4,6,"0C3756F4","03093900FFFFFFFF"],[92,5,10,"",""],[93,0,10,"",""],[101,0,0,"",""]]};
+const byId = id => document.getElementById(id);
+const sendStates = {0:'空闲',10:'首帧，等开始确认',1:'等开始确认',2:'数据传输',3:'等下一窗',4:'等结束确认',5:'发送结束'};
+const recvStates = {0:'等首帧',2:'收到首帧',3:'持续收包',5:'窗口收齐，续授权',6:'收齐，发确认',10:'完成保持'};
+let windowSize = 255;
+let cursor = 0;
+let events = [];
+let timer = null;
+
+function makeEvents() {
+  let first=0, credit=0, packets=0, received=0;
+  return samples[windowSize].map(([ms,tx,rx,id,data])=>{
+    const bytes=data ? data.match(/../g) : [];
+    const code=bytes.length ? parseInt(bytes[0],16) : -1;
+    let title, detail, key=[];
+    // DT becomes visible to the receiver one model step after transmission.
+    received = packets;
+    if (id==='1834F456' && code===0) {
+      title='发首帧 LM(0)';detail='头部声明共 '+parseInt(bytes[1],16)+' 个信息帧、'+(parseInt(bytes[2],16)+256*parseInt(bytes[3],16))+' 字节。车辆在下一步处理。';key=[0,1,2,3];
+    } else if (id==='0C3756F4' && code===1) {
+      first=parseInt(bytes[1],16);credit=parseInt(bytes[2],16);
+      title=first===1?'开始确认':'第 '+first+' 帧续授权';
+      detail='车端授权从序号 '+first+' 开始发送 '+credit+' 帧。窗口内继续按发送时隙出帧。';key=[0,1,2];
+    } else if (id==='0C3756F4' && code===3) {
+      title='结束确认';detail='车辆已收齐 9 帧与 57 字节。桩端将在下一模型步收到结束确认。';key=[0,1,2,3];
+    } else if (id==='1834F456') {
+      packets=code;title='信息帧 '+String(code).padStart(2,'0');
+      detail=code===1?'第 1 字节是分包序号，第 2 字节 11 是 PGI。':code===9?'末包只有一个有效载荷字节，其余补 FF。发送侧进入 S4 等结束确认。':tx===3?'发出了当前窗口最后一帧。发送侧进入 S3 等下一轮授权。':'按顺序发送下一包，序号在第 1 字节。';
+      key=code===1?[0,1]:[0];
+    } else if (tx===5) {
+      title='桩端收到结束确认';detail='发送端进入 S5。车辆在完成保持期，随后两端依次返回空闲。';
+    } else if (tx===0) {
+      title=rx===10?'桩端回空闲':'车辆回空闲';detail='收到结束确认后，桩端清理本次发送。车辆完成保持结束后也回到空闲。';
+    } else if (rx===3) {
+      title='车端确认已收包';detail='接收状态进入持续收包，已处理前一模型步发出的信息帧。';
+    } else {
+      title='桩端接受本轮授权';detail='根据确认里的起始帧和授权数安排下一次发送。';
+    }
+    return {ms,tx,rx,id,bytes,title,detail,key,first,credit,packets,received};
+  });
+}
+function showTrack(id, map, curr, prev) {
+  byId(id).innerHTML=Object.entries(map).map(([n,label])=>
+    '<span class="state '+(+n===curr?'on':+n===prev?'before':'')+'"><b>'+n+'</b> '+label+'</span>').join('');
+}
+function render() {
+  const entry=events[cursor], before=events[cursor-1] || {tx:0,rx:0};
+  showTrack('tx',sendStates,entry.tx,before.tx);showTrack('rx',recvStates,entry.rx,before.rx);
+  byId('grant').textContent=entry.first?'当前授权 '+entry.first+'～'+(entry.first+entry.credit-1)+' 帧':'等待车端确认首帧';
+  byId('counts').textContent='已发 '+entry.packets+'/9　已收 '+entry.received+'/9';
+  byId('progress').value=entry.received;
+  byId('title').textContent=entry.title;
+  byId('time').textContent='LM(0) + '+entry.ms+' ms';
+  byId('bus').innerHTML=entry.id?'<small>'+(entry.id==='1834F456'?'SECC → EVCC':'EVCC → SECC')+'　·　ID '+entry.id+'</small><div class="mono bytes">'+entry.bytes.map((byte,index)=>'<span class="byte '+(entry.key.includes(index)?'key':'')+'">'+byte+'</span>').join('')+'</div>':'此步没有发出新的 LM 或控制帧';
+  byId('detail').textContent=entry.detail;
+  byId('notes').innerHTML=[['发送侧',entry.tx,before.tx,sendStates],['接收侧',entry.rx,before.rx,recvStates]].map(([label,n,old,map])=>'<div class="note"><b>'+label+' · SEQ '+(n===old?n+' 保持':old+' → '+n)+'</b><p>'+map[n]+'</p></div>').join('');
+  byId('index').textContent=(cursor+1)+' / '+events.length;
+  byId('prev').disabled=cursor===0;
+  byId('next').textContent=cursor===events.length-1?'回到起点 ↺':'下一步 →';
+  Array.from(byId('steps').children).forEach((btn,i)=>{
+    btn.classList.toggle('current',i===cursor);
+    btn.setAttribute('aria-current',i===cursor?'step':'false');
+  });
+}
+function stop() {
+  if (timer !== null) clearInterval(timer);
+  timer=null;
+  byId('play').textContent='自动播放';
+  byId('play').setAttribute('aria-pressed','false');
+}
+function select(index) {
+  stop();cursor=index;render();
+}
+function loadWindow() {
+  stop();cursor=0;events=makeEvents();
+  document.querySelectorAll('[data-window]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.window===windowSize?'true':'false'));
+  byId('steps').innerHTML=events.map((event,index)=>'<button data-index="'+index+'">'+String(index+1).padStart(2,'0')+'　'+event.title+'</button>').join('');
+  render();
+}
+byId('steps').onclick=event=>{ const button=event.target.closest('[data-index]');if(button)select(+button.dataset.index); };
+document.querySelectorAll('[data-window]').forEach(btn=>btn.onclick=()=>{windowSize=+btn.dataset.window;loadWindow();});
+byId('prev').onclick=()=>select(Math.max(0,cursor-1));
+byId('next').onclick=()=>select((cursor+1)%events.length);
+byId('play').onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(cursor===events.length-1){cursor=0;render();}
+  byId('play').textContent='暂停播放';
+  byId('play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{ cursor+=1; render(); if(cursor===events.length-1)stop(); },800);
+};
+document.addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'){event.preventDefault();byId('prev').click();}
+  if(event.key==='ArrowRight'){event.preventDefault();byId('next').click();}
+});
+loadWindow();
+</script>
+</html>

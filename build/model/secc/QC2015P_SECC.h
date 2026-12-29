@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'QC2015P_SECC'.
 //
-// Model version                  : 1.761
+// Model version                  : 1.772
 // Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
-// C/C++ source code generated on : Sun Dec 27 14:50:52 2026
+// C/C++ source code generated on : Tue Dec 29 20:11:12 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Custom Processor->Custom Processor
@@ -622,6 +622,7 @@ class QC2015P_SECC final
     real_T SPN3512_BST_PauseChrgflt_TPoint;// '<S2>/CAN Unpack14'
     real_T SPN3513_BST_PauseChrgErr_Cur;// '<S2>/CAN Unpack14'
     real_T SPN3513_BST_PauseChrgErr_Vol;// '<S2>/CAN Unpack14'
+    real_T RX_Status;                  // '<S2>/CAN Unpack14'
     real_T NOSPN_BEM_Other;            // '<S2>/CAN Unpack5'
     real_T SPN3901_BEM_RSPN256000_OverTim;// '<S2>/CAN Unpack5'
     real_T SPN3902_BEM_RSPN2560AA_OverTim;// '<S2>/CAN Unpack5'
@@ -761,7 +762,7 @@ class QC2015P_SECC final
     real_T enable_be;                  // '<S5>/sendCyclic'
     uint32_T LocalVersion;             // '<S4>/VN'
     uint16_T LM_SEQ;
-    uint8_T RX_Status;                 // '<S2>/CAN Unpack'
+    uint8_T RX_Status_d;               // '<S2>/CAN Unpack'
     uint8_T RX_Status_e;               // '<S2>/CAN Unpack7'
     uint8_T RX_Status_p;               // '<S2>/CAN Unpack1'
     uint8_T RX_Status_m;               // '<S2>/CAN Unpack3'
@@ -775,7 +776,7 @@ class QC2015P_SECC final
     uint8_T RX_Status_c;               // '<S2>/CAN Unpack9'
     uint8_T RX_Status_a;               // '<S2>/CAN Unpack11'
     uint8_T RX_Status_n;               // '<S2>/CAN Unpack2'
-    uint8_T RX_Status_me;              // '<S2>/CAN Unpack14'
+    uint8_T RX_Status_cx;              // '<S2>/CAN Unpack14'
     uint8_T RX_Status_ao;              // '<S2>/CAN Unpack5'
     uint8_T RX_Status_f;               // '<S2>/CAN Unpack6'
     uint8_T RX_Status_jw;              // '<S2>/CAN Unpack8'

@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Miki-Hunter/QC2015P_Platform/releases/download/v2.2.0/QC2015P_v2.2.0.zip">📥 Download v2.2.0</a> · <a href="#quick-start">🚀 Quick Start</a> · <a href="#transport">📦 Transport Examples</a> · <a href="#automation">🤖 Automation</a> · <a href="docs/API.md">📄 API</a>
+  <a href="https://github.com/Miki-Hunter/QC2015P_Platform/releases/download/v2.2.0/QC2015P_v2.2.0.zip">📥 Download v2.2.0</a> · <a href="#quick-start">🚀 Quick Start</a> · <a href="#transport">📦 Transport Examples</a> · <a href="#automation">🤖 Automation</a> · <a href="#offline">🧭 Offline Analysis</a> · <a href="docs/API.md">📄 API</a>
 </p>
 
 ---
@@ -121,7 +121,7 @@ One model ships the **2024 national standard** and the **2015 legacy fast-chargi
 <td width="50%" valign="top">
 
 ### 📝 Recorded and Replayable End to End
-Export the traffic as **ASC** (opens directly in CANoe) or **BLF**, ready for review, evidence, or analysis in your usual tools.
+Export the traffic as **ASC** or **BLF**, then open it in the companion [ChargeScope](https://github.com/Miki-Hunter/ChargeScope) for Chinese-language offline playback, diagnostics and reports — ready for review, evidence or analysis.
 
 </td>
 </tr>
@@ -233,9 +233,24 @@ The trace groups frames by CAN ID and colour. **TX means sent by the current cha
 | **BLF** | Vector binary format, smaller files | CANoe / CANalyzer / Python |
 
 - **Record** — start before plug-in on either or both sides. Raw bus frames are saved to `build/Logger/`.
-- **Export** — save the selected channel’s trace history with its original frames and available reassembled records. Use the [project DBC](build/27930_2024_MIX_update.dbc) and [long-message export guide](docs/API.md#从报文追踪导出长消息).
+- **Export** — save the selected channel’s trace history with its original physical frames and raw reassembled long messages defined by the [V2 project DBC](build/27930_2024_MIX_V2.dbc). Live recording writes physical frames only. Open the resulting ASC / BLF files in ChargeScope below for offline analysis.
 
-### 5️⃣ Parameter List — Three in One
+<a id="offline"></a>
+### 5️⃣ Offline Analysis & Review — ChargeScope
+
+To study a charging session **offline at your own pace**, use the companion project **[ChargeScope](https://github.com/Miki-Hunter/ChargeScope)** by the same author. QC2015P handles real-time dual-end simulation, tracing and recording; ChargeScope explains the saved traffic:
+
+- 📂 **Open logs directly** — reads BLF, ASC, CSV, candump LOG and read-only TRC files, including ASC / BLF exports from QC2015P’s trace and recorded logs.
+- 🧭 **Recognizes both standards** — identifies GB/T 27930.2-2024 and GB/T 27930-2015 (Annex M), shows the corresponding charging phases and flow status, and reassembles multi-packet messages.
+- 📈 **Playback and curves** — replays the frame stream over time, locates phases, events and messages, and plots voltage, current, SOC and other curves.
+- 📊 **Chinese-language reports** — exports message summaries and signal details as CSV or a multi-sheet Excel report, with field meanings, physical values, units, enums and raw bit fields traceable.
+- 🔒 **Fully offline** — does not connect to CAN hardware, respond to traffic or transmit any frames.
+
+**Recommended workflow**: record or export ASC / BLF from the trace → open the log in ChargeScope → follow the timeline, phases and decoded signals to understand the exchange → export a Chinese report when needed.
+
+> 📌 **Default project DBC: `27930_2024_MIX_V2.dbc`.** QC2015P’s interface decoding, message trace and exports now default to [`build/27930_2024_MIX_V2.dbc`](build/27930_2024_MIX_V2.dbc). ChargeScope also embeds an MIX V2 parser. `27930_2024_MIX_update.dbc` and `27930_2024_MIX.dbc` are retained only for comparing historical logs.
+
+### 6️⃣ Parameter List — Three in One
 
 <p align="center">
   <img src="docs/screenshots/09-param-list.png" width="40%" alt="Parameter List" />
@@ -246,7 +261,7 @@ The trace groups frames by CAN ID and colour. **TX means sent by the current cha
 - 📡 **DBC signals** — grouped by message, with TX/RX direction and sender
 - 📊 **Monitor variables** — live refresh, read-only
 
-### 6️⃣ Dark / Light Theme
+### 7️⃣ Dark / Light Theme
 
 <p align="center">
   <img src="docs/screenshots/07-dark-theme.png" width="45%" alt="Dark Theme" />
@@ -308,7 +323,7 @@ One model ships both protocol stacks, and **which flow actually runs is decided 
 
 **Custom injected messages** are named **`DefineMsg`**: `SECC_DefineMsg_ID / Length / Enable / Extended / Cycle` (same on the EVCC side) — inject a message out of thin air to simulate a faulty device or build a special scenario.
 
-**The UI also decodes 2015 messages.** The current MIX DBC defines 38 messages. The trace reassembles `BRM`, `BCP` and `BCS` for comparison with their original packets.
+**The UI also decodes 2015 messages.** The default V2 DBC covers both GB/T 27930.2-2024 and GB/T 27930-2015 Annex M messages. The trace reassembles `BRM`, `BCP` and `BCS` for comparison with their original packets.
 
 📊 Open the [archived 2015 charging session](https://github.com/Miki-Hunter/QC2015P_Platform/blob/v2.1.0/向下兼容2015协议_V1.0.blf) in CANoe or CANalyzer to inspect individual frames.
 
@@ -540,7 +555,8 @@ QC2015P_Platform/
 ├── 📂 build/                        ← Compiled output (run directly)
 │   ├── QC2015P_HIL.exe              ← Main program
 │   ├── *.dll                        ← Runtime deps (GCC / USBCAN / zlgcan / binlog)
-│   ├── 27930_2024_MIX_update.dbc    ← DBC (38 messages: 13 x 2024 + 25 x 2015, the one loaded)
+│   ├── 27930_2024_MIX_V2.dbc        ← Default project DBC (2024 standard + 2015 Annex M; used for decoding and export)
+│   ├── 27930_2024_MIX_update.dbc    ← Historical project DBC (retained for comparing older logs)
 │   ├── 27930_2024_MIX.dbc           ← Older DBC (2024 only, kept as backup)
 │   ├── 📂 kerneldlls/               ← Full ZLG device driver DLL set
 │   ├── 📂 web/                      ← Frontend pages (built, incl. automation panel)
@@ -650,6 +666,7 @@ The original work developed for this project is licensed under the [MIT License]
 <details>
 <summary><b>📝 Changelog</b> (click to expand)</summary>
 
+- **2026-12-29** — Switched the default project DBC to `27930_2024_MIX_V2.dbc`, updated V2 decoding and raw long-message reassembly export; added a ChargeScope offline analysis and review guide to the README.
 - **v2.2.0** — Updated the workbench and trace UI with expandable frames and side-by-side capture and model timing. Both models share a 1 ms time base and CAN sends wake the I/O thread. Includes J1939 and LM11 replays.
 - **2026-12-02** — **GuangCheng GCAN** devices added (`gcan` classic + `gcanfd` FD keys, covering the USBCAN-Ⅰ/Ⅱ family, mini/OBD/Me, modul 8/16 and USBCAN Ⅱ FD), DLLs shipped with the package — device total **15 → 17**; **parameter canvas now applies changes in real time** — checkboxes send on click, number/array inputs send on blur or Enter, invalid input reverts automatically, a per-card "reset" was added, and import/export now uses the `.canvas` text format; conformance recordings grew to **130** (new: 8.3.1/8.3.2 short messages, 8.4.11 pre-charge & energy transfer, 8.4.13 end of charging)
 - **2026-11-19** — TOSUN driver hardening (DLL upgraded to v1.0.0.46, the known-crashing channel-probe API is skipped by default); "full reset" button added to the SECC/EVCC pages; fixed DBC Chinese encoding that emptied the message list

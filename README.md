@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Miki-Hunter/QC2015P_Platform/releases/download/v2.2.0/QC2015P_v2.2.0.zip">📥 下载 v2.2.0</a> · <a href="#quick-start">🚀 快速开始</a> · <a href="#transport">📦 传输层样例</a> · <a href="#automation">🤖 自动化测试</a> · <a href="docs/API.md">📄 API</a>
+  <a href="https://github.com/Miki-Hunter/QC2015P_Platform/releases/download/v2.2.0/QC2015P_v2.2.0.zip">📥 下载 v2.2.0</a> · <a href="#quick-start">🚀 快速开始</a> · <a href="#transport">📦 传输层样例</a> · <a href="#automation">🤖 自动化测试</a> · <a href="#offline">🧭 离线解析</a> · <a href="docs/API.md">📄 API</a>
 </p>
 
 ---
@@ -121,7 +121,7 @@
 <td width="50%" valign="top">
 
 ### 📝 全过程可录制、可回放
-通信记录可导出成 **ASC**（CANoe 直接打开）或 **BLF**，复盘、举证、专业工具分析都方便。
+通信记录可导出成 **ASC** 或 **BLF**；再交给配套的 [ChargeScope](https://github.com/Miki-Hunter/ChargeScope) 做中文离线回放、诊断和报表，复盘、举证、专业工具分析都方便。
 
 </td>
 </tr>
@@ -233,9 +233,24 @@
 | **BLF** | Vector 二进制格式，文件更小 | CANoe / CANalyzer / Python |
 
 - **录制** — 桩端和车端可分别录制。插枪前开始录制，停止后可在 `build/Logger/` 找到原始总线帧。
-- **导出** — 从报文追踪导出当前通道的历史，保留原始分帧，并附加可重组的报文。用[工程 DBC](build/27930_2024_MIX_update.dbc) 解码，详见[长消息导出说明](docs/API.md#从报文追踪导出长消息)。
+- **导出** — 从报文追踪导出当前通道的历史，保留物理分帧，并附加按 [V2 工程 DBC](build/27930_2024_MIX_V2.dbc) 重组的原始长消息；实时录制只写物理帧。ASC / BLF 文件可直接交给下方 ChargeScope 离线分析。
 
-### 5️⃣ 参数列表 — 三合一
+<a id="offline"></a>
+### 5️⃣ 离线解析与复盘 — ChargeScope
+
+若想把一段充电过程**离线慢慢看懂**，推荐使用同作者的配套项目 **[ChargeScope](https://github.com/Miki-Hunter/ChargeScope)**。QC2015P 负责两端实时仿真、报文追踪与录制，ChargeScope 负责把保存下来的报文讲清楚：
+
+- 📂 **直接打开日志** — 支持 BLF、ASC、CSV、candump LOG 等格式，可读取本平台报文追踪导出的 ASC / BLF 与录制文件。
+- 🧭 **自动识别新旧标准** — 识别 GB/T 27930.2-2024 与 GB/T 27930-2015（附录 M），展示对应的充电阶段和流程状态，并重组多包长消息。
+- 📈 **回放与曲线** — 按时间回放帧流，定位阶段、事件和报文，查看电压、电流、SOC 等曲线。
+- 📊 **中文报表** — 导出报文简表、信号明细（CSV）或分表报告（Excel），字段含义、物理值、单位、枚举与原始位段可追溯。
+- 🔒 **完全离线** — 不连接 CAN 硬件，不主动应答，也不发送任何报文。
+
+**推荐流程**：在报文追踪中录制或导出 ASC / BLF → 用 ChargeScope 打开日志 → 对照时间轴、流程阶段和信号值理解交互 → 按需导出中文报表。
+
+> 📌 **默认工程 DBC：`27930_2024_MIX_V2.dbc`。** 后续 QC2015P 的界面解码、报文追踪与导出默认使用 [`build/27930_2024_MIX_V2.dbc`](build/27930_2024_MIX_V2.dbc)；ChargeScope 同样内置 MIX V2 解析器。`27930_2024_MIX_update.dbc` 与 `27930_2024_MIX.dbc` 仅保留用于历史日志对照。
+
+### 6️⃣ 参数列表 — 三合一
 
 <p align="center">
   <img src="docs/screenshots/09-param-list.png" width="40%" alt="参数列表" />
@@ -246,7 +261,7 @@
 - 📡 **DBC 信号** — 按报文分组，显示 TX/RX 方向与发送方
 - 📊 **Monitor 变量** — 实时刷新，只读
 
-### 6️⃣ 深色 / 浅色主题
+### 7️⃣ 深色 / 浅色主题
 
 <p align="center">
   <img src="docs/screenshots/07-dark-theme.png" width="45%" alt="深色主题" />
@@ -308,7 +323,7 @@
 
 **自定义注入的报文**命名是 **`DefineMsg`**：`SECC_DefineMsg_ID / Length / Enable / Extended / Cycle`（EVCC 侧同名），可以凭空注入一条报文，用来模拟异常设备或构造特殊场景。
 
-**2015 报文也能直接解码。** 当前 MIX DBC 定义了 38 条报文。追踪面板会重组 `BRM`、`BCP`、`BCS`，方便对照原始分包和解码结果。
+**2015 报文也能直接解码。** 默认 V2 DBC 同时覆盖 2024 新标准与 2015 附录 M 报文。追踪面板会重组 `BRM`、`BCP`、`BCS`，方便对照原始分包和解码结果。
 
 📊 旧版[2015 兼容流程样本](https://github.com/Miki-Hunter/QC2015P_Platform/blob/v2.1.0/向下兼容2015协议_V1.0.blf)可在 CANoe / CANalyzer 中逐帧查看。
 
@@ -540,7 +555,8 @@ QC2015P_Platform/
 ├── 📂 build/                        ← 编译输出（可直接运行）
 │   ├── QC2015P_HIL.exe              ← 主程序
 │   ├── *.dll                        ← 运行时依赖（GCC / USBCAN / zlgcan / binlog）
-│   ├── 27930_2024_MIX_update.dbc    ← DBC 定义（38 条：2024 13 + 2015 25，程序实际读取）
+│   ├── 27930_2024_MIX_V2.dbc        ← 默认工程 DBC（2024 新标准 + 2015 附录 M，界面解码与导出使用）
+│   ├── 27930_2024_MIX_update.dbc    ← 历史工程 DBC（保留用于对照旧日志）
 │   ├── 27930_2024_MIX.dbc           ← 旧版 DBC（仅 2024，保留备用）
 │   ├── 📂 kerneldlls/               ← ZLG 全套设备驱动 DLL
 │   ├── 📂 web/                      ← 前端页面（已构建，含自动化测试面板）
@@ -650,6 +666,7 @@ QC2015P_Platform/
 <details>
 <summary><b>📝 更新记录</b>（点开查看）</summary>
 
+- **2026-12-29** — 默认工程 DBC 切换为 `27930_2024_MIX_V2.dbc`，同步 V2 解码与长消息原始重组导出；README 新增 ChargeScope 离线解析与复盘指南。
 - **v2.2.0** — 更新工作台与报文追踪界面，新增单帧展开、采集与模型时序对照。双模型共用 1 ms 时基，CAN 发送改为事件唤醒。附 J1939 与 LM11 分步回放。
 - **2026-12-02** — 新增**广成 GCAN** 设备支持（`gcan` 经典 + `gcanfd` FD 两个驱动键，覆盖 USBCAN-Ⅰ/Ⅱ 全系、mini/OBD/Me、modul 8/16、USBCAN Ⅱ FD），驱动 DLL 随包，设备总数 **15 → 17 款**；**参数画布改为实时生效**——勾选即发、数字/数组失焦或回车即发、非法输入自动还原，单卡新增「复位」，导入/导出改为 `.canvas` 文本格式；一致性测试报文扩至 **130 个**（新增 8.3.1/8.3.2 短消息、8.4.11 充电模式预充及能量传输、8.4.13 结束）
 - **2026-11-19** — TOSUN 驱动升级加固（DLL 升至 v1.0.0.46，默认不再调用已知会崩溃的通道探测 API）；SECC/EVCC 页面新增「全量复位」按钮；修复 DBC 中文编码导致的报文列表为空
